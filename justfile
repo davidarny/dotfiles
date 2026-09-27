@@ -8,7 +8,7 @@ default:
 
 # Set up this machine end to end; safe to rerun and stops where it needs you
 [group('setup')]
-bootstrap: brew-install mise-install link _mcp-secrets-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache file-defaults macos
+bootstrap: brew-install mise-install link go-env _mcp-secrets-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache file-defaults macos
     @echo "✓ Bootstrap done. tmux installs TPM and its plugins on first start; run just doctor to verify."
 
 # Read-only report of links, secrets, packages, MCP commands, skills, and plugins
@@ -207,6 +207,11 @@ upgrade-plugins:
 [group('tools')]
 mise-install:
     MISE_GLOBAL_CONFIG_FILE=.config/mise/config.toml mise install
+
+# Keep Go's module cache and downloaded toolchains in a hidden home directory.
+[group('tools')]
+go-env:
+    @go env -w GOPATH="$HOME/.go"
 
 # Install yazi plugins pinned in the stowed package.toml
 [group('tools')]
