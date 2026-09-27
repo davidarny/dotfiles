@@ -70,7 +70,7 @@
     "command": "/bin/sh",
     "args": [
       "-c",
-      "exec \"$HOME/go/bin/mcp-grafana\""
+      "exec \"$HOME/.go/bin/mcp-grafana\""
     ],
     "env": {
       "GRAFANA_URL": "https://grafana.dats.services",

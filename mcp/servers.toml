@@ -63,7 +63,7 @@ timeout = 120
 #   GOTOOLCHAIN=go1.26.8 go install github.com/grafana/mcp-grafana/cmd/mcp-grafana@v1.5.1
 agents = ["claude", "codex"]
 command = "/bin/sh"
-args = ["-c", "exec \"$HOME/go/bin/mcp-grafana\""]
+args = ["-c", "exec \"$HOME/.go/bin/mcp-grafana\""]
 env = { GRAFANA_URL = "https://grafana.dats.services", GRAFANA_API_KEY = "${GRAFANA_API_KEY}" }
 timeout = 120
 
