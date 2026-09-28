@@ -74,6 +74,12 @@
 - For multi-step work requiring secrets, use [1password-handoff](skills/1password-handoff/SKILL.md): acquire the required `op://` references and/or managed 1Password env/FIFO data once while the user is available, then reuse a private task-scoped snapshot. This temporary storage is authorized for the current task's required secrets; do not ask for separate permission for each run or copy unrelated credentials.
 - Follow the skill for source handling, private temporary storage, expiry, log masking, and verified cleanup on completion, cancellation, or expiry. Keep original files/FIFOs and other tasks' snapshots intact. Ask again only for a missing required source or an actual unlock/refresh failure.
 
+## Dats.Team Jira status changes
+
+- When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
+- Move an issue to `Нужен фидбек` only when a specific missing fact or external decision blocks progress after checking the evidence and viable technical choices. Before the transition, publish and verify a Jira comment explaining the blocker, what was checked, the precise question, and who needs to answer it. Make a defensible technical choice yourself when no external decision is needed.
+- Cancel an issue only when evidence supports stopping work. Before the transition, publish and verify a Jira comment explaining the reason and linking a duplicate or successor when one exists. For either transition, inspect the available workflow and fields through the Dats.Team Atlassian route below, then verify the final status and saved comment.
+
 ## References
 
 These files hold rules for specific situations. When a trigger below applies, read the whole file before acting; its rules are as mandatory as this file. Paths are relative to `~/.agents/`.
