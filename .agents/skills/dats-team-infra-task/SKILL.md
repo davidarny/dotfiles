@@ -74,13 +74,7 @@ with `{"serviceDeskId":"23","requestTypeId":"892","requestFieldValues":{...}}`. 
 
 Record the POST start time and keep the returned issue key as the creation receipt. Treat a timeout, connection loss, server error, empty or malformed response, or a response without an issue key as an uncertain result. Search recent `INFRASTRUC` issues through the Jira MCP by reporter and creation time; compare request type, exact summary, and distinguishing request fields. Check recent portal requests and repeat the search after a short delay because indexing can lag. Reuse a matching issue key and continue with close-the-loop. Retry submission, including through the browser form, only when both views show no match after the recheck. Multiple possible matches or an incomplete lookup block the retry until the request status is resolved.
 
-The shell already has the token as `JIRA_API_TOKEN` (from `~/.config/mcp/mcp-secrets.env`). The `-H @<(...)` form feeds the header through a pipe, so the token never appears in command arguments, where `ps` would show it; keep it out of output and files too. Only if the variable is empty, read it from 1Password:
-
-```bash
-JIRA_API_TOKEN=$(op read 'op://Dats.Team/Jira/API key')
-```
-
-`op` unlocks through the 1Password desktop app, which relocks on idle. The first call after that relock waits on an approval prompt on the user's screen and returns empty if it is not answered; `op whoami` then reports `account is not signed in` even though nothing is wrong with the login. Retry the same call once, and only treat it as a real failure if the second attempt is empty too.
+The shell normally has `JIRA_API_TOKEN` from `~/.config/mcp/mcp-secrets.env`. If it is empty, acquire `op://Dats.Team/Jira/API key` through [1password-handoff](../1password-handoff/SKILL.md) before the portal calls, then reuse the task snapshot for catalogue reads, submission, and verification. Prove one portal read with that token before unattended work. If desktop 1Password needs an initial unlock, finish the bounded acquisition while the user is available; do not leave a later `op read` waiting for approval. The `-H @<(...)` form feeds the header through a pipe, so the token stays out of command arguments visible to `ps`. Keep it out of logs and repository files.
 
 Creating through `/rest/api/2/issue` or a Jira MCP create tool answers `Field 'summary' cannot be set. It is not on the appropriate screen, or unknown`. That is the project refusing create permission, so switch to the portal endpoint instead of debugging screens. `createmeta` is disabled on this instance and returns 404; issue types come from `/rest/api/2/project/<KEY>`.
 

@@ -1,17 +1,17 @@
 ---
 name: 1password-handoff
-description: Obtain task-required 1Password secrets once, including op:// references and managed FIFO env files, reuse a private temporary snapshot for autonomous work, and remove it when finished. Use when repeated CLI authorization prompts interrupt multi-step work with secrets.
+description: Use before multi-step work that needs 1Password secrets or managed env/FIFO files. Acquire task-required credentials once, reuse a private temporary snapshot for autonomous work, and remove it when finished.
 ---
 
 # 1Password handoff
 
-Complete one credential-acquisition phase while the user is available, then work from a private, task-owned temporary snapshot. This workflow is authorized by the shared instructions for secrets already needed by the user's task. It does not authorize reading unrelated items, sharing secrets with new destinations, or changing 1Password security settings.
+Complete one credential-acquisition phase before unattended work, then work from a private, task-owned temporary snapshot. This workflow is authorized by the shared instructions for secrets already needed by the user's task. It does not authorize reading unrelated items, sharing secrets with new destinations, or changing 1Password security settings.
 
 Use [1password](../1password/SKILL.md) for CLI access. This skill owns temporary reuse and cleanup. Do not replace an existing task's working snapshot or stop its consumers merely because this skill has been installed.
 
 ## 1. Plan the acquisition
 
-- Gather the known `op://` references, managed env/FIFO paths, and variable names the task will need before opening an authorization prompt. Reuse references already supplied or configured. Ask for a missing reference or source path, never for the secret value in chat.
+- Gather the known `op://` references, managed env/FIFO paths, and variable names the task will need before opening an authorization prompt. Reuse an already-authorized source for this task when available. Ask for a missing reference or source path, never for the secret value in chat.
 - Limit the snapshot to those credentials and application variables. Do not export a vault or dump the full inherited environment. Do not copy CLI session tokens, account passwords, or recovery keys just to keep `op` unlocked.
 - Prefer one `op run` invocation resolving a combined set of sources. Several requested items may still require separate prompts under 1Password policy; promise no repeated reads during work, not guaranteed suppression of all initial prompts.
 - Inspect source metadata with `lstat` before reading. Preserve existing files, symlinks, FIFOs, permissions, and their producer processes.
@@ -44,7 +44,7 @@ References and FIFO sources can be acquired together by passing reference-valued
 
 A FIFO is a transport, not a format. If its contents are not dotenv, use the configured consumer or one bounded reader for that known format and write the result directly to the private snapshot. Do not guess a parser or read it repeatedly to discover its format.
 
-Bound the acquisition process, including its children, so an unavailable FIFO producer or authorization timeout cannot hang indefinitely. On an actual unlock failure, ask the user to unlock/approve once, then retry the failed acquisition. Do not loop on prompts or disable authentication protections.
+Bound the acquisition process, including its children, so an unavailable FIFO producer or authorization timeout cannot hang indefinitely. If initial 1Password authorization times out, delete the partial snapshot and ask the user to unlock/approve once before retrying. The snapshot prevents later reads, but cannot bypass initial authorization. Do not loop on prompts or disable authentication protections.
 
 ## 3. Store only for this task
 
