@@ -21,7 +21,7 @@ If a project review omits the period or environment, use the last 14 days in `pr
 
 ### 1. Preflight
 
-Run the Dats.Team Jira preflight, then make one bounded read call to the Sentry MCP. Follow the verified HTTP fallback in [Sentry access](references/access.md) if the MCP fails. Check ingestion independently of issue search: a query returning no groups does not show that Sentry stopped accepting events. Find the latest event in the project and chosen environment through Discover; report the last observed time and leave ingestion status unknown if that check is inconclusive.
+Run the Dats.Team Jira preflight, then make one bounded read call to the Sentry MCP. Follow the verified HTTP fallback in [Sentry access](references/access.md) if the MCP fails. Check ingestion independently of issue search: a query returning no groups does not show that Sentry stopped accepting events. Find the latest error in the project and chosen environment through Discover with `dataset=errors`; report the last observed time and leave ingestion status unknown if that check is inconclusive.
 
 The instance keeps about 14 days of events. Compare the requested period with the available events, state the effective window and environment in every result, and report any missing portion.
 

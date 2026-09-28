@@ -29,7 +29,8 @@ auth() { printf 'Authorization: Bearer %s\n' "$SENTRY_ACCESS_TOKEN"; }
 auth | curl --silent --show-error --fail --connect-timeout 5 --max-time 30 -H @- "https://sentry2.dats.tech/api/0/organizations/sentry/events/?project=53&field=title&field=count()&field=count_unique(user)&query=issue:MOSTBET-NEXT-57Z&sort=-count&statsPeriod=14d&per_page=20" | jq '.data'
 ```
 
-- For an ingestion check, request `project=53`, `field=timestamp`, `query=environment:<requested>`, `sort=-timestamp`, `statsPeriod=14d`, and `per_page=1` from Discover. Inspect `.data[0].timestamp`; a recent event proves that events are available, while an empty result leaves ingestion unverified.
+- For an ingestion check, request `project=53`, `dataset=errors`, `field=timestamp`, `query=environment:<requested>`, `sort=-timestamp`, `statsPeriod=14d`, and `per_page=1` from Discover. Inspect `.data[0].timestamp`; a recent error proves that errors are stored, while an empty result leaves ingestion unverified. Without `dataset=errors`, Discover also returns transactions, which keep arriving when the error pipeline has stopped.
+- To locate an error-ingestion stop, compare `project=-1&dataset=errors` with `project=-1` (all projects), and read outcomes from `organizations/sentry/stats_v2/?field=sum(quantity)&groupBy=outcome&category=error&interval=6h&statsPeriod=3d`. `filtered` and `client_discard` still growing while `accepted` is zero means Relay receives errors that processing never stores; that belongs to OPS through `dats-team-infra-task`.
 - Discover, `organizations/sentry/events/`: fields such as `title`, `issue`, `environment`, `url`, `release`, `count()`, `count_unique(user)`; `query` takes `issue:<short id>`, `environment:production`.
 - `organizations/sentry/issues/?project=53&query=...&statsPeriod=14d`
 - `issues/<numeric>/events/latest/` and `issues/<numeric>/tags/<key>/`
