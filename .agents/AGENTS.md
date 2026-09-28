@@ -77,6 +77,7 @@
 ## Dats.Team Jira status changes
 
 - When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
+- When the assigned Jira work and its required checks and deliverables are complete, ensure the issue is in `Ревью` before the final response. Read its current status, follow the available workflow path to `Ревью`, and verify the resulting status. If Jira offers no valid path, report the exact workflow blocker.
 - Move an issue to `Нужен фидбек` only when a specific missing fact or external decision blocks progress after checking the evidence and viable technical choices. Before the transition, publish and verify a Jira comment explaining the blocker, what was checked, the precise question, and who needs to answer it. Make a defensible technical choice yourself when no external decision is needed.
 - Cancel an issue only when evidence supports stopping work. Before the transition, publish and verify a Jira comment explaining the reason and linking a duplicate or successor when one exists. For either transition, inspect the available workflow and fields through the Dats.Team Atlassian route below, then verify the final status and saved comment.
 
