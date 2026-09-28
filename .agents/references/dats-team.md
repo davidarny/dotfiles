@@ -30,7 +30,7 @@ Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. I
     git fetch origin
   ```
 
-  Replace the trailing `git fetch origin` with each Git command or script to run. Before leaving the run unattended, verify `git ls-remote --get-url origin` resolves to HTTPS under the same environment, then make one real read-only `git ls-remote origin HEAD`. Keep tokens out of URLs, arguments, logs, and repository files. Verify a published remote head through `glab api .../repository/branches/<branch>`.
+  Replace the trailing `git fetch origin` with each Git command or script to run. Before leaving the run unattended, check that `glab auth status --hostname gitlab.dats.tech` (without `--show-token`) reports keyring storage, verify `git ls-remote --get-url origin` resolves to HTTPS under the same environment, then make one real read-only `git ls-remote origin HEAD`. Keep tokens out of URLs, arguments, logs, and repository files. Verify a published remote head through `glab api .../repository/branches/<branch>`.
 - A CI value defined in neither the project repository nor `datsteam/ops/deploy` (for example `E2E_PLAYWRIGHT_IMAGE`) lives in GitLab CI/CD settings and belongs to OPS. Locate where a value is defined before proposing a change; for an OPS-owned value, report the required change and its timing to the user and keep repositories unchanged.
 - View pipeline: `glab mr view <id>`, `glab ci status`
 - Long runs (builds, E2E, CI pipelines) start in the background with a monitor whose filter matches failures as well as completion. Read and report each failure as it appears, and keep the user informed between events; the user should never have to background a command or ask whether it is stuck.
