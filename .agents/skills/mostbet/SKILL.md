@@ -26,6 +26,7 @@ Carry forward the requested outcome and existing authorization. Investigation en
 | Request | Skill |
 |---|---|
 | Page regression, runtime/resource timing, comparable measurements | `mostbet-page-performance` |
+| Sentry error review, tasks from Sentry groups, fix check in Sentry | `mostbet-sentry` |
 | Review a diff or handle reviewer findings | `mostbet-mr-review` |
 | Rebase assigned open MRs | `mostbet-mr-maintenance` |
 | Merge task branches into a release and validate it | `mostbet-release-update` |
