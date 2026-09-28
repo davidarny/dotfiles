@@ -21,6 +21,12 @@
 - Imported skill approval checkpoints do not require another user prompt for actions already authorized here or in the conversation. Keep scope, correctness checks, and user-owned data protections intact.
 - When the user asks to work without subagents, do the work directly. Imported delegation workflows become sequential passes in the current agent.
 
+## Steering and self-improvement
+
+- Treat user steering during an active task as evidence that the current approach missed the user's intent. Apply the correction, identify the cause, and complete and verify the requested outcome; acknowledgement alone is not a fix.
+- When the cause is reusable, improve the instructions during the task. For this self-improvement, edit only the canonical global `.agents/AGENTS.md` or locally authored skills under `.agents/skills/`. Keep skills installed through `skills` and listed in `.agents/skills.json` upstream-managed; put any needed override in an allowed file.
+- Create a new locally authored skill only after the original task is complete and verified, using the proven procedure. In the dotfiles repo, add `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter, run `just skills-sync` to link it into all four agents, then run `just doctor` and verify the links resolve to that `SKILL.md`. Resolve any existing destination conflict instead of replacing its contents blindly.
+
 ## Communication
 
 - These communication rules and project workflows override imported style-skill defaults, including when a skill is explicitly invoked. Preserve meaningful uncertainty, causal evidence, and useful progress updates. Formatting examples are not technical recommendations; validate their applicability before proposing their fixes. Attribution trailers require actual authorship under project rules, not merely a request.
