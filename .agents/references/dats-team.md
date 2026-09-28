@@ -14,6 +14,10 @@ Rules for Dats.Team work. `AGENTS.md` points here; they are as mandatory as `AGE
 
 For multi-step Dats.Team work that needs `op` reads, the user-provided service-account token is `op://Dats.Team/tbe3x4eaohwazuhb57nykoedza/credential`. Use [1password-handoff](../skills/1password-handoff/SKILL.md) to acquire it once into a task-owned snapshot while the user can authorize the initial read. A read-only probe on 2026-09-28 confirmed that the token can access the `Dats.Team` vault; prove the task's required item access before leaving the run unattended. Keep `OP_SERVICE_ACCOUNT_TOKEN` process-scoped to task-owned `op` calls so other 1Password workflows retain their normal account. The existing MCP secret environment already supplies application tokens; do not put this service-account token into its global template.
 
+## Jira task creation
+
+For Jira issues created through the standard issue API, assign `d.arutyunyan` and include `i.tyapkin` in Request participants unless the user names different people. For MST tasks, pass `"assignee": {"name": "d.arutyunyan"}` and `"customfield_10602": [{"name": "i.tyapkin"}]` under `jira_createIssue.customFields`. For another project, resolve its create fields before using the same people. Read the created issue and confirm both fields; correct a missing value before reporting completion. OPS Help Desk portal requests use their own form and infra triage assignment.
+
 ## Dats.Team projects
 
 Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. Ignore this section for unrelated projects.

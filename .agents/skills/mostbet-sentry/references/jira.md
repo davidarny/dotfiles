@@ -7,7 +7,7 @@ Write through the Atlassian Jira MCP. Descriptions and comments are Russian Jira
 - Project `MST`, issue type `3` (Задача), labels `["DTF"]`.
 - Required, or the create fails with 400: `customfield_15705` Направление `{"id": "16810"}` (tech) and `customfield_18814` Teams `[{"id": "23987"}]` (DTF Platform).
 - Priority ids: `10002` Приоритет 1 (lowest), `10001` Приоритет 2, `10000` Приоритет 3 (highest).
-- Unless the user says otherwise, pass `"assignee": {"name": "d.arutyunyan"}` and `"customfield_10602": [{"name": "i.tyapkin"}]` (Request participants) inside `jira_createIssue.customFields`. Read the created task back and confirm both fields before considering creation complete.
+- Set the assignee and Request participants by [Dats.Team Jira task creation](../../../references/dats-team.md#jira-task-creation). Read the created task back and confirm both fields before considering creation complete.
 - Summary starts with `[SSR]`; a research task starts with `Исследовать`.
 
 Description:
