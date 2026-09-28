@@ -1,6 +1,6 @@
 ---
 name: mostbet-page-performance
-description: Diagnose production Mostbet page performance from Catchpoint WebPageTest exports and verify candidates through GitLab deployments plus comparable WPT runs on preprod14/15.
+description: Diagnose production Mostbet page performance with Catchpoint WebPageTest and verify preprod candidates through GitLab deployments and comparable Sitespeed runs on preprod14/15.
 ---
 
 # Mostbet Page Performance
@@ -106,7 +106,9 @@ When the task calls for an optimization comparison, read [candidate verification
 
 Define only the performance-specific result here. When the result is intended for Jira, apply `$dats-team-jira-comment` for comment structure, wording, validation, authorization, and publication.
 
-Publish one comment per candidate, as soon as that candidate reaches a verdict, rather than one combined report at the end of the task. Each comment stands on its own: the symptom it targeted, the source change, the revisions and conditions measured, the numbers on both sides with the guards, the verdict, and the MR. A reader following the task then sees which change bought which metric. State the shared diagnosis once, in the first such comment or its own, and reference it from later ones instead of repeating it.
+After each candidate verdict, prepare a self-contained Jira comment. Publish it when Jira comment publication is authorized; otherwise return the draft. Include the symptom, source change, measured revisions and conditions, baseline and candidate numbers, guards, verdict, and MR. State the shared diagnosis in the first comment and refer to it from later ones.
+
+After delivering an MR that changes browser-visible behavior or page loading, apply `$dats-team-for-qa` to publish a separate For QA section for each branch in the Jira issue description before reporting completion.
 
 Report measurement validity and candidate outcome separately when they differ. Use the applicable verdict for the series or candidate being assessed:
 

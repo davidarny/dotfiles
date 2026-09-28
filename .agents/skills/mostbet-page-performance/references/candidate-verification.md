@@ -1,6 +1,6 @@
 # Candidate verification
 
-Read this when comparing baseline and candidate performance. Before pushing measurement refs, triggering either deploy pipeline, or submitting a preprod WPT series, read [runtime and captures](runtime.md).
+Read this when comparing baseline and candidate performance. Before pushing measurement refs, triggering either deploy pipeline, or running a preprod Sitespeed pass, read [runtime and captures](runtime.md).
 
 ## Establish a baseline
 
@@ -10,9 +10,9 @@ Measure the affected cell first. Add control cells only for plausible regression
 
 Validate page identity in every measured iteration. For authenticated routes, inject the token through the environment and assert the authenticated page marker. For anonymous routes, remove `user_token` and reject authenticated content.
 
-Use Catchpoint WPT for the production investigation and preprod candidate comparison. Inspect the actual test setup and request headers; limits of one public test flow do not establish that all WPT authentication is unsupported. Retain the source's measurement limits.
+Route production investigations to Catchpoint WPT and preprod baseline/candidate comparisons to Sitespeed. Use WPT authentication claims only after inspecting the test setup and request headers. Follow [runtime and captures](runtime.md) for preprod access and collection details.
 
-Record the base revision, source diff state, GitLab pipeline and job URLs, deployed revisions, WPT test IDs and result URLs, node/device/browser versions, route identity, viewport/DPR, cache mode, auth state, sanitized cookie names and state, connectivity, and capture configuration. Baseline and candidate must differ only by the source change and their assigned stand; the crossover must reverse that assignment.
+Record the base revision, source diff state, GitLab pipeline and job URLs, deployed revisions, and result references (Catchpoint test IDs and URLs for production WPT; Sitespeed report paths, pass timestamps, and Grafana queries for preprod), plus node/device/browser versions, route identity, viewport/DPR, cache mode, auth state, sanitized cookie names and state, connectivity, and capture configuration. Baseline and candidate must differ only by the source change and their assigned stand; the crossover must reverse that assignment.
 
 Match the actual user agent and backend environment as well as viewport and throttling. Desktop Chrome with a narrow viewport is not an iPhone run. A preprod frontend using production APIs remains a preprod result with that backend, not a production frontend measurement.
 
@@ -63,8 +63,8 @@ Follow the remote build, deploy, identity, measurement, artifact, and crossover 
 
 Keep any unexplained delta between the two preprod stands unassigned. Use the required crossover and, when necessary, deploy the same revision to both stands as a remote control to determine whether the stand or deployment metadata changes requested chunks, HTML, or runtime metrics. Preserve earlier measurements as valid observations, but do not attribute their delta to the candidate until the control isolates causality.
 
-Derive exact bundle, request-count, and static-budget claims from comparable WPT exports and, when needed, GitLab analyzer artifacts whose build inputs differ solely by the source change. Preprod timing alone does not isolate byte-level artifact changes because the builds embed deployment-specific public metadata and use live shared infrastructure.
+Derive exact transfer-size and request-count claims from comparable measurement reports (Sitespeed for preprod, WPT for production). Use GitLab analyzer artifacts whose build inputs differ solely by the source change for bundle and static-budget claims. Preprod timing alone does not isolate byte-level artifact changes because the builds embed deployment-specific public metadata and use live shared infrastructure.
 
 Accept a timing candidate when the target metric improves beyond observed noise and meets the recorded materiality/guard criteria. Evaluate CLS by a meaningful absolute delta. A smaller bundle with an unchanged target timing does not prove that the reported latency problem is fixed. Reject a demonstrated regression; mark insufficient evidence inconclusive.
 
-Keep invalid, partial, and stopped runs out of the comparison. Retain the downloaded WPT exports in task-owned protected storage, and treat HAR, screenshots, logs, cookies, and response data as sensitive.
+Keep invalid, partial, and stopped runs out of the comparison. Retain measurement reports and selected raw artifacts in task-owned protected storage, and treat HAR, screenshots, logs, cookies, and response data as sensitive.

@@ -5,7 +5,7 @@ description: Prepare tester handoffs for Dats.Team Jira issues with concrete sce
 
 # Dats.Team For QA
 
-Own tester-facing content, structure, and publication. Apply `$dats-team-jira-comment` for Jira context, `$humanizer`, `$jira-syntax`, validation, and cleanup. Keep QA guidance in Jira, never in a GitLab MR description or comment.
+Own tester-facing content, structure, and publication in the Jira issue description. Apply `$humanizer` and `$jira-syntax` to the handoff. Keep QA guidance in Jira, never in a GitLab MR description or comment.
 
 ## Gather the QA contract
 
