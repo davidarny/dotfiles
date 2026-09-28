@@ -48,6 +48,7 @@ The justfile orchestrates; logic lives in TypeScript scripts run by Bun, with no
 
 ## Conventions
 
+- Work directly on `main` in this repository. Create or switch to another branch only when the user explicitly requests it.
 - Configs use the Luna theme.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, ...).
 - Run `just check` before committing; run `just doctor` after changing linking, snapshots, skills, or plugins.
