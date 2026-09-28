@@ -10,6 +10,10 @@ Rules for Dats.Team work. `AGENTS.md` points here; they are as mandatory as `AGE
 - If the preflight fails, do not call Dats.Team resources and do not diagnose the failure as credentials, permissions, MCP startup, or service health yet. Tell the user that GlobalProtect may be disconnected, ask them to connect it, and rerun the preflight after they confirm.
 - Rerun the preflight before troubleshooting any Dats.Team `403`, timeout, DNS, connection, or unexpected MCP availability error. GlobalProtect processes, the enabled system extension, and `utun` interfaces do not prove that its tunnel is connected.
 
+## 1Password service account
+
+For multi-step Dats.Team work that needs `op` reads, the user-provided service-account token is `op://Dats.Team/tbe3x4eaohwazuhb57nykoedza/credential`. Use [1password-handoff](../skills/1password-handoff/SKILL.md) to acquire it once into a task-owned snapshot while the user can authorize the initial read. A read-only probe on 2026-09-28 confirmed that the token can access the `Dats.Team` vault; prove the task's required item access before leaving the run unattended. Keep `OP_SERVICE_ACCOUNT_TOKEN` process-scoped to task-owned `op` calls so other 1Password workflows retain their normal account. The existing MCP secret environment already supplies application tokens; do not put this service-account token into its global template.
+
 ## Dats.Team projects
 
 Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. Ignore this section for unrelated projects.

@@ -12,7 +12,7 @@ Use [1password](../1password/SKILL.md) for CLI access. This skill owns temporary
 ## 1. Plan the acquisition
 
 - Gather the known `op://` references, managed env/FIFO paths, and variable names the task will need before opening an authorization prompt. Reuse an already-authorized source for this task when available. Ask for a missing reference or source path, never for the secret value in chat.
-- Limit the snapshot to those credentials and application variables. Do not export a vault or dump the full inherited environment. Do not copy CLI session tokens, account passwords, or recovery keys just to keep `op` unlocked.
+- Limit the snapshot to those credentials and application variables. Do not export a vault or dump the full inherited environment. Do not copy CLI session tokens, account passwords, or recovery keys just to keep `op` unlocked. A user-supplied, vault-scoped service-account token is a task credential handled below.
 - Prefer one `op run` invocation resolving a combined set of sources. Several requested items may still require separate prompts under 1Password policy; promise no repeated reads during work, not guaranteed suppression of all initial prompts.
 - Inspect source metadata with `lstat` before reading. Preserve existing files, symlinks, FIFOs, permissions, and their producer processes.
 
@@ -29,6 +29,10 @@ op run -- python3 "$CAPTURE_SCRIPT"
 ```
 
 The capture program reads only the explicitly selected variable names and writes them directly to the private snapshot. References are not secret values. Resolve values inside the subprocess; never substitute `$(op read ...)` into command arguments. For values that cannot be represented as environment variables, capture `op read` output in memory and write it directly to a private file without printing it.
+
+### Service-account token
+
+When the user supplies a service-account token reference for a vault the task needs, resolve that reference through the existing user-authorized `op run` session under a neutral variable name, then capture the resolved token into the task snapshot. Do not assign an `op://` reference directly to `OP_SERVICE_ACCOUNT_TOKEN`: `op` parses that variable before it resolves references. Keep the token out of command arguments, output, and permanent shell or agent configuration.
 
 ### 1Password managed env/FIFO files
 
@@ -58,7 +62,9 @@ Prepare the capture/launch code with the agent's native file editor. Programmati
 
 ## 4. Work without further prompts
 
-Load the snapshot in the task's launcher, merge only required variables into each child process's environment, or read a required secret into the driver's memory. Pass file paths rather than secret values on command lines. Builds, tests, servers, API clients, and repeated measurements must use this same snapshot instead of calling `op` again.
+Load the snapshot in the task's launcher, merge only required variables into each child process's environment, or read a required secret into the driver's memory. Pass file paths rather than secret values on command lines. Builds, tests, servers, API clients, and repeated measurements must use this same snapshot instead of triggering another desktop authorization.
+
+For task-owned `op` calls using a captured service-account token, set `OP_SERVICE_ACCOUNT_TOKEN` only in those child processes. Before unattended work, make one bounded read-only call proving access to the required vault and item. Other vaults continue through the user's normal 1Password account. Successful reads do not authorize writes.
 
 Before reuse, check ownership, restrictive permissions, file type, snapshot expiry, and relevant credential expiry. Refuse expired snapshots; refresh only the required credentials when authorized. A 401/403 is not a reason to dump more secrets or automatically reauthorize every run.
 
