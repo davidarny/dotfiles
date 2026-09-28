@@ -42,6 +42,7 @@ Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. I
 - A CI value defined in neither the project repository nor `datsteam/ops/deploy` (for example `E2E_PLAYWRIGHT_IMAGE`) lives in GitLab CI/CD settings and belongs to OPS. Locate where a value is defined before proposing a change; for an OPS-owned value, report the required change and its timing to the user and keep repositories unchanged.
 - View pipeline: `glab mr view <id>`, `glab ci status`
 - Long runs (builds, E2E, CI pipelines) start in the background with a monitor whose filter matches failures as well as completion. Read and report each failure as it appears, and keep the user informed between events; the user should never have to background a command or ask whether it is stuck.
+- Watch a CI pipeline with exactly one monitor. Call `glab api --hostname gitlab.dats.tech` with an explicit project path so the watch survives worktree cleanup, print an `ERROR` line whenever a request fails or its response does not parse, and exit on every terminal status. Before cleanup and the final answer, confirm the monitor exited or stop it.
 - GitLab issue comments use `glab issue note`; Jira comments use the Atlassian route below. Do not substitute a GitLab issue for a Jira issue.
 - Browser: `glab mr view <id> -w`
 - Say MR, not PR, for GitLab.
