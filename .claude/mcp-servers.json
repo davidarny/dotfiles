@@ -78,6 +78,19 @@
     },
     "timeout": 120000
   },
+  "sentry": {
+    "type": "stdio",
+    "command": "bunx",
+    "args": [
+      "-y",
+      "@sentry/mcp-server@0.42.0"
+    ],
+    "env": {
+      "SENTRY_HOST": "sentry2.dats.tech",
+      "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
+    },
+    "timeout": 120000
+  },
   "elasticsearch-main": {
     "type": "stdio",
     "command": "uvx",

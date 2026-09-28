@@ -67,6 +67,13 @@ args = ["-c", "exec \"$HOME/.go/bin/mcp-grafana\""]
 env = { GRAFANA_URL = "https://grafana.dats.services", GRAFANA_API_KEY = "${GRAFANA_API_KEY}" }
 timeout = 120
 
+[sentry]
+agents = ["claude", "codex"]
+command = "bunx"
+args = ["-y", "@sentry/mcp-server@0.42.0"]
+env = { SENTRY_HOST = "sentry2.dats.tech", SENTRY_ACCESS_TOKEN = "${SENTRY_ACCESS_TOKEN}" }
+timeout = 120
+
 [elasticsearch-main]
 agents = ["claude", "codex"]
 command = "uvx"

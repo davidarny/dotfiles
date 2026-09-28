@@ -51,6 +51,16 @@ tool_timeout_sec = 120.0
 [mcp_servers.grafana.env]
 GRAFANA_URL = "https://grafana.dats.services"
 
+[mcp_servers.sentry]
+command = "bunx"
+args = ["-y", "@sentry/mcp-server@0.42.0"]
+env_vars = ["SENTRY_ACCESS_TOKEN"]
+startup_timeout_sec = 120.0
+tool_timeout_sec = 120.0
+
+[mcp_servers.sentry.env]
+SENTRY_HOST = "sentry2.dats.tech"
+
 [mcp_servers.elasticsearch-main]
 command = "uvx"
 args = ["--python", "3.12", "elasticsearch-mcp-server@2.1.3"]

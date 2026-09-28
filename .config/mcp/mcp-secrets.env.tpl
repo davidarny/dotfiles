@@ -7,6 +7,7 @@ export BROWSER_USE_API_KEY='op://Hobby/Browser Use/API key'
 export CONFLUENCE_API_TOKEN='op://Dats.Team/Confluence/API key'
 export JIRA_API_TOKEN='op://Dats.Team/Jira/API key'
 export GRAFANA_API_KEY='op://Dats.Team/Grafana/API token'
+export SENTRY_ACCESS_TOKEN='op://Dats.Team/Sentry/API token'
 export ELASTICSEARCH_PASSWORD='op://Dats.Team/Kibana/password'
 export TESTRAIL_API_KEY='op://Dats.Team/TestRail/API key'
 # MinIO keys keep their own names so AWS tools never pick them up by default;
