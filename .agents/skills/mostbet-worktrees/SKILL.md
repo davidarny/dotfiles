@@ -54,6 +54,13 @@ if [ ! -f public/locales/locales.json ]; then
 fi
 ```
 
+In either layout, when the main checkout has the user's `AGENTS.local.md` and the worktree lacks it, link the notes instead of copying them, with the relative path to the main checkout (`../<repo-name>` for a sibling, `../..` inside `.worktrees/`):
+
+```bash
+ln -s <path-to-main-checkout>/AGENTS.local.md AGENTS.local.md
+ln -s AGENTS.local.md CLAUDE.local.md
+```
+
 Do not create a `node_modules` symlink. In the modern in-repository layout, tools find the main checkout's dependencies through parent-directory lookup. In a sibling worktree, use its own install.
 
 `.env.local` is needed only to run the app. Source inspection, lint, type checking, and unit tests do not require it. Inspect its file type before touching it. If the main checkout uses a FIFO, do not read or copy it. Use `$1password-handoff` to create a separate task-scoped FIFO only when runtime work needs secrets.
