@@ -1,6 +1,6 @@
 ---
 name: mostbet
-description: Route Mostbet/Dats.Team work across Next.js SSR, legacy mostbet-spa, mostbet-core shared packages, deployment, and performance repositories when ownership or cross-project impact is unclear.
+description: Route Mostbet/Dats.Team work across Next.js SSR, legacy mostbet-spa, mostbet-core shared packages, deployment (GitOps and the deploy panel), and performance repositories when ownership or cross-project impact is unclear.
 ---
 
 # Mostbet Workspace
@@ -53,6 +53,7 @@ For cross-project conclusions, distinguish source/CI dependencies, deployment co
 - Frontend CI, image, environment, ingress, API base, or OpenTelemetry changes: inspect `mostbet-next` and `deploy`.
 - Legacy SPA build, base path, CDN or deployment changes: inspect `mostbet-spa` and the CI file referenced by its own `.gitlab-ci.yml`, rather than the SSR pipeline. Cross-application auth, cookie or route changes require checking both implementations only when a shared external contract is established.
 - Deploy host or environment changes: inspect synthetic test targets.
+- Stand list, deploy variable or trigger-rule changes: inspect `deploy-panel` actions and the target pipeline in `deploy` together. Agents cannot use the SSO panel; its deployment route is in the `deploy-panel` routing section.
 - Sitespeed metric names, labels, page groups, test names, profiles, or units: inspect the producer plus both consumers (`performance-budgets` and `sitespeed-lcp-export`).
 - Catchpoint WebPageTest API, matrix, device, location, network, header, or rate-limit changes: compare the independent implementations in `performance-synthetic-monitoring-tests` and `sitespeed-lcp-export`.
 - Grafana datasource or Prometheus-compatible proxy changes: inspect both performance consumers; do not claim a shared package.

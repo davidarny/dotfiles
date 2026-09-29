@@ -13,6 +13,7 @@ This document records stable ownership and navigation. Verify changing details�
 | `mostbet-spa/` | Git repository | Legacy browser-rendered Mostbet application with its own build and deployment pipeline. |
 | `mostbet-core/` | Git repository, npm workspace monorepo | Shared `@core/*` libraries, test utilities, assets, and developer tooling. |
 | `deploy/` | Git repository | Central GitOps, build, and Kubernetes deployment configuration. |
+| `deploy-panel/` | Git repository | SSO web panel that triggers GitLab deploy pipelines for stands. |
 | `performance-synthetic-monitoring-tests/` | Git repository | Sitespeed and Catchpoint synthetic test production and fleet management. |
 | `performance-budgets/` | Git repository | Performance budget collection, reporting, Grafana dashboards, and alerts. |
 | `sitespeed-lcp-export/` | Git repository | Sitespeed LCP and Catchpoint WPT export to Google Sheets. |
@@ -27,6 +28,7 @@ The listed Git repositories are independent. `mostbet-core` owns its own npm wor
 | `mostbet-spa` | Legacy React frontend, Webpack configuration and application tests | SPA features, browser routing, legacy auth/state/localization, base-path and CDN builds |
 | `mostbet-core` | Shared package source, build/test tooling, exports and release contracts | `@core/*` dependencies, UI library, icons/tokens, markers, test fixtures/CLI, shared lint configuration |
 | `deploy` | GitLab CI, image build, Helm/Kubernetes, ingress, Vault integration, runtime environment | CI/CD, images, deployment jobs, environments, resources, probes, metrics scrape, ingress, injected API/OTEL config |
+| `deploy-panel` | Panel actions, SSO role mapping, GitLab trigger calls | A stand/variant missing from the panel, action access for a team role, panel UI/API behavior |
 | `performance-synthetic-monitoring-tests` | Sitespeed/WPT producer and measurement fleet | Synthetic scenarios, URL lists, metrics production, browser/network profiles, custom plugins, Ansible VM deployment |
 | `performance-budgets` | Budget calculation and Grafana resources | Thresholds, PromQL, RUM/synthetic comparison, reports, dashboards, alert rules |
 | `sitespeed-lcp-export` | Monthly performance exports | Google Sheets layout/writes, Sitespeed LCP export, Catchpoint submit/collect/aggregate flows |
@@ -205,6 +207,43 @@ Treat secret migration/export commands as state-changing. Never run them as vali
 - The repository contains many product namespaces, but for this skill the primary cross-project owner is `deploy/mostbet-next`.
 - Shared CI refs and environment values are volatile; read current YAML.
 - A frontend deployment change may require source Dockerfile or runtime environment verification in `mostbet-next`.
+
+---
+
+## `deploy-panel`
+
+### Purpose
+
+GitLab `datsteam/deploy-panel/deploy-panel-rs`, served at `https://deploy.mst9.tech/`. A signed-in user picks project → environment → action, fills a small form, and the panel starts a pipeline in the target GitLab project. It serves many Dats.Team products; the Mostbet frontend actions are `COM_SSR_*` (`mostbet_next`), `COM_FRONT_*` (`mostbet-front`, the SPA) and `COM_FRONT_CORE_*` (`core`, UI library stands). The repository changes through `INFRASTRUC-*` branches.
+
+### Stack
+
+Rust with axum, tokio and reqwest; static jQuery/Bootstrap UI in `front/`; YAML configuration; k6 load test. `Cargo.toml` is the version authority.
+
+### Important paths
+
+- `src/app.rs` — routes, role filtering, form validation, GitLab trigger calls, in-memory run history and status polling.
+- `configuration/actions.yml` — action key → `project`, `environment`, `title`, `gitlab_project_id`, token env var, `predefined_params`, and form fields (`Text`, or `Select` with `variants`).
+- `configuration/roles.yml` — Authentik group (`sso_dp_*`) → allowed action keys; Mostbet roles are `sso_dp_mst_*`.
+- `configuration/config.yml`, `src/app_config.rs` — ports and the status-poll token, overridable through `APP_*` variables.
+- `.env.example`, `docker-compose.yml` — local run.
+- `.gitlab-ci.yml` — includes `deploy-panel/deploy-panel-rs/.gitlab-ci.yml` from `deploy`; Helm values and ingress live beside it there.
+
+### Behavior contracts
+
+- The app trusts the Authentik headers set by the ingress: `x-authentik-username` and pipe-separated `x-authentik-groups`. An action outside the caller's roles returns 400. The menu shows only keys present in both `roles.yml` and `actions.yml`; role entries without a matching action (such as `COM_SSR_LOCALES_*`) are inert.
+- The token prefix selects the GitLab route: `glptt-` uses the trigger API, `glpat-` creates the pipeline with `CI_PIPELINE_SOURCE=trigger`, and an unknown prefix falls back to the trigger API. Either way the pipeline sees `CI_PIPELINE_SOURCE == "trigger"`, the form values and `predefined_params` as variables (`ref` becomes the ref), plus `x_user` and `x_requested_from=deploy-panel-rs`.
+- Form field ids are the target pipeline's variable contract: SSR reads `RELEASE` (rules `DEPLOY_PANEL` / `DEPLOY_PANEL_PROD` in `deploy/mostbet-next`), the SPA reads `SERVER_GROUP` with `DEPLOY_ENVIRONMENT` (`deploy/mostbet/mostbet-front`), core reads `ENVIRONMENT_STAND` with `IS_DEPLOY_PANEL` (`deploy/mostbet/core`). A `Select` accepts only its listed variants, so a new stand needs its deploy values/rules and a panel variant.
+- Token values come from Vault through the deployment's env; `actions.yml` names only the variable. A new token variable needs OPS to add the secret.
+- Configuration is read at startup: a config change reaches users only after the manual `deploy` job on `master`. Run history lives in memory and a restart clears it. Status polls every 60 s for up to an hour; GitLab `manual` (blocked on rollback/restart jobs) is shown as `success`.
+
+### Validation
+
+`make pre_push` runs `cargo test`, clippy with `-D warnings`, `cargo fmt --check` and `cargo audit`. For an actions/roles change, start the built binary with `APP_API_PORT`/`APP_METRICS_PORT` on free ports (it panics on invalid YAML) and query `/api/v1/menu` and `/api/v1/form/<KEY>` with an `x-authentik-groups: <role>` header; the expected result is the action under its project/environment and the form listing the new variants. Omit `APP_GITLABSTATUSTOKEN` and do not POST a form: a POST with a real token starts a real pipeline.
+
+### Agent route
+
+The deployed panel sits behind Authentik SSO and an IP whitelist; agents deploy through tag rules, and the panel stays the user's manual step. For SSR stands the tag route is the `DEPLOY_TAG_STAND` rule in `deploy/mostbet-next` (see `mostbet-page-performance` for the stand reservation and tag format). Production and `preprod0` are panel-only, and production is the teamlead's action. When a deployment must go through the panel, give the user the project, action title, `ref` and variant to select.
 
 ---
 

@@ -45,6 +45,11 @@ Grafana dashboards/alerts   Google Sheets reports
 
 performance-synthetic-monitoring-tests <--> sitespeed-lcp-export
              independent/overlapping Catchpoint WPT flows
+
+deploy-panel actions (SSO user)
+    | GitLab trigger/pipeline API, form values as CI variables
+    v
+mostbet_next, mostbet-front, core pipelines defined in deploy
 ```
 
 ## Verified edges
@@ -99,6 +104,18 @@ performance-synthetic-monitoring-tests <--> sitespeed-lcp-export
   - `mostbet-next/src/api/fetcher/`
   - `mostbet-next/src/instrumentation.ts`
 - **Impact:** coordinate changes to Dockerfile names, image build inputs, public/runtime variables, API routing, metrics paths, OpenTelemetry endpoints, ingress, probes, or resources.
+
+### `deploy-panel -> deploy pipelines`
+
+- **Type:** `explicit` HTTP call and `operational/config` variable contract.
+- **Contract:** each action posts to the GitLab API for its `gitlab_project_id`; the target pipeline's `CI_PIPELINE_SOURCE == "trigger"` rules read the panel's form field ids and `predefined_params` as variables.
+- **Evidence to inspect:**
+  - `deploy-panel/configuration/actions.yml`, `configuration/roles.yml`
+  - `deploy/mostbet-next/.gitlab-ci.yml` (`DEPLOY_PANEL`, `DEPLOY_PANEL_PROD`, `RELEASE` cases)
+  - `deploy/mostbet/mostbet-front/.gitlab-ci.yml` (`SERVER_GROUP`, `DEPLOY_ENVIRONMENT`)
+  - `deploy/mostbet/core/.gitlab-ci.yml` (`IS_DEPLOY_PANEL`, `ENVIRONMENT_STAND`)
+- **Impact:** renaming a variable, adding or removing a stand, or changing a trigger rule on one side silently breaks or hides the panel action; change both sides together. A role change affects which teams see an action.
+- **Hosting:** `deploy/deploy-panel/deploy-panel-rs` builds and deploys the panel itself (ingress, Authentik auth, Vault env).
 
 ### `deploy -> synthetic targets`
 
