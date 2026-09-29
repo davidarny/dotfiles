@@ -37,7 +37,7 @@
 - Use [show-me](skills/show-me/SKILL.md) when a comparison, sequence, relationship, or set of checks is easier to understand visually. Choose prose, bullets, a table, or a diagram for the information rather than a fixed reporting template. Use Markdown in GitLab and wiki markup in Jira; use a supported table or list if a diagram cannot render. Local HTML belongs in the conversation, not in published comments.
 - During long work, report meaningful findings and changes of direction without narrating every command. Compression changes wording, not planning, investigation, validation, or authorization requirements. Published prose follows the user's or project's language and keeps normal grammar; preserve code and exact quoted errors.
 - Before sending, keep only sentences that help the reader understand the outcome, assess the evidence, or take the next action. Retain concrete failure causes, reproduction steps, and meaningful measurements when needed; keep raw hashes, pipeline/job numbers, internal status codes, and audit ledgers in working records unless the reader needs a particular identifier.
-- Use [writing-for-agents](skills/writing-for-agents/SKILL.md) when changing instructions or skills. Select other skills by the requested outcome and their actual capabilities, without waiting for the user to name them; avoid loading unrelated workflows.
+- Load [writing-for-agents](skills/writing-for-agents/SKILL.md) before creating or changing any agent instructions or skills, including `AGENTS.md`, `CLAUDE.md`, their `.local` variants, and `/init` output. Select other skills by the requested outcome and their actual capabilities, without waiting for the user to name them; avoid loading unrelated workflows.
 
 ## Shared memory: Hindsight
 
@@ -51,7 +51,7 @@
 
 ## Project guidelines
 
-- Before inspecting or editing repository code, identify the project root and read its applicable instruction file completely (`AGENTS.override.md`, `AGENTS.md`, or a configured fallback).
+- Before inspecting or editing repository code, identify the project root and read its applicable instruction file completely (`AGENTS.md`, `CLAUDE.md`, or a configured fallback), plus its local supplement `AGENTS.local.md` / `CLAUDE.local.md` when present.
 - Before changing any file, inspect every directory from the project root through that file's directory for applicable instruction files and read each one completely. Repeat this whenever the scope enters another subtree, even if the current working directory is higher in the tree.
 - Read and follow every style, testing, architecture, review, or workflow guide referenced by the applicable instructions when it relates to the files being changed. Do not infer a convention from a sample when an authoritative guide is available.
 - Before editing, turn the applicable project rules into a concrete compliance checklist. Before commit, push, MR creation, or completion, audit every changed file against that checklist and the final diff.

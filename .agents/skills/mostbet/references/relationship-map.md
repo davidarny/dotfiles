@@ -89,6 +89,12 @@ mostbet_next, mostbet-front, core pipelines defined in deploy
   - `deploy/mostbet-next/.gitlab-ci.yml`
 - **Impact:** deployment pipeline contract changes can affect frontend builds and releases without a source change in the frontend repository.
 
+### `mostbet-core -> deploy`
+
+- **Type:** `explicit` CI include (`deploy/mostbet/core/.gitlab-ci.yml`, switchable through `CI_DEPLOY_REF`).
+- **Contract:** tags created by `make` targets drive prerelease/release publishing, Figma token sync pushed to `master`, and Storybook stands; MR pipelines run the checks.
+- **Impact:** changing tag patterns, publish commands or Nexus settings in `deploy` changes how every `@core/*` release happens without a core source change.
+
 ### `deploy -> mostbet-next runtime`
 
 - **Type:** `explicit` and `operational/config`
@@ -158,8 +164,8 @@ mostbet_next, mostbet-front, core pipelines defined in deploy
 ### Synthetic telemetry transport
 
 - **Type:** `inferred`
-- **Known:** Sitespeed output uses an Influx-compatible publication path; consumers query Prometheus-compatible data through Grafana/VictoriaMetrics.
-- **Unknown here:** the infrastructure component that performs or exposes the complete transport between those protocols.
+- **Known:** the fleet (`deploy/inventories/group_vars/all.yml`) and the `mostbet-next` MR job `mr:performance` (measurement `ci_perf_comparison`) write InfluxDB v2 protocol to `162.55.43.84:8429`, org `mostbet`, bucket `performance`; consumers query the VictoriaMetrics datasource through Grafana.
+- **Unknown here:** the component behind port 8429 and its ingestion settings.
 - **Rule:** do not claim a specific transport implementation without evidence from infrastructure outside these repositories.
 
 ### `performance-synthetic-monitoring-tests <-> sitespeed-lcp-export`

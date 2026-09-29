@@ -13,9 +13,9 @@
 .mcp.json
 skills-lock.json
 CLAUDE.md
-WARP.md
+CLAUDE.local.md
 AGENTS.md
-GEMINI.md
+AGENTS.local.md
 
 # Mise
 mise.toml

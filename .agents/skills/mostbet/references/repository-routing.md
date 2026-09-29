@@ -153,7 +153,9 @@ For a dependency change, distinguish package runtime dependencies, build-only to
 
 Derive build, type-check, lint, unit, coverage and visual-test commands from the affected package scripts. Inspect lifecycle scripts before running them: clean/build/generator commands may remove or overwrite generated assets, and token-loading commands may call external services. Use a disposable task checkout for generated-output comparisons and respect the workspace deletion rules.
 
-The root pre-commit hook runs `type-check`, `fix`, and `test` across all packages, and `@core/ui` type-check resolves `@core/icons` from its built output: run `npm run build` in a fresh checkout before the first commit. It also fails on an already broken `master` package (for example `@core/ui` stylelint after a token sync); base the task branch on the last green commit and report the breakage instead of fixing it in scope.
+The root pre-commit hook runs `type-check`, `fix`, and `test` across all packages and then `git add .`, so the commit takes every untracked and modified file: commit from a clean tree. `@core/ui` type-check resolves `@core/icons` from its built output: run `npm run build` in a fresh checkout before the first commit. Commit subjects are `type(scope): subject` with a scope from `commitlint.config.ts`; the hook inserts `[KEY]` from the branch.
+
+Releases and stands are tag-driven through `make` (`bin/create_tag.sh`), with CI in `deploy/mostbet/core/.gitlab-ci.yml`: `prerelease` → `X.Y.Z-prerelease`, `release` → `X.Y.Z-release` (only from `master`), `sync-tokens` → `X.Y.Z-tokens` (Figma sync pushed straight to `master`, then `lint:css`), `deploy-dev1..10` → Storybook stands. MR pipelines run type-check, lint, unit and non-blocking visual tests; plain branch pushes run nothing. It also fails on an already broken `master` package (for example `@core/ui` stylelint after a token sync); base the task branch on the last green commit and report the breakage instead of fixing it in scope.
 
 CI publishes prereleases only from `-prerelease` tags. For a task-scoped manual prerelease, bump with `npm version prerelease --preid <KEY> --no-git-tag-version -w <package>`, commit it, and `npm publish --tag <KEY>` from the package to the hosted Nexus repository `general-npm` (`proxy-npmjs` is a read-only proxy and returns 404 on publish). Nexus credentials are `op://Dats.Team/Nexus/{username,password}`; acquire them through `1password-handoff` and pass them through a temporary private `--userconfig`.
 
@@ -196,14 +198,13 @@ There is no root application package manager or conventional build.
 
 ### Typical validation
 
-```bash
-python3 cicd-check.py
-```
+There is no working repository-wide gate. `cicd-check.py` pins cicd `6.2.3` while most files include `8.x`, so it reports errors almost everywhere; read its values rules (list-shaped `ingress`, `whitelist.files`, `vault.paths`, no `unified:` wrapper, no CPU limit) as schema hints for the files you change. Validate a pipeline change by running the consuming app pipeline with `CI_DEPLOY_REF=<deploy branch>` where its stub supports it (`mostbet-next`, `mostbet-core`).
 
 Treat secret migration/export commands as state-changing. Never run them as validation.
 
 ### Routing cautions
 
+- App repositories include their pipeline from `deploy` `master`: a merged change is live in the next pipeline of every consumer.
 - The repository contains many product namespaces, but for this skill the primary cross-project owner is `deploy/mostbet-next`.
 - Shared CI refs and environment values are volatile; read current YAML.
 - A frontend deployment change may require source Dockerfile or runtime environment verification in `mostbet-next`.
@@ -291,7 +292,9 @@ Validate changed JSON configuration separately. Full suite execution is operatio
 
 ### Routing cautions
 
-- Changes to metric names, labels, groups, test names, profiles, units, or aggregation can break both performance consumers.
+- Changes to metric names, labels, groups, test names, profiles, units, or aggregation can break both performance consumers. A config `slug` becomes the `testName` label that `sitespeed-lcp-export` maps in `TESTNAME_TO_DIMENSIONS`.
+- The Sitespeed version is pinned in `Dockerfile`, `run.sh` and `deploy/playbooks/deploy_and_run.yml`; the default suite set per host is `default_test_names` in that playbook, which is authoritative over the READMEs.
+- `tests/scripts/auth.cjs` sets `disable_notifications=true` and blocks `*multiauth*` for injected tokens; both are contracts with `mostbet-next` auth behavior.
 - Preproduction and production targets depend on deployed frontend environments and ingress configuration.
 - Catchpoint WPT logic overlaps with `sitespeed-lcp-export`; it is duplicated, not imported.
 
@@ -347,10 +350,11 @@ Use dry-run operations before any Grafana write. Do not deploy dashboards or ale
 
 ### Purpose
 
-Provides two Python CLI flows:
+Provides three Python CLI flows:
 
-1. Query monthly Sitespeed LCP through Grafana/VictoriaMetrics-compatible APIs and write mapped values to Google Sheets.
-2. Submit, collect, aggregate, and export Catchpoint WebPageTest results to Google Sheets.
+1. `sitespeed-lcp-export`: query monthly Sitespeed LCP through Grafana/VictoriaMetrics-compatible APIs and write mapped values to Google Sheets.
+2. `wpt-export`: submit, collect, aggregate, and export Catchpoint WebPageTest results to Google Sheets.
+3. `performance-degradation-report`: read both sources back from the sheet and publish month-over-month degradations to Confluence.
 
 ### Stack
 
@@ -383,7 +387,7 @@ make test
 make dry
 ```
 
-Google Sheets writes and Catchpoint submissions are external side effects. Use dry-run paths unless the user explicitly requests apply/submit.
+Google Sheets writes and Catchpoint submissions are external side effects. Use dry-run paths unless the user explicitly requests apply/submit. The CLI skips non-empty cells without `--overwrite`, but the CI variable `OVERWRITE` defaults to `"true"`, so scheduled and UI apply jobs overwrite.
 
 ### Routing cautions
 
