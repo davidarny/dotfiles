@@ -47,7 +47,7 @@ case "$ASSIGNEE" in *[!A-Za-z0-9._-]*) die 'invalid assignee' ;; esac
 for cmd in git glab jq curl; do command -v "$cmd" >/dev/null 2>&1 || die "missing command: $cmd"; done
 git check-ref-format "refs/heads/$TARGET" >/dev/null || die 'invalid target branch'
 if [ "$MODE" = push ]; then
-  [[ "$SOURCE_BRANCH" =~ ^[A-Z]+-[0-9]+$ ]] || die 'push needs --branch with an exact Jira key'
+  [[ "$SOURCE_BRANCH" =~ ^[A-Z]+-[0-9]+(-[a-z0-9]+)*$ ]] || die 'push needs --branch named <KEY> or <KEY>-<suffix>'
   [[ "$EXPECTED_REMOTE" =~ ^[0-9a-f]{40}$|^[0-9a-f]{64}$ ]] || die 'push needs --expected-remote with the original full SHA'
   [[ "$PREPARED_SHA" =~ ^[0-9a-f]{40}$|^[0-9a-f]{64}$ ]] || die 'push needs --prepared-sha with the verified full SHA'
 fi
@@ -118,7 +118,7 @@ else
       printf '%s\t%s\t%s\t%s\t%s\n' "$iid" "$branch" "$target" "$state" "${worktree:--}"
       continue
     fi
-    if ! [[ "$branch" =~ ^[A-Z]+-[0-9]+$ ]]; then fail "INVALID_BRANCH $iid $branch"; continue; fi
+    if ! [[ "$branch" =~ ^[A-Z]+-[0-9]+(-[a-z0-9]+)*$ ]]; then fail "INVALID_BRANCH $iid $branch"; continue; fi
     local_head="$(git rev-parse --verify "refs/heads/$branch" 2>/dev/null)"
     if [ -n "$local_head" ] && [ "$local_head" != "$source" ]; then fail "SKIP_LOCAL_DIVERGED $iid $branch"; continue; fi
     if git merge-base --is-ancestor "$BASE" "$source"; then
