@@ -38,7 +38,7 @@ url = "https://mcp.exa.ai/mcp"
 headers = { x-api-key = "${EXA_API_KEY}" }
 
 [hindsight]
-url = "https://api.hindsight.vectorize.io/mcp/shared-memory/"
+url = "https://api.hindsight.vectorize.io/mcp/default/"
 headers = { Authorization = "Bearer ${HINDSIGHT_MCP_TOKEN}" }
 
 [atlassian-jira-dc]

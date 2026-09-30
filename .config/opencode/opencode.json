@@ -44,7 +44,7 @@
     },
     "hindsight": {
       "type": "remote",
-      "url": "https://api.hindsight.vectorize.io/mcp/shared-memory/",
+      "url": "https://api.hindsight.vectorize.io/mcp/default/",
       "headers": {
         "Authorization": "Bearer {env:HINDSIGHT_MCP_TOKEN}"
       },

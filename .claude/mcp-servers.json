@@ -34,7 +34,7 @@
   },
   "hindsight": {
     "type": "http",
-    "url": "https://api.hindsight.vectorize.io/mcp/shared-memory/",
+    "url": "https://api.hindsight.vectorize.io/mcp/default/",
     "headers": {
       "Authorization": "Bearer ${HINDSIGHT_MCP_TOKEN}"
     }
