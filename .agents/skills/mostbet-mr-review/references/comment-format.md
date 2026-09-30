@@ -12,6 +12,8 @@ Write one self-contained Russian comment per validated finding.
 
 ## Required structure
 
+Use this structure for a code fix:
+
 ````markdown
 **<Конкретный дефект и его последствие>**
 
@@ -26,7 +28,7 @@ Write one self-contained Russian comment per validated finding.
 ```
 ````
 
-Include the code block when it makes the correction clearer. A short, unambiguous prose fix needs no illustrative patch.
+For a code fix, include a minimal code snippet after `Фикс:` by default. Use the reviewed source's actual identifiers, APIs, types, and repository conventions. Use prose alone for a non-code action or when available source and contract evidence cannot establish a correct snippet; explain that specific evidence gap.
 
 ## Headline
 
@@ -163,7 +165,7 @@ Before posting, confirm:
 - all paths and line numbers match the current head;
 - the trigger and impact are explicit;
 - `Фикс:` addresses the proven cause;
-- the snippet compiles conceptually and does not contradict repository conventions;
+- any included snippet matches the current source, types, caller contracts, and repository conventions, and any behavior-dependent example has passed a focused check;
 - no hedging words hide missing evidence;
 - no sentence contains service commentary unrelated to the finding itself;
 - no AI attribution or internal reasoning appears.

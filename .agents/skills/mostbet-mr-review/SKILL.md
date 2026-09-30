@@ -17,18 +17,18 @@ Load [the comment format](references/comment-format.md) before drafting the firs
 - **Targeted discussion follow-up:** inspect the requested reviewer or discussion scope at the current MR head, with only the requirements, history, source, and artifacts needed to judge those claims. Keep unrelated findings outside the ledger and action scope. Read every requested discussion and reply in that scope, including fixed, superseded, and rejected claims.
 - **Comment rewrite:** the user asks to restate their own existing comments in this workflow's format. Replace each note's body in place with `PUT /projects/:id/merge_requests/:iid/notes/:note_id`, keeping one note per thread. A reply added under the original leaves the old wording standing and is the wrong shape for this request. Validate each restated claim like any other candidate: a comment the user wrote is a claim to prove, not evidence.
 
-For either mode, classify each claim independently. A request to challenge comments calls for counterevidence. A review-only request produces a report; a request to fix findings includes scoped implementation, checks, commit, and push under the shared autonomy policy. Publish replies or resolve discussions when handling those discussions is part of the requested outcome. Resolve only after the concern is verified as addressed or explicitly withdrawn.
+For either mode, classify each claim independently. A request to challenge comments calls for counterevidence. A request to fix findings includes scoped implementation, checks, commit, and push under the shared autonomy policy. Publish replies or resolve discussions when handling those discussions is part of the requested outcome. Resolve only after the concern is verified as addressed or explicitly withdrawn.
 
 ## Review contract
 
-- Review the requested diff, not the whole codebase.
+- Use the diff to define the review scope and compare the base with the head. Judge correctness from complete source at the reviewed head and its real execution paths.
 - Treat applicable repository rules as mandatory review gates. Map changed files to their instructions and audit the final diff; passing tooling or an existing violation does not waive a rule. Validate a diff-introduced rule violation as a candidate.
 - Judge design quality on its own evidence. KISS, DRY, SRP, and YAGNI hold whether or not `code-style/` names them, and an undocumented convention still binds once current usage establishes it. A finding of this kind carries the same bar as any other: the concrete cost in this diff and a fix the file can hold.
 - Treat the task, accessible linked artifacts, current source, tests, manifests, and framework contracts as evidence. Keep the dossier and candidate ledger private.
 - Publish only `valid` new findings. In requested discussion replies, explain rejected claims with counterevidence and inconclusive claims with the missing evidence.
 - Write comments in Russian; keep paths, identifiers, code, and commands in English.
 - Audit a scope constraint the user states for the MR against every file outside its primary area, and give the verdict in the report even when the diff honors it. A constraint such as "tests only, selectors on components are allowed" names the check the user wants run.
-- A review-only request produces a report or drafts. Modify the branch or publish comments only within established authorization.
+- A request to review a GitLab MR includes publishing validated inline findings within the requested review scope and reporting direct links, without a separate approval prompt. Honor explicit draft, local-only, read-only, or report-only limits. Review alone does not authorize branch edits, approvals, or merging.
 
 ## Delegate at the reviewer's level
 
@@ -44,7 +44,7 @@ For either mode, classify each claim independently. A request to challenge comme
    git log <merge-base>..<head-sha> --oneline
    ```
 
-2. Use an isolated clean worktree when the checkout is dirty or on another branch. Preserve user changes.
+2. Reuse a suitable checkout for read-only review. When another agent is editing it, read the pinned diff and source through immutable Git blobs, then revalidate each finding against the latest head before publication. Run checks only when the checkout matches that head and stays stable. Use an isolated clean worktree when required checks need isolation and the user's limits permit it; otherwise wait for the shared checkout. Preserve the other agent's checkout and changes.
 3. From the repository root through each changed file's directory, read the applicable instruction and referenced guides using the current agent's discovery precedence; do not combine mutually exclusive fallback files. Create the project-rule checklist before judging implementation correctness.
 4. If a required guide cannot be read or an applicable conflict cannot be resolved by precedence and task context, stop only the affected review area and report the exact issue. If the head SHA changes, discard stale anchors and revalidate the checklist and every surviving finding.
 
@@ -56,7 +56,9 @@ Read [the task context and artifact protocol](references/task-context.md) before
 
 **Targeted discussion follow-up:** read only the selected discussions and replies at the current MR head, plus the requirements, history, source, callers, and artifacts needed to judge those claims. Keep unrelated findings outside the ledger and action scope; do not expand this into a new full-MR review. Record any material unavailable evidence and stop only the affected claim when it is necessary to decide correctness.
 
-For either mode, build a compact map of intended behavior, changed contracts, relevant callers/callees, flags/configuration, tests, applicable state boundaries, and cross-project edges from `mostbet`. Use CodeGraph for exact symbols and paths when its index belongs to the current worktree; use FFF for file and literal search. Do not infer behavior from the diff alone when unchanged source controls the claim.
+For either mode, build a compact map of intended behavior, changed contracts, relevant callers/callees, flags/configuration, tests, applicable state boundaries, and cross-project edges from `mostbet`.
+
+Before finding discovery, read the complete source files in scope at the pinned head, including unchanged sections. In a full review this means every changed source file; in a targeted follow-up it means the full files needed to judge the selected claims. Trace each changed contract from real callers through callees, shared state, cleanup, and error handling. Read the relevant unchanged modules, tests, and configuration that control those paths. Use CodeGraph for exact symbols and paths when its index belongs to the current worktree; use FFF for file and literal search.
 
 ## 3. Discover and validate candidates privately
 
@@ -92,14 +94,14 @@ For drafts or publication, read [the comment format](references/comment-format.m
 
 **Targeted discussion follow-up:** refresh only the selected discussions, their current head lines, and material requirements/artifacts; verify each requested claim, reply, fix, and resolution independently. Rerun checks affected by that claim. If a mandatory check fails, keep the affected finding or action private.
 
-## 5. Publish only with established authorization
+## 5. Publish validated findings
 
-Publish through GitLab only when the user explicitly requests publication or the conversation already establishes that authorization. Use `glab` for `gitlab.dats.tech`, fetch fresh MR versions and SHAs immediately before posting, and verify the returned position for each new inline finding or the exact discussion ID for an existing-thread reply. Use the `glab-mr` JSON inline flow when native anchoring is unavailable; consult [glab-api](../glab-api/SKILL.md) only when the required REST operation or pagination is not covered there. A general resolvable discussion is the last placement fallback, with the limitation reported only to the user. Publish the complete validated batch for a full review; for a targeted follow-up, publish only the authorized response or fix for the selected discussions. In a comment rewrite, send each new body with `PUT` to that note's id and confirm the returned body is the one you wrote. Leave new threads unresolved, and revalidate if the head changes between audit and posting.
+Publish the validated findings through GitLab under the review contract without asking for separate publication approval. Use `glab` for `gitlab.dats.tech`, fetch fresh MR versions and SHAs immediately before posting, and verify the returned position for each new inline finding or the exact discussion ID for an existing-thread reply. Use the `glab-mr` JSON inline flow when native anchoring is unavailable; consult [glab-api](../glab-api/SKILL.md) only when the required REST operation or pagination is not covered there. A general resolvable discussion is the last placement fallback, with the limitation reported only to the user. Publish the complete validated batch for a full review; for a targeted follow-up, publish only the authorized response or fix for the selected discussions. In a comment rewrite, send each new body with `PUT` to that note's id and confirm the returned body is the one you wrote. Leave new threads unresolved, and revalidate if the head changes between audit and posting.
 
 A published comment stays yours to correct. When later evidence shows a claim in it was overstated, wrong, or weaker than its `Фикс:` implies, rewrite that note with the corrected text and say so in the completion report.
 
 ## 6. Report completion
 
-Complete the requested result rather than stopping at an intermediate checkpoint: a full review ends with a verified report or authorized publication; a targeted follow-up covers every requested discussion and only its authorized action; a re-review uses the current head.
+Complete the requested result rather than stopping at an intermediate checkpoint: a full review ends with a verified report and direct links to every published finding; a targeted follow-up covers every requested discussion and only its authorized action; a re-review uses the current head.
 
 Lead with the review outcome, then the findings or observed behavior that support it. When no candidate survives, say plainly that there are no findings in the reviewed changes and summarize useful completed checks. Keep revision SHAs, candidate counts, access logs, and the full evidence ledger in working records. Use descriptive links for findings and evidence that the reader needs. Apply the global communication rules instead of appending a checklist of unperformed work or unaffected systems. Reader-friendly reporting does not reduce the investigation, freshness, or validation requirements above.
