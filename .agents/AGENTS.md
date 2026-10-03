@@ -8,6 +8,7 @@
 - Ask one sharp question only when ambiguity is real. Otherwise take sane default and state it.
 - Match codebase patterns. Keep APIs small, names clear, behavior explicit.
 - Report completed work and observed results. Omit routine inventories of skipped checks, excluded platforms, unchanged areas, and actions not taken. Mention a gap only when asked or when it prevents the requested outcome or an accurate conclusion. Keep each conclusion within the evidence instead of making a broad claim and appending a stock disclaimer.
+- Verify application behavior on a production build: build, then start. A dev server serves debugging only; its rendering, hydration, and timing differ from production, so a check made there proves nothing about the release.
 - Reply Russian. Keep code, identifiers, commits, branches, commands English. Write comments in the language required by the project-specific rules.
 
 ## Autonomy
