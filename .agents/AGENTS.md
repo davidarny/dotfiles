@@ -78,6 +78,7 @@
 
 ## Dats.Team Jira status changes
 
+- Before creating a separate issue for existing work, check the original issue and linked MR. Reuse them for work already implemented or covered there. Create a separate issue only for an independent scope of work or when the user explicitly requests separate tracking.
 - Before planning work on a Jira issue, read every linked issue (parent, child, related, cause, duplicate) in full — description and comments — and follow their links one more level when they touch the same code or decision. Linked issues carry agreed decisions, overlapping open work, and known defects in the same code path.
 - When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
 - When the assigned Jira work and its required checks and deliverables are complete, ensure the issue is in `Ревью` before the final response. Read its current status, follow the available workflow path to `Ревью`, and verify the resulting status. If Jira offers no valid path, report the exact workflow blocker.
