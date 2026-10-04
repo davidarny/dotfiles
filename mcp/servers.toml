@@ -38,7 +38,8 @@ url = "https://mcp.exa.ai/mcp"
 headers = { x-api-key = "${EXA_API_KEY}" }
 
 [hindsight]
-url = "https://api.hindsight.vectorize.io/mcp/default/"
+# Self-hosted on ai-memory; see the ai-memory skill.
+url = "https://194-247-187-96.sslip.io/mcp/personal/"
 headers = { Authorization = "Bearer ${HINDSIGHT_MCP_TOKEN}" }
 
 [atlassian-jira-dc]

@@ -18,7 +18,7 @@ url = "https://mcp.exa.ai/mcp"
 env_http_headers = { x-api-key = "EXA_API_KEY" }
 
 [mcp_servers.hindsight]
-url = "https://api.hindsight.vectorize.io/mcp/default/"
+url = "https://194-247-187-96.sslip.io/mcp/personal/"
 bearer_token_env_var = "HINDSIGHT_MCP_TOKEN"
 
 [mcp_servers.atlassian-jira-dc]

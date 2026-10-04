@@ -1,0 +1,5 @@
+194-247-187-96.sslip.io {
+	reverse_proxy hindsight:8888 {
+		flush_interval -1
+	}
+}

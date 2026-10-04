@@ -44,7 +44,7 @@
     },
     "hindsight": {
       "type": "remote",
-      "url": "https://api.hindsight.vectorize.io/mcp/default/",
+      "url": "https://194-247-187-96.sslip.io/mcp/personal/",
       "headers": {
         "Authorization": "Bearer {env:HINDSIGHT_MCP_TOKEN}"
       },

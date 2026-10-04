@@ -1,0 +1,72 @@
+# Self-hosted Hindsight memory for coding agents on ai-memory.
+# Secrets live in .env next to this file (mode 600): HINDSIGHT_DB_PASSWORD, HINDSIGHT_API_KEY.
+# The LLM runs on the ChatGPT subscription through the Codex login in /root/.codex.
+name: hindsight
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hindsight
+      POSTGRES_PASSWORD: ${HINDSIGHT_DB_PASSWORD:?set HINDSIGHT_DB_PASSWORD in .env}
+      POSTGRES_DB: hindsight
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hindsight -d hindsight"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight-api:0.10.2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HINDSIGHT_API_DATABASE_URL: postgresql://hindsight:${HINDSIGHT_DB_PASSWORD}@db:5432/hindsight
+      HINDSIGHT_API_LLM_PROVIDER: openai-codex
+      HINDSIGHT_API_LLM_MODEL: gpt-6-luna
+      # When the weekly Codex quota runs out, fall back to the Luna Reserve pool.
+      # Codex routes the "gpt-reserve" slug to that separate weekly allowance.
+      HINDSIGHT_API_LLM_1_PROVIDER: openai-codex
+      HINDSIGHT_API_LLM_1_MODEL: gpt-reserve
+      HINDSIGHT_API_LLM_STRATEGY: '{"mode": "failover"}'
+      HINDSIGHT_API_LLM_MAX_CONCURRENT: "4"
+      HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
+      HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
+      # Mental models refresh after consolidation; cap it to once an hour per model.
+      HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS: "3600"
+      HINDSIGHT_API_WORKER_ID: ai-memory
+    volumes:
+      # Must be owned by UID 1000: Hindsight rewrites auth.json when it refreshes the token.
+      - /root/.codex:/home/hindsight/.codex
+    ports:
+      - "127.0.0.1:8888:8888"
+    networks: [internal, web]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [hindsight]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [web]
+
+networks:
+  internal:
+  web:
+
+volumes:
+  pg_data:
+  caddy_data:
+  caddy_config:
