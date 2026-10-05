@@ -46,6 +46,7 @@ Run Compose commands from `/opt/hindsight`:
 - Status and logs: `docker compose ps`, `docker compose logs --tail=100 hindsight`.
 - Change config: edit the asset in this skill, copy it to `/opt/hindsight/`, run `docker compose up -d`, and commit the asset.
 - Upgrade: bump the `hindsight-api` tag in the asset, then deploy it as above; migrations run on startup.
+- A restart drops every MCP session; each connected agent gets one `session expired` error, and its next call reconnects.
 - Verify after any change: `curl -s -o /dev/null -w '%{http_code}' https://194-247-187-96.sslip.io/health` gives 200, the same POST to `/mcp/personal/` without a key gives 401, and an MCP recall from an agent returns memories.
 
 ## Banks

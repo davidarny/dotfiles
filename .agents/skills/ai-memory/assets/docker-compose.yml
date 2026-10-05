@@ -37,6 +37,8 @@ services:
       HINDSIGHT_API_LLM_1_MODEL: gpt-reserve
       HINDSIGHT_API_LLM_STRATEGY: '{"mode": "failover"}'
       HINDSIGHT_API_LLM_MAX_CONCURRENT: "4"
+      # The Codex models drift into Russian, Mongolian or Turkish on English input.
+      HINDSIGHT_API_LLM_OUTPUT_LANGUAGE: English
       HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
       HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
       # Mental models refresh after consolidation; cap it to once an hour per model.
