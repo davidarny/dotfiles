@@ -29,6 +29,7 @@ Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and 
 Hindsight calls the ChatGPT subscription through the `openai-codex` provider: `gpt-6-luna` first, then `gpt-reserve`. Codex routes the `gpt-reserve` slug to the Luna Reserve pool, a separate weekly allowance that opens when the main limit is exhausted. When both are exhausted, retain extraction, consolidation and mental-model refreshes defer until the reset; recall needs no LLM and keeps working.
 
 - Check the quota: `ssh ai-memory python3 - < scripts/codex-quota.py` (read-only).
+- Mental-model refreshes run through reflect, which defers on a `gpt-6-luna` quota error instead of falling over to `gpt-reserve`; the deferred task keeps the old reset time even after an early reset. Once the main quota is back, cancel those pending `refresh_mental_model` operations (`DELETE /v1/default/banks/personal/operations/{id}`) and refresh each model (`POST .../mental-models/{id}/refresh`); a model whose last refresh failed is skipped by consolidation until one succeeds.
 - Spend usage-reset credits only on the user's explicit request.
 - Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`).
 
