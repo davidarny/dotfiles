@@ -87,11 +87,17 @@
 
 - Before creating a separate issue for existing work, check the original issue and linked MR. Reuse them for work already implemented or covered there. Create a separate issue only for an independent scope of work or when the user explicitly requests separate tracking.
 - Before planning work on a Jira issue, read every linked issue (parent, child, related, cause, duplicate) in full — description and comments — and follow their links one more level when they touch the same code or decision. Linked issues carry agreed decisions, overlapping open work, and known defects in the same code path.
-- When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
+- When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Exclude waiting for resource slots, installs, builds, tests, CI, or access, and exclude cancelled work. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
 - When the assigned Jira work and its required checks and deliverables are complete, ensure the issue is in `Ревью` before the final response. Read its current status, follow the available workflow path to `Ревью`, and verify the resulting status. If Jira offers no valid path, report the exact workflow blocker.
 - Treat work as ready for `Ревью` or task-owned cleanup only after every material, testable hypothesis has been actively checked and all planned validations are complete; lack of a measured optimization is inconclusive, and any real external blocker must be named with conclusions limited to verified facts.
 - Move an issue to `Нужен фидбек` only when a specific missing fact or external decision blocks progress after checking the evidence and viable technical choices. Before the transition, publish and verify a Jira comment explaining the blocker, what was checked, the precise question, and who needs to answer it. Make a defensible technical choice yourself when no external decision is needed.
 - Cancel an issue only when evidence supports stopping work. Before the transition, publish and verify a Jira comment explaining the reason and linking a duplicate or successor when one exists. For either transition, inspect the available workflow and fields through the Dats.Team Atlassian route below, then verify the final status and saved comment.
+
+## Dats.Team time tracking
+
+- When asked to log time, distribute it from the current date forward across Monday–Friday only, with a maximum of 6 hours per working day across all issues. Count existing entries toward each day's limit and use the user's Jira timezone. A different period or limit requires an explicit user instruction.
+- Use recorded active effort or the agreed realistic estimate as the task's booking total. Deduct time already logged for the same work and preserve existing entries. Keep estimates distinct from measured time.
+- Read back saved worklogs and verify issue totals, dates, weekdays, and the daily limit. After an ambiguous write, check existing entries before retrying to avoid duplicates.
 
 ## References
 
