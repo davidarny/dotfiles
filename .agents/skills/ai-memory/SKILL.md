@@ -17,12 +17,16 @@ description: Administer the self-hosted Hindsight memory server `ai-memory` (194
 |---|---|
 | Compose project `hindsight` | `/opt/hindsight/docker-compose.yml`; the source of truth is [assets/docker-compose.yml](assets/docker-compose.yml) |
 | TLS reverse proxy | `/opt/hindsight/Caddyfile`, from [assets/Caddyfile](assets/Caddyfile) |
-| Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Personal/Hindsight Self-hosted/password`) and `HINDSIGHT_DB_PASSWORD` (server only) |
+| Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Personal/Hindsight Self-hosted/password`), `OPENROUTER_API_KEY` (= `op://Hobby/OpenRouter/API key`) and `HINDSIGHT_DB_PASSWORD` (server only) |
 | Data | Docker volumes `hindsight_pg_data` (Postgres 18 + pgvector) and `hindsight_caddy_data` (certificates) |
 | Codex login | `/root/.codex`, mounted into the container and owned by UID 1000 |
 | Public endpoint | `https://194-247-187-96.sslip.io`; MCP for the bank `personal` at `/mcp/personal/` |
 
-Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and rejects requests without `Authorization: Bearer $HINDSIGHT_API_KEY` (401). Embeddings and the reranker run locally on the CPU; the bank re-embeds on import.
+Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and rejects requests without `Authorization: Bearer $HINDSIGHT_API_KEY` (401). Embeddings run locally on the CPU; the bank re-embeds on import.
+
+## Reranker
+
+Recall reranks 300 candidates with `cohere/rerank-v3.5` through OpenRouter (about 1 s per recall, roughly $0.003). The local MiniLM-L6 cross-encoder took 36–344 s per recall here because the VPS loses over half its CPU to hypervisor steal. Choose a replacement by Hindsight's own reranker benchmark (`vectorize-io/hindsight-benchmarks`, `results/leaderboard/reranker`), not general leaderboards: inside Hindsight, Cohere v3 matched MiniLM while Cohere 4 Pro/Fast and Voyage rerank-2 ranked worse.
 
 ## LLM and quota
 

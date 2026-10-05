@@ -1,5 +1,6 @@
 # Self-hosted Hindsight memory for coding agents on ai-memory.
-# Secrets live in .env next to this file (mode 600): HINDSIGHT_DB_PASSWORD, HINDSIGHT_API_KEY.
+# Secrets live in .env next to this file (mode 600): HINDSIGHT_DB_PASSWORD, HINDSIGHT_API_KEY,
+# OPENROUTER_API_KEY.
 # The LLM runs on the ChatGPT subscription through the Codex login in /root/.codex.
 name: hindsight
 
@@ -40,6 +41,11 @@ services:
       HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
       # Mental models refresh after consolidation; cap it to once an hour per model.
       HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS: "3600"
+      # The local CPU reranker took 40+ s per recall on this VPS; Cohere v3.5 matches
+      # its quality in Hindsight's reranker benchmark.
+      HINDSIGHT_API_RERANKER_PROVIDER: openrouter
+      HINDSIGHT_API_RERANKER_OPENROUTER_MODEL: cohere/rerank-v3.5
+      HINDSIGHT_API_RERANKER_OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
       HINDSIGHT_API_WORKER_ID: ai-memory
     volumes:
       # Must be owned by UID 1000: Hindsight rewrites auth.json when it refreshes the token.
