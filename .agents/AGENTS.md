@@ -104,7 +104,7 @@
 
 These files hold rules for specific situations. When a trigger below applies, read the whole file before acting; its rules are as mandatory as this file. Paths are relative to `~/.agents/`.
 
-- [references/dats-team.md](references/dats-team.md): Dats.Team work. Read it before working in a Dats.Team project (`~/Developer/Dats.Team`, Mostbet), before acting on a Jira, Confluence, or `gitlab.dats.tech` URL or issue key, and before any request to a Dats.Team host or MCP server (`atlassian-jira-dc`, `atlassian-confluence-dc`, `grafana`, `elasticsearch-main`, `mostbet-elasticsearch`, `minio`, `testrail`). It holds the GlobalProtect network preflight, branch, commit, MR, and comment conventions, the cleanup step, and the Atlassian MCP route.
+- [references/dats-team.md](references/dats-team.md): Dats.Team work. Read it before working in a Dats.Team project (`~/Developer/Dats.Team`, Mostbet), before acting on a Jira, Confluence, or `gitlab.dats.tech` URL or issue key, and before any request to a Dats.Team host or MCP server (`atlassian-jira-dc`, `atlassian-confluence-dc`, `grafana`, `elasticsearch-main`, `mostbet-elasticsearch`, `sitespeed-minio`, `heapdumps-minio`, `testrail`). It holds the GlobalProtect network preflight, branch, commit, MR, and comment conventions, the cleanup step, and the Atlassian MCP route.
 - [references/agent-config.md](references/agent-config.md): agent machine configuration. Read it before setting up or changing Claude, Codex, OpenCode, or Pi, their MCP servers, skills, plugins, instruction files, or sync. It holds config paths, secrets in agent configs, cross-agent portability, and shared-skill registration.
 
 ## Navigation

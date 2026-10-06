@@ -92,14 +92,25 @@ env_vars = ["TESTRAIL_API_KEY"]
 TESTRAIL_URL = "http://media.test8bit.com/testrail"
 TESTRAIL_USERNAME = "readonly@8bitov.com"
 
-[mcp_servers.minio]
+[mcp_servers.sitespeed-minio]
 command = "/bin/sh"
-args = ["-c", "AWS_ACCESS_KEY_ID=\"$MINIO_ACCESS_KEY_ID\" AWS_SECRET_ACCESS_KEY=\"$MINIO_SECRET_ACCESS_KEY\" exec \"$0\" \"$@\"", "bunx", "-y", "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"]
-env_vars = ["MINIO_ACCESS_KEY_ID", "MINIO_SECRET_ACCESS_KEY"]
+args = ["-c", "AWS_ACCESS_KEY_ID=\"$SITESPEED_MINIO_ACCESS_KEY_ID\" AWS_SECRET_ACCESS_KEY=\"$SITESPEED_MINIO_SECRET_ACCESS_KEY\" exec \"$0\" \"$@\"", "bunx", "-y", "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"]
+env_vars = ["SITESPEED_MINIO_ACCESS_KEY_ID", "SITESPEED_MINIO_SECRET_ACCESS_KEY"]
 
-[mcp_servers.minio.env]
+[mcp_servers.sitespeed-minio.env]
 AWS_ENDPOINT_URL = "https://minio-synthetic-tests-perf.infra.dats.host"
 AWS_REGION = "eu-west-1"
+ALLOW_WRITE = "false"
+
+[mcp_servers.heapdumps-minio]
+command = "/bin/sh"
+args = ["-c", "AWS_ACCESS_KEY_ID=\"$HEAPDUMPS_MINIO_ACCESS_KEY_ID\" AWS_SECRET_ACCESS_KEY=\"$HEAPDUMPS_MINIO_SECRET_ACCESS_KEY\" exec \"$0\" \"$@\"", "bunx", "-y", "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"]
+env_vars = ["HEAPDUMPS_MINIO_ACCESS_KEY_ID", "HEAPDUMPS_MINIO_SECRET_ACCESS_KEY"]
+
+[mcp_servers.heapdumps-minio.env]
+AWS_ENDPOINT_URL = "https://minio-prod.dats.services"
+AWS_REGION = "eu-west-1"
+S3_BUCKET = "mostbet-front-ssr-heapdumps-prod"
 ALLOW_WRITE = "false"
 
 [mcp_servers.openai-developer-docs]

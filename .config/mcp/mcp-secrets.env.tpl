@@ -11,7 +11,9 @@ export SENTRY_ACCESS_TOKEN='op://Dats.Team/Sentry/API token'
 export ELASTICSEARCH_PASSWORD='op://Dats.Team/Kibana/password'
 export TESTRAIL_API_KEY='op://Dats.Team/TestRail/API key'
 # MinIO keys keep their own names so AWS tools never pick them up by default;
-# mcp/servers.toml maps them to AWS_* for the minio server only.
-export MINIO_ACCESS_KEY_ID='op://Dats.Team/MiniIO/accessKey'
-export MINIO_SECRET_ACCESS_KEY='op://Dats.Team/MiniIO/secretKey'
+# mcp/servers.toml maps them to AWS_* for the *-minio servers only.
+export SITESPEED_MINIO_ACCESS_KEY_ID='op://Dats.Team/MiniIO/accessKey'
+export SITESPEED_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/MiniIO/secretKey'
+export HEAPDUMPS_MINIO_ACCESS_KEY_ID='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/accessKey'
+export HEAPDUMPS_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/secretKey'
 export DATS_TEAM_AI_API_KEY='op://Dats.Team/Dats AI/API key'
