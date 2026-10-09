@@ -5,7 +5,7 @@
  * - Claude Code: `.claude/mcp-servers.json`, installed by `just claude-restore`.
  * - Codex: `.codex/mcp-servers.toml`, installed by `just codex-restore`.
  * - OpenCode: the `mcp` block of `.config/opencode/opencode.json` (stowed).
- * - Pi: `.pi/agent/mcp.json` (stowed), the user-level config of Pi's built-in MCP support.
+ * - Pi: `.agents/mcp.json` (stowed), which `.pi/agent/mcp.json` links to for Pi's built-in MCP support.
  *
  * Secrets stay references: `${VAR}` becomes `{env:VAR}` for OpenCode and
  * `env_vars` / header env references for Codex.
@@ -248,7 +248,7 @@ async function main(check: boolean): Promise<void> {
     [join(REPO, ".claude/mcp-servers.json")]: renderClaude(servers),
     [join(REPO, ".codex/mcp-servers.toml")]: renderCodex(servers),
     [opencodePath]: renderOpencode(servers, await Bun.file(opencodePath).text()),
-    [join(REPO, ".pi/agent/mcp.json")]: renderPi(servers),
+    [join(REPO, ".agents/mcp.json")]: renderPi(servers),
   };
 
   const stale: string[] = [];

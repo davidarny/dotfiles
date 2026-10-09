@@ -153,6 +153,7 @@ $RECYCLE.BIN/
 !.agents/skills.json
 !.agents/skills/
 !.agents/references/
+!.agents/mcp.json
 
 # Bun replaces its global lockfile instead of writing through the stow symlink.
 .bun/install/global/bun.lock
