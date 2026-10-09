@@ -156,6 +156,7 @@ AppleEnabledInputSources = [
   { InputSourceKind = "Keyboard Layout", "KeyboardLayout ID" = 0, "KeyboardLayout Name" = "U.S." },
   { "Bundle ID" = "com.apple.CharacterPaletteIM", InputSourceKind = "Non Keyboard Input Method" },
   { InputSourceKind = "Keyboard Layout", "KeyboardLayout ID" = 19456, "KeyboardLayout Name" = "Russian" },
+  { "Bundle ID" = "com.apple.PressAndHold", InputSourceKind = "Non Keyboard Input Method" },
 ]
 
 [user."com.apple.TextInputMenu"]
@@ -198,7 +199,7 @@ visible = true
 59 = { enabled = false, value = { parameters = [65535, 96, 9437184], type = "standard" } }
 60 = { enabled = true, value = { parameters = [32, 49, 262144], type = "standard" } }
 61 = { enabled = true, value = { parameters = [32, 49, 786432], type = "standard" } }
-64 = { enabled = true, value = { parameters = [32, 49, 524288], type = "standard" } }
+64 = { enabled = false, value = { parameters = [32, 49, 524288], type = "standard" } }
 65 = { enabled = false, value = { parameters = [32, 49, 1572864], type = "standard" } }
 79 = { enabled = false, value = { parameters = [65535, 123, 8650752], type = "standard" } }
 80 = { enabled = true, value = { parameters = [65535, 123, 8781824], type = "standard" } }
@@ -206,6 +207,7 @@ visible = true
 82 = { enabled = true, value = { parameters = [65535, 124, 8781824], type = "standard" } }
 118 = { enabled = false, value = { parameters = [65535, 18, 262144], type = "standard" } }
 159 = { enabled = false, value = { parameters = [65535, 36, 262144], type = "standard" } }
+160 = { enabled = true, value = { parameters = [32, 49, 524288], type = "standard" } }
 162 = { enabled = false, value = { parameters = [65535, 96, 9961472], type = "standard" } }
 164 = { enabled = false, value = { parameters = [65535, 65535, 0], type = "standard" } }
 175 = { enabled = false, value = { parameters = [65535, 65535, 0], type = "standard" } }
@@ -277,7 +279,7 @@ slowKeyDelay = 250
 stickyKey = false
 useStickyKeysShortcutKeys = false
 
-# Desktop & Dock: the Dock (wvous-br-corner 14 = Quick Note in the bottom-right hot corner)
+# Desktop & Dock: the Dock and the bottom-right hot corner
 [user."com.apple.dock"]
 autohide = true
 magnification = true
@@ -287,7 +289,7 @@ orientation = "left"
 mineffect = "scale"
 minimize-to-application = true
 show-recents = false
-wvous-br-corner = 14
+wvous-br-corner = 1
 
 # Desktop & Dock: windows, Stage Manager, and widgets
 [user."com.apple.WindowManager"]
@@ -335,7 +337,6 @@ UserSwitcher = 18
 PasteboardHistoryEnabled = true
 DisabledUTTypes = []
 EnabledPreferenceRules = [
-  "Custom.relatedContents",
   "com.apple.AppStore",
   "com.apple.iBooksX",
   "com.apple.calculator",
@@ -382,9 +383,9 @@ dearchive-into-location = { Selection = "UseSameFolder" }
 dearchive-move-after-location = { Selection = "UseSameFolder" }
 dearchive-move-intermediate-after-location = { Selection = "Delete" }
 
-# Activity Monitor: show all processes
+# Activity Monitor: process view
 [user."com.apple.ActivityMonitor"]
-ShowCategory = 102
+ShowCategory = 100
 
 # Safari
 [user."com.apple.Safari"]
