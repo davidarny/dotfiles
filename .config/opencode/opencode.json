@@ -63,6 +63,32 @@
       "models": {
         "coding-agent-default": {
           "name": "coding-agent"
+        },
+        "coding-agent-light": {
+          "name": "coding-agent-light",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "coding-agent-heavy": {
+          "name": "coding-agent-heavy",
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     }
