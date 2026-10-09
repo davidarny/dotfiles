@@ -6,7 +6,7 @@
         "serve",
         "--mcp"
       ],
-      "directTools": true
+      "exposure": "direct"
     },
     "context7": {
       "command": "bunx",
@@ -17,21 +17,21 @@
       "env": {
         "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
       },
-      "directTools": true
+      "exposure": "direct"
     },
     "exa": {
       "url": "https://mcp.exa.ai/mcp",
       "headers": {
         "x-api-key": "${EXA_API_KEY}"
       },
-      "directTools": true
+      "exposure": "direct"
     },
     "hindsight": {
       "url": "https://194-247-187-96.sslip.io/mcp/personal/",
       "headers": {
         "Authorization": "Bearer ${HINDSIGHT_MCP_TOKEN}"
       },
-      "directTools": true
+      "exposure": "direct"
     }
   }
 }

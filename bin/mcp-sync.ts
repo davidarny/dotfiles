@@ -5,7 +5,7 @@
  * - Claude Code: `.claude/mcp-servers.json`, installed by `just claude-restore`.
  * - Codex: `.codex/mcp-servers.toml`, installed by `just codex-restore`.
  * - OpenCode: the `mcp` block of `.config/opencode/opencode.json` (stowed).
- * - Pi: `.agents/mcp.json` (stowed), the shared global config pi-mcp-adapter reads.
+ * - Pi: `.pi/agent/mcp.json` (stowed), the user-level config of Pi's built-in MCP support.
  *
  * Secrets stay references: `${VAR}` becomes `{env:VAR}` for OpenCode and
  * `env_vars` / header env references for Codex.
@@ -214,18 +214,23 @@ export function renderOpencode(servers: Servers, current: string): string {
 }
 
 /**
- * Renders Pi's shared MCP config.
+ * Renders Pi's MCP config. Every tool gets `direct` exposure, so the model
+ * sees it like a built-in tool, as in the other agents, instead of reaching it
+ * through codemode.
  *
  * @param servers - All servers.
  */
 export function renderPi(servers: Servers): string {
   const mcpServers = Object.fromEntries(
-    serversFor(servers, "pi").map(([name, server]) => [
-      name,
-      server.url
-        ? { url: server.url, headers: mapValues(server.headers), directTools: true }
-        : { command: server.command, args: server.args, env: mapValues(server.env), directTools: true },
-    ]),
+    serversFor(servers, "pi").map(([name, server]) => {
+      const common = { timeout: server.timeout, exposure: "direct" };
+      return [
+        name,
+        server.url
+          ? { url: server.url, headers: mapValues(server.headers), ...common }
+          : { command: server.command, args: server.args, env: mapValues(server.env), ...common },
+      ];
+    }),
   );
   return formatJson({ mcpServers });
 }
@@ -243,7 +248,7 @@ async function main(check: boolean): Promise<void> {
     [join(REPO, ".claude/mcp-servers.json")]: renderClaude(servers),
     [join(REPO, ".codex/mcp-servers.toml")]: renderCodex(servers),
     [opencodePath]: renderOpencode(servers, await Bun.file(opencodePath).text()),
-    [join(REPO, ".agents/mcp.json")]: renderPi(servers),
+    [join(REPO, ".pi/agent/mcp.json")]: renderPi(servers),
   };
 
   const stale: string[] = [];

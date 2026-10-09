@@ -54,6 +54,14 @@ test("Claude keeps ${VAR} references and converts the timeout to milliseconds", 
   expect(remote).toMatchObject({ type: "http", headers: { Authorization: "Bearer ${BEARER}" } });
 });
 
+test("Pi keeps ${VAR} references and the timeout in seconds, and exposes every tool directly", () => {
+  const { local, remote } = JSON.parse(renderPi(SERVERS)).mcpServers;
+
+  expect(local).toMatchObject({ command: "bunx", timeout: 120, exposure: "direct" });
+  expect(local.env.TOKEN).toBe("${TOKEN}");
+  expect(remote).toMatchObject({ headers: { "x-api-key": "${API_KEY}" }, exposure: "direct" });
+});
+
 test("OpenCode uses {env:VAR} and keeps the rest of its config", () => {
   const config = JSON.parse(renderOpencode(SERVERS, JSON.stringify({ $schema: "s", provider: { p: {} } })));
 

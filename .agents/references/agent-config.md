@@ -4,8 +4,8 @@ Rules for setting up or changing Claude, Codex, OpenCode, Pi, their MCPs, skills
 
 - Verify the active config with the agent CLI before editing; a plausible file path is not proof that the agent reads it.
 - Common global instruction paths, when present: Claude `~/.claude/CLAUDE.md`; Codex `~/.codex/AGENTS.md`; OpenCode `~/.config/opencode/AGENTS.md`; Pi `~/.pi/agent/AGENTS.md`.
-- Common runtime config paths, when present: Claude `~/.claude/settings.json` plus user MCP state in `~/.claude.json`; Codex `~/.codex/config.toml`; OpenCode `~/.config/opencode/opencode.json`; Pi `~/.agents/mcp.json` (shared MCP config) plus optional overrides in `~/.pi/agent/mcp.json`. In the dotfiles repo, MCP servers for all four agents come from `mcp/servers.toml` via `just mcp-sync`; change them there.
-- Verify registrations with `claude mcp list`, `codex mcp list`, OpenCode config key inspection, and for Pi `pi list` plus `mcp.json` server-name inspection.
+- Common runtime config paths, when present: Claude `~/.claude/settings.json` plus user MCP state in `~/.claude.json`; Codex `~/.codex/config.toml`; OpenCode `~/.config/opencode/opencode.json`; Pi `~/.pi/agent/mcp.json` (built-in MCP support; a project `.pi/mcp.json` overrides it in trusted projects). In the dotfiles repo, MCP servers for all four agents come from `mcp/servers.toml` via `just mcp-sync`; change them there.
+- Verify registrations with `claude mcp list`, `codex mcp list`, OpenCode config key inspection, and for Pi `pi mcp list`.
 
 ## Secrets in agent configs
 
