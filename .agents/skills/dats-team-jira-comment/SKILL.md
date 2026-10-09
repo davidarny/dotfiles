@@ -26,7 +26,7 @@ Investigation, reporting, finishing a task, creating an MR, or showing a draft d
 
 ## Body
 
-Apply [unslop](../unslop/SKILL.md) for concise natural prose. Lead with the outcome in natural Russian, then include the observations or decisions the reader needs. Report completed work; follow the global communication rules instead of automatically listing skipped checks or scope exclusions. Keep technical bookkeeping in the evidence record and use descriptive links in the comment.
+Apply [unslop](../unslop/SKILL.md) for concise natural prose. Lead with the outcome in natural Russian, then include the observations or decisions the reader needs. Report completed work; follow the global communication rules instead of automatically listing skipped checks or scope exclusions. Keep technical bookkeeping in the evidence record and use descriptive links in the comment. Name pods, builds, and other runtime instances by what tells them apart for the reader (capture time, release, role, observed behavior); generated names and hashes stay in the evidence record.
 
 Choose length and structure for the content. A detailed investigation may use `h3. TL;DR`; a short result needs no summary heading. Use [show-me](../show-me/SKILL.md) when a comparison, sequence, or check/result view helps, rendered in Jira wiki markup. Choose table columns for the actual information; a table is optional. Use a supported list or table rather than an unsupported diagram or a local HTML link. Do not add TL;DR to a `For QA` handoff.
 
