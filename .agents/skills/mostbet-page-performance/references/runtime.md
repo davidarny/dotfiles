@@ -6,7 +6,7 @@ Local work may inspect source and downloaded artifacts or run focused correctnes
 
 ## Performance stands
 
-- Use only `https://preprod14.mostbet-ssr.com` and `https://preprod15.mostbet-ssr.com`. They belong to the performance team; `code-style/16-deploy.md` records that reservation. Every other preprod stand belongs to QA and stays outside this workflow, and so does every `dev*` stand, whatever the deploy mechanism makes reachable.
+- Use only `https://preprod14.mostbet-ssr.com` and `https://preprod15.mostbet-ssr.com`. They belong to the performance team; `code-style/16-deploy.md` records that reservation. These established Sitespeed URLs redirect to the matching `https://preprod14-ssr.dev-mst.com` and `https://preprod15-ssr.dev-mst.com` hosts; keep the suite URLs in place and verify that the redirect preserves the path and query. Treat them as the accepted suite URLs; include a migration when explicitly requested or required by verified route behavior. Every other preprod stand belongs to QA and stays outside this workflow, and so does every `dev*` stand, whatever the deploy mechanism makes reachable.
 - A stand runs the frontend against the `https://mostbet-gate.com` backend (`DEPLOY_ENV=preproduction`, `CLUSTER=stage`, `HELM_RELEASE=web-<release>`), so its timing describes that backend, not production.
 - The preprod suites reach the stands with the cookie `wellcome=in202511`, and no `design=new`: the stand sets that itself.
 
@@ -35,7 +35,7 @@ Read back what a stand actually serves from the `deployInfo` object in the page'
  "pipelineId":"<id>","pipelineUrl":"<url>"}
 ```
 
-Fetch the route from this machine (inside the network) and read that object before and after every measurement round. Reject a stale image, a mismatched revision, a redirect, a guest shell, a skeleton or an error page.
+Fetch the route from this machine (inside the network), follow the matching host redirect only when it preserves the path and query, and read that object before and after every measurement round. Reject a stale image, a mismatched revision, any other redirect, a guest shell, a skeleton or an error page.
 
 `deployedAt` is the **build** job's start, not the moment the stand began serving that revision — the gap runs to ten minutes or more. To decide which measurement passes belong to the new revision, take `finished_at` of the pipeline's `deploy:web` job and discard every pass that started before it.
 
