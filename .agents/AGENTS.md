@@ -114,7 +114,9 @@ Navigation routing is mandatory. When a routed tool below applies, use it first.
 ### MCP availability
 
 - Treat MCP registration and current-session availability as separate states: `* mcp list` confirms registration, not that a tool is callable by the running agent.
-- Never infer that an MCP is unavailable from the initial static tool description. Before declaring any relevant configured MCP unavailable or choosing a fallback, inspect the active dynamic tool catalog (for Codex, `ALL_TOOLS`) and, when a tool is exposed, make one minimal read-only call. Deferred MCP tools may be omitted from the initial description.
+- Treat a user-confirmed or registered MCP as configured. Missing recall, empty tool-search results, or omission from a session's tool projection are discovery gaps, not evidence that the server is absent or broken. A claim of MCP absence based only on those gaps or a guessed tool name is an agent hallucination: withdraw it and verify the configured route.
+- Before declaring any relevant configured MCP unavailable or choosing a fallback, inspect the active dynamic tool catalog (for Codex, `ALL_TOOLS`) by server name and capability, read the actual tool schema, and make one minimal read-only call. Never invent tool names or infer unavailability from the initial static description; deferred tools may be omitted there. An empty focused search does not replace the catalog check.
+- Tool projection can differ between parent and child sessions. When a subagent lacks a configured MCP tool, the parent checks its own catalog and, if the tool is exposed, performs the call and passes the complete relevant result to the subagent. A child's missing export does not establish server unavailability.
 - If a relevant enabled MCP is registered but absent from discovery, probe a known exact tool name when the host supports direct calls. If it is not exported, make one bounded read-only probe through the configured transport or agent CLI. Reuse this diagnosis until configuration or connection state changes. Report the concrete failing layer and use the permitted fallback; do not restart an active user session or loop on unavailable tool discovery. An intentionally disabled registration is not a broken server.
 - Distinguish tool projection, MCP process startup, transport/handshake, authentication, network, backend, and capability failures. Only the concrete failing layer justifies calling that layer unavailable; report the exact probe and error. For Dats.Team MCPs, run the Jira reachability preflight from [references/dats-team.md](references/dats-team.md) first.
 - A result saved to a file because it exceeded the output limit is a successful call, even when the notice starts with `Error:`. Read the whole file before the next step: for single-line JSON, probe its structure with `jq` and extract every record. State how much you read, for example `87/87 records`, before relying on the result. When a client truncates a result without saving it, narrow the query or paginate until the result is complete.
@@ -144,6 +146,8 @@ Use `ast-grep` for code shape search/rewrite. Use FFF for literal text and `rg` 
 Patterns are code: `$VAR` one node, `$$$` variadic nodes, repeated metavariable must match same node. `ast-grep -p '<pattern>' <paths>` searches. `-r '<rewrite>'` previews; apply flag required to write. `--json` for machine output; `ast-grep scan` for YAML rules.
 
 ### Browser automation
+
+Use browser or native computer control only when the user explicitly requests that interaction or grants permission. A review or read-only lookup does not authorize launching a browser or switching to a browser/UI fallback. Missing MCP tool projection or unavailable CDP is a reason to report the access gap and wait for permission, not consent to control a native app. Skill routing rules do not override this permission gate.
 
 `agent-browser` and `browser-use` both drive Chrome over CDP. Route by where the browser runs.
 
