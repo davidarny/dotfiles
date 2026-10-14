@@ -18,6 +18,25 @@ For multi-step Dats.Team work that needs `op` reads, the user-provided service-a
 
 For Jira issues created through the standard issue API, assign `d.arutyunyan` and include `i.tyapkin` in Request participants unless the user names different people. For MST tasks, pass `"assignee": {"name": "d.arutyunyan"}` and `"customfield_10602": [{"name": "i.tyapkin"}]` under `jira_createIssue.customFields`. For another project, resolve its create fields before using the same people. Read the created issue and confirm both fields; correct a missing value before reporting completion. OPS Help Desk portal requests use their own form and infra triage assignment.
 
+## MST Jira workflow
+
+The user supplied the workflow diagram on 2026-10-14. Use it to understand the process; read the issue's current transitions and their fields before each status change. Other projects and issue types may use another workflow.
+
+| Process | Status sequence |
+| --- | --- |
+| Design | `Готово к проектированию` → `Проектирование` → `Согласование проектирования` → `Готово к разработке` |
+| Development and delivery | `Готово к разработке` → `В процессе` → `Ревью` → `Готово к тестированию` → `Тестирование на DEV` → `Тестирование на STAGE` → `Готово к релизу` → `Приемка на проде` |
+| Waiting and rework | `Backlog`, `Нужен фидбек`, `Ожидает Front/Back`, `Доработки`; return through the transitions currently offered by Jira |
+| Additional stages | `Готово к демо`, `Тест Ревью` |
+| Terminal outcomes | `Закрыта` for completed work; `Отмена` for cancelled work |
+
+- The initial arrow enters `Готово к разработке`. The diagram also contains return paths; the main sequence does not require advancing every issue through every stage.
+- A black `Все` marker means a global transition from all workflow statuses, even when its line looks like a loop. The diagram shows one for `Отмена` as well as `Закрыта`. Conditions, permissions, validators, and transition fields can still affect the actions offered for a particular issue and actor; the marker alone does not prove an API call will succeed.
+- Use the explicit `Отмена` transition for cancellation. `Закрыта` and a manually supplied resolution are not substitutes. Do not edit `status` directly or guess transition IDs from another issue.
+- If cancellation is absent from the current transition list, check a route through `Готово к разработке` first. Use an offered intermediate transition, read back the resulting status, then fetch transitions again. Distinguish transitions with the same destination by their IDs and fields; do not assume their conditions or effects are identical.
+- Absence from one status's transition list is insufficient evidence of an administrative blocker. Check the applicable workflow route and actual validation errors before escalating or moving the issue to `Нужен фидбек`. Do not cycle through unrelated testing or release stages to discover actions.
+- Publish and verify the cancellation reason before transitioning. Reuse an existing comment for the same decision; remove a superseded blocker claim when later evidence disproves it. Read back the final `Отмена` status, resolution, and saved comment before reporting cancellation.
+
 ## Dats.Team projects
 
 Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. Ignore this section for unrelated projects.
