@@ -116,9 +116,6 @@ ALLOW_WRITE = "false"
 [mcp_servers.openai-developer-docs]
 url = "https://developers.openai.com/mcp"
 
-[mcp_servers.claude-agent-broker]
-url = "http://127.0.0.1:8765/mcp"
-
 [mcp_servers.proxyman]
 command = "/Applications/Proxyman.app/Contents/MacOS/mcp-server"
 enabled = false

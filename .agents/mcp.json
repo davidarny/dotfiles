@@ -32,6 +32,133 @@
         "Authorization": "Bearer ${HINDSIGHT_MCP_TOKEN}"
       },
       "exposure": "direct"
+    },
+    "atlassian-jira-dc": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@atlassian-dc-mcp/jira@0.35.0"
+      ],
+      "env": {
+        "JIRA_HOST": "jira.dats.tech",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      },
+      "timeout": 120,
+      "exposure": "direct"
+    },
+    "atlassian-confluence-dc": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@atlassian-dc-mcp/confluence@0.35.0"
+      ],
+      "env": {
+        "CONFLUENCE_HOST": "confluence.dats.tech",
+        "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}"
+      },
+      "timeout": 120,
+      "exposure": "direct"
+    },
+    "grafana": {
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec \"$HOME/.go/bin/mcp-grafana\""
+      ],
+      "env": {
+        "GRAFANA_URL": "https://grafana.dats.services",
+        "GRAFANA_API_KEY": "${GRAFANA_API_KEY}"
+      },
+      "timeout": 120,
+      "exposure": "direct"
+    },
+    "sentry": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "@sentry/mcp-server@0.42.0"
+      ],
+      "env": {
+        "SENTRY_HOST": "sentry2.dats.tech",
+        "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
+      },
+      "timeout": 120,
+      "exposure": "direct"
+    },
+    "elasticsearch-main": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "elasticsearch-mcp-server@2.1.3"
+      ],
+      "env": {
+        "ELASTICSEARCH_HOSTS": "https://elastic-logs-htzn-2.infra.dats.host:9200,https://elastic-logs-htzn-3.infra.dats.host:9200,https://elastic-logs-htzn-4.infra.dats.host:9200",
+        "ELASTICSEARCH_USERNAME": "d.arutyunyan",
+        "ELASTICSEARCH_PASSWORD": "${ELASTICSEARCH_PASSWORD}",
+        "DISABLE_HIGH_RISK_OPERATIONS": "true",
+        "VERIFY_CERTS": "false"
+      },
+      "exposure": "direct"
+    },
+    "mostbet-elasticsearch": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "elasticsearch-mcp-server@2.1.3"
+      ],
+      "env": {
+        "ELASTICSEARCH_HOSTS": "https://elastic-logs-mostbet-frnx-1.prod.dats.host:9200",
+        "ELASTICSEARCH_USERNAME": "d.arutyunyan",
+        "ELASTICSEARCH_PASSWORD": "${ELASTICSEARCH_PASSWORD}",
+        "DISABLE_HIGH_RISK_OPERATIONS": "true",
+        "VERIFY_CERTS": "false"
+      },
+      "exposure": "direct"
+    },
+    "testrail": {
+      "command": "uvx",
+      "args": [
+        "testrail-mcp@0.1.5"
+      ],
+      "env": {
+        "TESTRAIL_URL": "http://media.test8bit.com/testrail",
+        "TESTRAIL_USERNAME": "readonly@8bitov.com",
+        "TESTRAIL_API_KEY": "${TESTRAIL_API_KEY}"
+      },
+      "exposure": "direct"
+    },
+    "sitespeed-minio": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"
+      ],
+      "env": {
+        "AWS_ENDPOINT_URL": "https://minio-synthetic-tests-perf.infra.dats.host",
+        "AWS_REGION": "eu-west-1",
+        "AWS_ACCESS_KEY_ID": "${SITESPEED_MINIO_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${SITESPEED_MINIO_SECRET_ACCESS_KEY}",
+        "ALLOW_WRITE": "false"
+      },
+      "exposure": "direct"
+    },
+    "heapdumps-minio": {
+      "command": "bunx",
+      "args": [
+        "-y",
+        "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"
+      ],
+      "env": {
+        "AWS_ENDPOINT_URL": "https://minio-prod.dats.services",
+        "AWS_REGION": "eu-west-1",
+        "AWS_ACCESS_KEY_ID": "${HEAPDUMPS_MINIO_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${HEAPDUMPS_MINIO_SECRET_ACCESS_KEY}",
+        "S3_BUCKET": "mostbet-front-ssr-heapdumps-prod",
+        "ALLOW_WRITE": "false"
+      },
+      "exposure": "direct"
     }
   }
 }

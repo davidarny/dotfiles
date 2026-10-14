@@ -27,26 +27,6 @@ _mcp-secrets-once:
       exit 1
     fi
 
-# Stop before a restore while one of the given agents (claude, codex, pi) runs: it would overwrite the restored config
-[private]
-_closed +agents:
-    #!/usr/bin/env zsh
-    set -euo pipefail
-    names=(${(f)"$(ps -axo comm= | awk -F/ '{ print $NF }')"})
-    running=()
-    for agent in {{agents}}; do
-      case $agent in
-        claude) (( ${names[(Ie)claude]} || ${names[(Ie)Claude]} )) && running+=Claude ;;
-        codex) (( ${names[(Ie)codex]} || ${names[(Ie)Codex]} || ${names[(Ie)ChatGPT]} )) && running+=Codex ;;
-        # Pi runs on node but renames its process to pi.
-        pi) (( ${names[(Ie)pi]} )) && running+=Pi ;;
-      esac
-    done
-    if (( ${#running} )); then
-      echo "✗ Quit ${(j:, :)running} (including this terminal's agent session), then rerun" >&2
-      exit 1
-    fi
-
 # Symlink dotfiles to home directory
 [group('stow')]
 link:
@@ -264,7 +244,7 @@ mcp-sync:
 
 # Install the generated MCP servers into Claude Code and Codex, leaving their other settings alone
 [group('mcp')]
-mcp-restore: (_closed "claude" "codex")
+mcp-restore:
     @bun ./bin/claude-config.ts restore-mcp .claude
     @bun ./bin/codex-config.ts restore-mcp ~/.codex/config.toml .codex
 
@@ -295,17 +275,17 @@ codex-dump:
 pi-dump:
     @bun ./bin/pi-config.ts dump .pi/agent/settings.json
 
-# Replace live Claude Code settings and MCP servers with the repo snapshots; Claude must be closed
+# Replace live Claude Code settings and MCP servers with the repo snapshots
 [group('mcp')]
-claude-restore: (_closed "claude")
+claude-restore:
     @bun ./bin/claude-config.ts restore .claude
 
-# Replace live Pi settings with the repo snapshot; Pi must be closed
+# Replace live Pi settings with the repo snapshot
 [group('mcp')]
-pi-restore: (_closed "pi")
+pi-restore:
     @bun ./bin/pi-config.ts restore .pi/agent/settings.json
 
-# Replace live Codex settings and MCP servers with the repo snapshots; Codex must be closed
+# Replace live Codex settings and MCP servers with the repo snapshots
 [group('mcp')]
-codex-restore: (_closed "codex")
+codex-restore:
     @bun ./bin/codex-config.ts restore ~/.codex/config.toml .codex
