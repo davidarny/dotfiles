@@ -1,6 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "shell": "{env:HOME}/.config/zsh/agent/zsh",
+  "model": "dats.team/coding-agent-heavy",
   "mcp": {
     "codegraph": {
       "type": "local",
