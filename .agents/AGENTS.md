@@ -95,7 +95,7 @@
 - Treat work as ready for `Ревью` or task-owned cleanup only after every material, testable hypothesis has been actively checked and all planned validations are complete; lack of a measured optimization is inconclusive, and any real external blocker must be named with conclusions limited to verified facts.
 - Move an issue to `Нужен фидбек` only when a specific missing fact or external decision blocks progress after checking the evidence and viable technical choices. Before the transition, publish and verify a Jira comment explaining the blocker, what was checked, the precise question, and who needs to answer it. Make a defensible technical choice yourself when no external decision is needed.
 - Cancel an issue only when evidence supports stopping work. Before the transition, publish and verify a Jira comment explaining the reason and linking a duplicate or successor when one exists. For either transition, inspect the available workflow and fields through the Dats.Team Atlassian route below, then verify the final status and saved comment.
-- For MST status routing, follow the workflow in [references/dats-team.md](references/dats-team.md#mst-jira-workflow). If `Отмена` is absent, inspect an available route through `Готово к разработке` and refresh transitions after each step before declaring a blocker. Cancellation ends in `Отмена`; `Закрыта` is a different outcome.
+- For MST status routing, follow the workflow in [references/dats-team.md](references/dats-team.md#mst-jira-workflow). If `Отмена` is absent, move through the available route to `В процессе` and refresh transitions after each step before declaring a blocker. Cancellation ends in `Отмена`; `Закрыта` is a different outcome.
 
 ## Dats.Team time tracking
 
