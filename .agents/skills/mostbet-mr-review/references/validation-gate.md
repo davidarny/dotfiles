@@ -63,6 +63,8 @@ Confirm that the finding concerns behavior introduced, changed, or newly exposed
 
 Compare with the actual base implementation and configuration. A hypothetical optimized baseline or an unrelated future rollout does not establish a regression in the current MR.
 
+For QA reports from a mobile WebView, verify the deployed revision and compare the exact reported URL through base and head. Trace the resulting URL through the tested mobile build's navigation and deep-link handlers using accessible repository sources; a missing local checkout is only a discovery gap. Attribute each reported symptom separately, and finish the producer-to-consumer check or name the actual external blocker before answering whether the MR caused it.
+
 Reject:
 
 - unrelated pre-existing defects;
