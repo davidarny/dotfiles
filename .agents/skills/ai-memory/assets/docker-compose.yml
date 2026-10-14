@@ -22,7 +22,7 @@ services:
     networks: [internal]
 
   hindsight:
-    image: ghcr.io/vectorize-io/hindsight-api:0.10.2
+    image: ghcr.io/vectorize-io/hindsight-api:1.0.0
     restart: unless-stopped
     depends_on:
       db:
