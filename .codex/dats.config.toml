@@ -1,8 +1,0 @@
-model_provider = "dats-team"
-model = "coding-agent-heavy"
-
-[model_providers.dats-team]
-name = "Dats.AI"
-base_url = "https://llm.dats.services/v1"
-env_key = "DATS_TEAM_AI_API_KEY"
-wire_api = "responses"
