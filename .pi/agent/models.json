@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "dats.team": {
+      "name": "Dats.AI",
+      "baseUrl": "https://llm.dats.services/v1",
+      "api": "openai-completions",
+      "apiKey": "${DATS_TEAM_AI_API_KEY}",
+      "models": [
+        {
+          "id": "coding-agent-default",
+          "name": "coding-agent",
+          "input": ["text", "image"]
+        },
+        {
+          "id": "coding-agent-light",
+          "name": "coding-agent-light",
+          "input": ["text", "image"]
+        },
+        {
+          "id": "coding-agent-heavy",
+          "name": "coding-agent-heavy",
+          "input": ["text", "image"],
+          "contextWindow": 1000000
+        }
+      ]
+    }
+  }
+}
