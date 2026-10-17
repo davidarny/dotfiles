@@ -34,7 +34,7 @@
 ## Steering and self-improvement
 
 - Treat user steering during an active task as evidence that the current approach missed the user's intent. Apply the correction, identify the cause, and complete and verify the requested outcome; acknowledgement alone is not a fix.
-- When the cause is reusable, improve the instructions during the task. For this self-improvement, edit only the canonical global `.agents/AGENTS.md` or locally authored skills under `.agents/skills/`. Keep skills installed through `skills` and listed in `.agents/skills.json` upstream-managed; put any needed override in an allowed file.
+- When the cause is reusable, improve the instructions during the task. Put a convention of one project, such as its interface copy or styling, in that project's instruction file; put any other self-improvement only in the canonical global `.agents/AGENTS.md` or locally authored skills under `.agents/skills/`. Keep skills installed through `skills` and listed in `.agents/skills.json` upstream-managed; put any needed override in an allowed file.
 - Create a new locally authored skill only after the original task is complete and verified, using the proven procedure. In the dotfiles repo, add `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter, run `just skills-sync` to link it into all four agents, then run `just doctor` and verify the links resolve to that `SKILL.md`. Resolve any existing destination conflict instead of replacing its contents blindly.
 
 ## Communication
