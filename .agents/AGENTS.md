@@ -94,6 +94,10 @@ When asked to read, audit, or recover context from another agent's session, use 
 - Never run `rm -rf`. To delete files or directories, always use `rf` (trash alias); if it is unavailable, stop and ask the user.
 - Exception: task-owned temporary secret files created under [1password-handoff](skills/1password-handoff/SKILL.md) must be removed with `rm --` on exact verified paths, then `rmdir` for the empty private directory. Do not put these credentials in Trash. This exception does not authorize recursive deletion or removal of original 1Password sources.
 
+## Clipboard
+
+- Agent shells may start without a locale, and `pbcopy` then stores non-ASCII text as MacRoman mojibake. Copy with `LC_ALL=en_US.UTF-8 pbcopy < <file>`, and verify by reading the pasteboard through `NSPasteboard` (for example `osascript -l JavaScript`); a `pbpaste` readback under the same locale hides the corruption.
+
 ## Temporary 1Password handoff
 
 - For multi-step work requiring secrets, use [1password-handoff](skills/1password-handoff/SKILL.md): acquire the required `op://` references and/or managed 1Password env/FIFO data once while the user is available, then reuse a private task-scoped snapshot. This temporary storage is authorized for the current task's required secrets; do not ask for separate permission for each run or copy unrelated credentials.
