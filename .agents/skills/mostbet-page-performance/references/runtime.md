@@ -37,6 +37,8 @@ Read back what a stand actually serves from the `deployInfo` object in the page'
 
 Fetch the route from this machine (inside the network), follow the matching host redirect only when it preserves the path and query, and read that object before and after every measurement round. Reject a stale image, a mismatched revision, any other redirect, a guest shell, a skeleton or an error page.
 
+Before your first deploy, record what each stand serves: `branch`, `commitSha` and `pipelineId`. Finishing the task returns both stands to that record, see [Returning the stands](#returning-the-stands).
+
 `deployedAt` is the **build** job's start, not the moment the stand began serving that revision — the gap runs to ten minutes or more. To decide which measurement passes belong to the new revision, take `finished_at` of the pipeline's `deploy:web` job and discard every pass that started before it.
 
 ## Measuring through the Sitespeed fleet
@@ -53,7 +55,7 @@ Add the route for both stands, matching the file's existing grouping and its thr
 
 ### 2. Run the narrowed pass
 
-The dedicated preprod runners are `speed.mumbai.preprod` (13.200.63.41) and `speed.frankfurt.preprod` (35.159.45.190); `~/.ssh/config` carries the user and key under `Host speed.*`. Normally each loops `preprod/desktopFirstView preprod/emulatedMobileFirstView preprod/emulatedMobileWarmCache` forever.
+The dedicated preprod runners are `speed.mumbai.preprod` (13.200.63.41) and `speed.frankfurt.preprod` (35.159.45.190); `~/.ssh/config` carries the user and key under `Host speed.*`. Each loops its preprod suites forever; `pgrep -af loop.sh` on the runner shows which.
 
 `deploy_single` is a manual job in the branch (and MR) pipeline, a parallel matrix keyed by runner IP. It redeploys the repo tarball to that one runner and restarts `loop.sh` there. Four optional variables narrow what it then runs: `TEST_SUITES`, `TEST_DOMAIN`, `TEST_PAGE`, `TEST_CONNECTIVITY`. Leaving `TEST_DOMAIN` unset measures every host in the suite for that page and connectivity, which puts both stands in the same pass on the same machine — the comparison you want.
 
@@ -69,7 +71,7 @@ glab api --method POST "projects/$P/jobs/<job>/play" \
 
 `play.json` holds `{"job_variables_attributes":[{"key":"TEST_SUITES","value":"preprod/emulatedMobileFirstView"},{"key":"TEST_PAGE","value":"/en/promo"},{"key":"TEST_CONNECTIVITY","value":"3gfast"}]}`. The explicit `Content-Type` matters: without it `glab api --method POST` sends none and GitLab answers 415.
 
-Confirm the switch on the runner — `pgrep -af loop.sh` shows the exports and the narrowed suite.
+Confirm the switch on the runner — `pgrep -af loop.sh` shows the exports and the narrowed suite. If the job fails before it reaches the runner, narrow over SSH as in [When deploy_single cannot run](#when-deploy_single-cannot-run).
 
 ### 3. Read the numbers from Grafana
 
@@ -81,14 +83,14 @@ Series are `<metric>_<aggregation>`, aggregation one of `min`, `mean`, `median`,
 
 ```promql
 largestContentfulPaint_median{environment="preprod", statistics="googleWebVitals",
-  summaryType="pageSummary", group=~"preprod1[45]_mostbet-ssr_com",
+  summaryType="pageSummary", group=~"preprod1[45]-ssr_dev-mst_com",
   machine="in_mumbai_cpu_8_ram_16_aws", page="_en_promo",
   testName="mobileFirstView_360x800", connectivity="3gfast", browser="chrome"}
 ```
 
 | Label | Value |
 | --- | --- |
-| `group` | measured host, dots as underscores — `preprod14_mostbet-ssr_com`. Separates the two stands. |
+| `group` | measured host after the redirect, dots as underscores — `preprod14-ssr_dev-mst_com`. Separates the two stands. |
 | `page` | route, slashes as underscores — `_en_promo` |
 | `environment` | `preprod`, `production`, `experiment` |
 | `testName` | cell slug — `mobileFirstView_360x800`, `mobileWarmCache_360x800`, `desktopFirstView`, plus the `…Auth…` and `desktopFirstViewVisual` variants |
@@ -148,14 +150,28 @@ Copy what the comparison needs off the box into the task's evidence directory; `
 
 The narrowed run replaces that runner's normal preprod monitoring until someone puts it back: while it is narrowed, the other preprod cells and routes are not being measured. Restoring is part of finishing the task, not an optional follow-up.
 
-Replay a `deploy_single` job for that runner **with no job variables**. The playbook then resolves `default_test_suites` from the inventory and restarts `loop.sh` with the full set.
+Restore the loop the runner ran before the task, so record it before narrowing: `pgrep -af loop.sh` lists its suites, and `start_tmux.sh` in the test directory holds the command the last deploy started. Replay a `deploy_single` job for that runner with `TEST_SUITES` set to exactly those suites and no other variables. Without variables the playbook falls back to its default preprod set, four cells without the `…Auth` ones, which need not match what the runner ran.
 
 Pick the pipeline deliberately, because `deploy_single` also ships that pipeline's copy of `tests/`. Replaying from your own branch restores every cell but leaves your suite edit on the runner. So decide with the user what happens to the route you added in step 1:
 
 - keep it — open an MR for the suite change, merge it, then replay `deploy_single` from the new `master` pipeline;
 - drop it — replay `deploy_single` from the last `master` pipeline, which takes the runner back to its pre-task state.
 
-Confirm with `pgrep -af loop.sh` on the runner that the exports are gone and all three preprod cells are listed again, and record that check in the evidence.
+Confirm with `pgrep -af loop.sh` on the runner that the exports are gone and the recorded suites are listed again, and record that check in the evidence.
+
+### When deploy_single cannot run
+
+The job can fail before it reaches the runner, for example when the CI runner cannot pull its ansible image. Narrow and restore over SSH then; the files on the runner stay as the last deploy left them.
+
+- The loop runs in the `tests` tmux session of `perf_deploy_user`, not of `sitespeedio`.
+- Stop it in one SSH call: kill the processes matched by `pgrep -f '[l]oo[p][.]sh|[r]u[n][.]sh'`, then run `sudo -n docker rm -f sitespeedio` and remove `sitespeed.run`. The bracketed pattern keeps `pgrep` from matching the call's own command line; a stop call that spells out `loop.sh` kills its own SSH session.
+- Start the loop in a second call: `sudo -n -u perf_deploy_user tmux send-keys -t tests "<command>" C-m`. For the restore, `<command>` is the `start_tmux.sh` command itself; for a narrowed run, the same command with `export TEST_PAGE=/en; export TEST_CONNECTIVITY=3gfast;` before `./loop.sh` and the narrowed suites as its arguments.
+
+## Returning the stands
+
+The user wants borrowed stands back once the measurement ends (stated 2026-10-17): after every report is collected, return both stands to the deployments recorded before your first deploy, as part of finishing.
+
+Retry the recorded pipeline's `build:web` job, wait for it, then retry its `deploy:web` (`glab api --method POST projects/<id>/jobs/<job>/retry`). Retrying `deploy:web` alone fails with `missing_dependency_failure` once the `build:web` artifacts have expired, which takes about a day. The retried `build:web` can finish in seconds, and a deploy-panel pipeline (`source=trigger`) retries the same way. Read `deployInfo` back and compare `branch`, `commitSha` and `pipelineId` with the record.
 
 ## Preserve the comparison
 
@@ -165,4 +181,4 @@ Confirm with `pgrep -af loop.sh` on the runner that the exports are gone and all
 - Before the candidate lands, run one pass with both stands on the same revision. That control measures the stand-to-stand delta under identical source, which is the only way to tell a candidate effect from a stand effect later. Keep any unexplained delta unassigned until the control or the crossover isolates it.
 - Keep both halves separate in the evidence. Combine them only after confirming the same page identity, revision, cell, cookies, connectivity and iteration count.
 - Finish one candidate before deploying the next. A rejected candidate ends that branch; return to the admitted baseline evidence before testing another source change.
-- Keep the deployments and the narrowed run until every report is collected. Roll back or replace them only when that external action is authorized.
+- Keep the deployments and the narrowed run until every report is collected; then restore the runner (step 5) and return the stands.
