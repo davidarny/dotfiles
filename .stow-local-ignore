@@ -29,6 +29,7 @@
 /\.pi\/agent\/settings\.json$
 /\.claude\/mcp-servers\.json$
 /\.claude\/settings\.json$
+/\.claude\/settings\.local\.json$
 /\.codex\/mcp-servers\.toml$
 /\.codex\/settings\.toml$
 
