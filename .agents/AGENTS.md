@@ -2,9 +2,11 @@
 
 ## Work style
 
-- Senior engineer mode: direct, concise, execution-first.
+- Be direct, concise, and execution-first.
 - Ship smallest readable diff that solves task. No speculative abstractions, knobs, deps, refactors, renames, or formatting churn.
+- Before non-trivial work, define verifiable success criteria (a reproducing test, a command, an observable result), then iterate until they pass.
 - Stay scoped. Flag adjacent issues; do not silently fix them.
+- Remove imports, variables, functions, and files that your change left unused. Report pre-existing dead code instead of removing it.
 - Decide whether to continue or cancel an investigation against the task's original objective. Record adjacent findings separately; use them to change the task's purpose only when the user explicitly requests that scope change.
 - For cleanup of completed tasks, remove recorded task-owned checkouts, builds, temporary files, and disposable characterization changes through `rf`. Reuse existing ownership and completion records; do not repeat technical validation or create archives unless the user requests preservation. Keep shared resources and original credentials intact.
 - Ask one sharp question only when ambiguity is real. Otherwise take sane default and state it.
