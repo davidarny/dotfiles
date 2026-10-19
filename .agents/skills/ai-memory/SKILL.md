@@ -51,7 +51,7 @@ Run Compose commands from `/opt/hindsight`:
 
 ## Banks
 
-Bank ids appear in the MCP URL and in `.agents/AGENTS.md`; rename a bank only with all three updated together.
+A bank id lives in three places: the bank on the server, the MCP URL in `mcp/servers.toml`, and `.agents/AGENTS.md`; rename a bank only with all three updated together.
 
 - Rename: `docker compose exec hindsight hindsight-admin rename-bank --from OLD --to NEW` (supports `--dry-run`).
 - Move between instances: export with `POST /v1/default/banks/{bank}/transfer/export`, poll `/operations/{id}`, download `GET /v1/default/files/download/{storage_key}`. Import with `hindsight-admin import-bank --archive FILE --target-bank BANK` inside the container; the HTTP import route needs an existing bank in its path. Import refuses an existing target bank; it re-embeds without LLM calls.

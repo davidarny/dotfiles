@@ -1,10 +1,10 @@
 # Mostbet Review Comment Format
 
-Apply [unslop](../../unslop/SKILL.md) to every human-facing review text. The rules below describe defect comments, not a mandatory template for all review outcomes.
+Apply `$unslop` to every human-facing review text. The rules below describe defect comments, not a mandatory template for all review outcomes.
 
 ## Outcome notes
 
-For an authorized review summary with no findings, state the outcome and the concrete behavior or completed checks supporting it. Choose short prose, bullets, or [show-me](../../show-me/SKILL.md) when a visual helps. Explain the result in the reader's terms and use descriptive evidence links where useful. Keep the investigation ledger private. The defect headline and `Фикс:` sections do not apply to a clean review summary.
+For an authorized review summary with no findings, state the outcome and the concrete behavior or completed checks supporting it. Choose short prose, bullets, or `$show-me` when a visual helps. Explain the result in the reader's terms and use descriptive evidence links where useful. Keep the investigation ledger private. The defect headline and `Фикс:` sections do not apply to a clean review summary.
 
 ## Defect comments
 
@@ -147,8 +147,8 @@ The author reads the comment once, between other tasks. Write so one pass is eno
 - Put the subject and verb first, then the qualifiers. A clause chain before the main verb makes the reader hold everything in memory before learning what the sentence is about.
 - Choose the plain verb: `проверяет` over `утверждает состояние`, `делает` over `осуществляет`, `нужен` over `используется потребителем`.
 - State the point directly instead of contrasting it with something nobody claimed. `Замер идёт в раннере` beats `Замер идёт не в браузере, а в раннере`.
-- Keep punctuation to periods, commas, and colons, matching [unslop](../../unslop/SKILL.md).
-- Reach for [humanizer](../../humanizer/SKILL.md) when a drafted comment runs long or reads like a specification.
+- Keep punctuation to periods, commas, and colons, matching `$unslop`.
+- Reach for `$humanizer` when a drafted comment runs long or reads like a specification.
 
 Compare:
 

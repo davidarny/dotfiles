@@ -7,7 +7,7 @@ description: Use before multi-step work that needs 1Password secrets or managed 
 
 Complete one credential-acquisition phase before unattended work, then work from a private, task-owned temporary snapshot. This workflow is authorized by the shared instructions for secrets already needed by the user's task. It does not authorize reading unrelated items, sharing secrets with new destinations, or changing 1Password security settings.
 
-Use [1password](../1password/SKILL.md) for CLI access. This skill owns temporary reuse and cleanup. Do not replace an existing task's working snapshot or stop its consumers merely because this skill has been installed.
+Use `$1password` for CLI access. This skill owns temporary reuse and cleanup. Do not replace an existing task's working snapshot or stop its consumers merely because this skill has been installed.
 
 ## 1. Plan the acquisition
 

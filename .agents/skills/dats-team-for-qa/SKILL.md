@@ -33,6 +33,6 @@ Start with `h3. For QA`; put the branch to deploy and the reachable MR link imme
 - `*Fallback*` for a verified fallback path;
 - `*Регрессия*` for source-traced neighboring behavior.
 
-Omit empty headings. Preserve exact routes, flags, response codes, and commands when the tester needs them to reproduce or judge the scenario. Apply [unslop](../unslop/SKILL.md) for reader-first wording and [show-me](../show-me/SKILL.md) when a compact scenario/outcome comparison or sequence helps. Render visuals in Jira-supported markup and choose the form for the actual task. Keep the handoff focused on what the tester should do and observe rather than an inventory of the author's unperformed checks. Do not prepend `h3. TL;DR`.
+Omit empty headings. Preserve exact routes, flags, response codes, and commands when the tester needs them to reproduce or judge the scenario. Apply `$unslop` for reader-first wording and `$show-me` when a compact scenario/outcome comparison or sequence helps. Render visuals in Jira-supported markup and choose the form for the actual task. Keep the handoff focused on what the tester should do and observe rather than an inventory of the author's unperformed checks. Do not prepend `h3. TL;DR`.
 
 Publish For QA in the issue description rather than a comment: replace the existing For QA sections, or append them at the end of the description when absent, and keep the rest byte-identical. A request to write or publish For QA authorizes that description edit and no other field. When only a draft is requested, return the body without a Jira write.

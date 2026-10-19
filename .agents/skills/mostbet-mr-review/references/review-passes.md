@@ -4,10 +4,10 @@ Use these passes after the task dossier and project-rule checklist are ready. Th
 
 ## Independent perspectives
 
-For a full MR review, apply [code-review](../../code-review/SKILL.md) with two separate perspectives:
+For a full MR review, apply `$code-review` with two separate perspectives:
 
 - **Requirements and behavior:** check each relevant requirement and independent correctness invariant against reachable behavior. Trace data and state through the actual callers, error paths, and consumers. Inspect the tests that claim to protect those paths.
-- **Standards and design:** audit documented rules and apply [thermo-nuclear-code-quality-review](../../thermo-nuclear-code-quality-review/SKILL.md) for a dedicated maintainability pass. Look for avoidable branching, indirection, duplicated state, weak type boundaries, misplaced responsibilities, and non-atomic updates. Seek a concrete restructuring that removes complexity while preserving required behavior. Distinguish a mandatory rule from a design judgment.
+- **Standards and design:** audit documented rules and apply `$thermo-nuclear-code-quality-review` for a dedicated maintainability pass. Look for avoidable branching, indirection, duplicated state, weak type boundaries, misplaced responsibilities, and non-atomic updates. Seek a concrete restructuring that removes complexity while preserving required behavior. Distinguish a mandatory rule from a design judgment.
 
 When native subagents are available and delegation is allowed, launch these perspectives in parallel with the same pinned diff, commits, task dossier, and applicable guides. Keep their candidate discovery independent. Give each a bounded scope and require the trigger, impact, source evidence, counterevidence, and a plausible fix for every candidate. If working solo, keep the perspectives as separate passes. A targeted follow-up uses only what the selected discussion needs.
 
@@ -19,7 +19,7 @@ The parent then revalidates candidates, merges duplicates, and orders surviving 
 - Audit mandatory project rules even when tooling also enforces them. A passing tool does not waive a documented rule; verify a candidate rather than guessing that lint covers it.
 - File length, smell labels, speculative future callers, and an imagined cleaner design are prompts to investigate. A structural finding needs a demonstrated maintenance cost, an applicable rule or concrete design problem, and a scoped alternative. Explain that cost honestly instead of inventing a runtime failure.
 - Use Mostbet's validation, publication authority, and [comment format](comment-format.md). Do not publish the two agents' raw reports, force their headings or word limits, or turn review into implementation, approval, or a larger refactor.
-- Apply [caveman-review](../../caveman-review/SKILL.md) only after validation, as a wording pass. Keep enough causal explanation to make the defect and fix understandable; terse output is not a discovery or evidence shortcut.
+- Apply `$caveman-review` only after validation, as a wording pass. Keep enough causal explanation to make the defect and fix understandable; terse output is not a discovery or evidence shortcut.
 
 ## Design principles and convention probes
 
@@ -75,7 +75,7 @@ Keep resource cleanup tied to acquisition even when a sibling operation fails be
 
 ## Other consumers and observable outcomes
 
-When a candidate depends on effects outside the changed module, use [blast-radius](../../blast-radius/SKILL.md). Trace actual consumers, dependency versions, local patches, and lifecycle order, then test the key safety assumption with real code where feasible. Existing Mostbet tools and scope govern this pass; extra companion skills or agents are not required merely because the imported skill names them.
+When a candidate depends on effects outside the changed module, use `$blast-radius`. Trace actual consumers, dependency versions, local patches, and lifecycle order, then test the key safety assumption with real code where feasible. Existing Mostbet tools and scope govern this pass; extra companion skills or agents are not required merely because the imported skill names them.
 
 Group callers by their assumptions rather than applying the same fix everywhere. Compare payload shape, callbacks, default options, flags, and cleanup ownership. Check a neighboring proven solution, but verify its preconditions before reusing it.
 

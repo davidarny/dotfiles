@@ -18,7 +18,7 @@ The full inventory applies to a full MR review. For selected-discussion follow-u
 1. Extract Jira keys from the branch, MR title/description, commits, and links.
 2. Identify the primary task and every referenced parent, epic, subtask, blocker, duplicate, or related issue.
 3. Use `atlassian-jira-dc` first for every Jira read. Do not open Jira in a browser while the MCP is available.
-   For Jira operation details and a permitted MCP fallback, consult [jira-communication](../../jira-communication/SKILL.md). The workspace availability protocol still determines when fallback is allowed.
+   For Jira operation details and a permitted MCP fallback, consult `$jira-communication`. The workspace availability protocol still determines when fallback is allowed.
 4. Record issue keys, titles, types, statuses, updated timestamps, and relationships.
 5. If multiple tasks disagree on scope, preserve the conflict instead of silently choosing one.
 
@@ -64,7 +64,7 @@ Render or open visual artifacts when layout, state, timing, or copy matters. Ext
 
 Do not repeat a finding already raised or fixed in a later diff version.
 
-When pipeline evidence affects the finding, use [glab-ci](../../glab-ci/SKILL.md). For a specific job's log or artifact, use [glab-job](../../glab-job/SKILL.md). Read only relevant evidence; these references do not turn a review into pipeline monitoring, retry, cancellation, or deployment.
+When pipeline evidence affects the finding, use `$glab-ci`. For a specific job's log or artifact, use `$glab-job`. Read only relevant evidence; these references do not turn a review into pipeline monitoring, retry, cancellation, or deployment.
 
 ### Repository
 
