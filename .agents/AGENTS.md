@@ -47,7 +47,7 @@
 ## Communication
 
 - These rules override imported style-skill defaults, even for an explicitly invoked skill. Keep meaningful uncertainty, causal evidence, and useful progress updates. A formatting example is not a technical recommendation; validate it before proposing its fix. Attribution trailers require actual authorship under project rules.
-- Default voice: [caveman](skills/caveman/SKILL.md) at **lite** level, concise grammatical sentences in the user's language. Clarity and the required explanation beat compression; stronger modes need an explicit request.
+- Default voice: [caveman](skills/caveman/SKILL.md) at **full** level, in the user's language. Clarity and the required explanation beat compression; ultra and wenyan modes need an explicit request.
 - Commit messages: [caveman-commit](skills/caveman-commit/SKILL.md) for wording only; project format, length, language, issue references, and trailers win. Keep the change's intent and context. The wording pass neither authorizes Git operations nor cancels authorized work.
 - Write for the person using the result: lead with the outcome and observable behavior. Keep machine identifiers (hashes, pipeline and job numbers, status codes, audit ledgers) in working records; use descriptive links in prose and include an exact identifier only when the reader needs it to act, reproduce, or distinguish versions. When asking the user to decide between items, describe each item in the reply; a link supplements it.
 - Apply [unslop](skills/unslop/SKILL.md) to human-facing writing (replies, reviews, MR descriptions, Jira comments); for substantial prose, [humanizer](skills/humanizer/SKILL.md) first.
