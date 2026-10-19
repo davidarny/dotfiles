@@ -337,10 +337,16 @@ UserSwitcher = 18
 PasteboardHistoryEnabled = true
 DisabledUTTypes = []
 EnabledPreferenceRules = [
+  "Custom.relatedContents",
+  "System.files",
+  "System.folders",
+  "System.iphoneApps",
+  "System.menuItems",
   "com.apple.AppStore",
   "com.apple.iBooksX",
   "com.apple.calculator",
   "com.apple.iCal",
+  "com.anthropic.claudefordesktop",
   "com.apple.AddressBook",
   "com.apple.Dictionary",
   "com.apple.mail",
@@ -353,12 +359,9 @@ EnabledPreferenceRules = [
   "com.apple.Safari",
   "com.apple.shortcuts",
   "com.apple.systempreferences",
+  "ru.keepcoder.Telegram",
   "com.apple.tips",
   "com.apple.VoiceMemos",
-  "System.files",
-  "System.folders",
-  "System.iphoneApps",
-  "System.menuItems",
 ]
 
 [currentHost."com.apple.Spotlight"]
