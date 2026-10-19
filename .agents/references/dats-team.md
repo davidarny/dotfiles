@@ -37,6 +37,23 @@ The user supplied the workflow diagram on 2026-10-14. Use it to understand the p
 - Absence from one status's transition list is insufficient evidence of an administrative blocker. Check the applicable workflow route and actual validation errors before escalating or moving the issue to `Нужен фидбек`. Do not cycle through unrelated testing or release stages to discover actions.
 - Publish and verify the cancellation reason before transitioning. Reuse an existing comment for the same decision; remove a superseded blocker claim when later evidence disproves it. Read back the final `Отмена` status, resolution, and saved comment before reporting cancellation.
 
+## Jira status changes
+
+- Before creating a separate issue for existing work, check the original issue and linked MR. Reuse them for work already implemented or covered there. Create a separate issue only for an independent scope of work or when the user explicitly requests separate tracking.
+- Before planning work on a Jira issue, read every linked issue (parent, child, related, cause, duplicate) in full — description and comments — and follow their links one more level when they touch the same code or decision. Linked issues carry agreed decisions, overlapping open work, and known defects in the same code path.
+- When the user assigns implementation of an existing issue in `Готово к разработке`, inspect the issue and transition fields, estimate the agent's own active effort for investigation, implementation, checks, and CI follow-up, then set a realistic `timetracking.originalEstimate` and move it to `В процессе` before implementation. Exclude waiting for resource slots, installs, builds, tests, CI, or access, and exclude cancelled work. Do not reuse a human developer estimate or a fixed default. Read back the status and estimate.
+- When the assigned Jira work and its required checks and deliverables are complete, ensure the issue is in `Ревью` before the final response. Read its current status, follow the available workflow path to `Ревью`, and verify the resulting status. If Jira offers no valid path, report the exact workflow blocker.
+- Treat work as ready for `Ревью` or task-owned cleanup only after every material, testable hypothesis has been actively checked and all planned validations are complete; lack of a measured optimization is inconclusive, and any real external blocker must be named with conclusions limited to verified facts.
+- Move an issue to `Нужен фидбек` only when a specific missing fact or external decision blocks progress after checking the evidence and viable technical choices. Before the transition, publish and verify a Jira comment explaining the blocker, what was checked, the precise question, and who needs to answer it. Make a defensible technical choice yourself when no external decision is needed.
+- Cancel an issue only when the user asks to cancel the issue itself, or evidence supports stopping its work. A request to drop an approach or topic inside an issue re-scopes the work: keep the issue and continue under it. Before the transition, publish and verify a Jira comment explaining the reason and linking a duplicate or successor when one exists. For either transition, inspect the available workflow and fields through the Atlassian route below, then verify the final status and saved comment.
+- For MST status routing, follow the MST Jira workflow above. If `Отмена` is absent, move through the available route to `В процессе` and refresh transitions after each step before declaring a blocker. Cancellation ends in `Отмена`; `Закрыта` is a different outcome.
+
+## Time tracking
+
+- When asked to log time, distribute it from the current date forward across Monday–Friday only, with a maximum of 6 hours per working day across all issues. Count existing entries toward each day's limit and use the user's Jira timezone. A different period or limit requires an explicit user instruction.
+- Use recorded active effort or the agreed realistic estimate as the task's booking total. Deduct time already logged for the same work and preserve existing entries. Keep estimates distinct from measured time.
+- Read back saved worklogs and verify issue totals, dates, weekdays, and the daily limit. After an ambiguous write, check existing entries before retrying to avoid duplicates.
+
 ## Dats.Team projects
 
 Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. Ignore this section for unrelated projects.
@@ -67,6 +84,19 @@ Applies to Dats.Team projects, normally located under `~/Developer/Dats.Team`. I
 - Say MR, not PR, for GitLab.
 - Write code comments, JSDoc, Jira comments, and GitLab MR review comments in Russian.
 - Dats.Team task worktree: for `mostbet-next`, follow [mostbet-worktrees](../skills/mostbet-worktrees/SKILL.md); it selects the layout supported by the task base, provisions the checkout, and validates Jira-labelled commits. For other repositories, when isolation is needed, create a direct sibling at `<repo-parent>/<repo-name>-<KEY>` using branch `<KEY>` from the current task base, normally `origin/master`, or attach the existing branch. Follow current repository provisioning instructions, inspect `.env.local` metadata before touching it, and use `mise` when dependencies are required.
+
+## Publishing to the team
+
+- A request to review a GitLab MR authorizes publishing validated inline findings within the requested review scope and reporting direct links, unless the user limits the result to draft, local-only, read-only, or report-only work. Review alone does not authorize branch edits, approvals, or merges.
+- Keep 1Password and internal credential/access mechanisms out of Jira, GitLab, and other team-facing publications. Handle agent access problems privately in the coordination chat.
+- Publish For QA only in the Jira issue description through [dats-team-for-qa](../skills/dats-team-for-qa/SKILL.md). Link to it from an MR; do not put QA scenarios in MR descriptions or comments.
+- For automated report comments, lead with the verdict, then group the details under headed sections, with tables for per-item before/after values. Keep the main results table visible; reserve disclosure for long supplementary detail. Keep statistical formulas, raw significance values, internal hashes, and generic diagnostic instructions in linked documentation or artifacts. Review representative normal, warning, and failure outputs as reader-facing content before publishing a template change.
+
+## Performance and monitoring
+
+- For performance investigations, measure and profile the normal user workflow and its dominant stages before ranking proposals. Rank by saved work and scenario frequency; treat rare fast paths as secondary. Before recommending moving checks between stages, establish the actual commit/push cadence (a cadence or workflow frequency the user states is established; measure it only when unknown) and compare the complete workflow: moving the same wait is a feedback-timing change, and batching savings require evidence that batching occurs. Preserve coverage and state where feedback moves.
+- When expanding synthetic monitoring, validate every included route on each target stand in its guest/auth role: HTTP status, final URL, rendered content, and hard/soft 404 detection proven against a missing-page control. Metric presence alone does not establish a valid page measurement.
+- Do not propose A/B tests. The user cancelled further A/B work; resume it only after a new explicit user request.
 
 ## Dats.Team cleanup
 
