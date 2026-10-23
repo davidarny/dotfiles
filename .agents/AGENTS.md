@@ -27,7 +27,7 @@
 ## Steering and self-improvement
 
 - Treat user steering during a task as evidence that the approach missed their intent: apply the correction, find the cause, then complete and verify the outcome. Acknowledgement is not a fix.
-- When the cause is reusable, fix the instructions during the task: a single project's convention goes into that project's instruction file; everything else into `.agents/AGENTS.md` or a locally authored skill under `.agents/skills/`. Skills installed through `skills` and listed in `.agents/skills.json` stay upstream-managed; overrides go into an allowed file.
+- When the cause is reusable, fix the instructions during the task: a single project's convention goes into that project's instruction file; everything else into `.agents/AGENTS.md` or a locally authored skill under `.agents/skills/`. Skills installed through `skills` and listed in `.agents/skills.json` stay upstream-managed; overrides go into an allowed file. Commit and push every instruction or skill change in the dotfiles repository in the same turn; an edited but unpublished rule stays local to one machine.
 - Create a new local skill only after the original task is complete and verified: add `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter, run `just skills-sync`, then `just doctor`, and check the links resolve to that `SKILL.md`. Resolve an existing destination conflict instead of overwriting it.
 - Load [writing-for-agents](skills/writing-for-agents/SKILL.md) before creating or changing agent instructions or skills (`AGENTS.md`, `CLAUDE.md`, their `.local` variants, `/init` output).
 
