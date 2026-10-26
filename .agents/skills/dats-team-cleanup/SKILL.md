@@ -11,7 +11,7 @@ Use before the final response for Dats.Team work, regardless of the current dire
 
 Track in-session:
 
-- named `agent-browser` sessions created for this task, including namespace;
+- named browser sessions created for this task, including namespace;
 - each task-created worktree's source repository, branch, and exact path: either the direct sibling `<repo-name>-<KEY>[-<suffix>]` or `<repo-root>/.worktrees/<KEY>[-<suffix>]`;
 - task-created measurement branches, their local and remote refs, candidate verdict, and base/change commit SHAs;
 - temporary artifacts created outside those worktrees, separately from requested deliverables and evidence;
@@ -22,7 +22,7 @@ Never infer ownership from a path. Before removal, verify the worktree's canonic
 
 ## Cleanup
 
-1. When recorded task-created browser sessions exist, list them with the lifecycle commands in `$agent-browser`, close only those sessions, and recheck them. When none were created, skip browser commands. Leave unnamed, shared, pre-existing, or unrecorded sessions untouched.
+1. When recorded task-created browser sessions exist, list them with the browser tool's lifecycle commands, close only those sessions, and recheck them. When none were created, skip browser commands. Leave unnamed, shared, pre-existing, or unrecorded sessions untouched.
 2. For each recorded worktree, verify registration, layout, branch, and `git status --short --ignored`. A clean ordinary status does not prove ignored files are disposable: inspect their paths and types without opening secrets. Retain unique outputs and local state; discard only known task-generated caches or dependencies. Remove task-owned secret snapshots through `$1password-handoff` before removing their containing worktree. Preserve the worktree if ownership or a needed output is uncertain. From outside it, run `rf <exact-worktree-path>` only after these checks.
 3. After removing worktrees, run `git worktree prune --dry-run --verbose --expire now` in each affected source repository. Run the same command without `--dry-run` only when every listed stale registration is a recorded worktree removed by this task. Otherwise preserve the registrations and report the blocker. Recheck `git worktree list --porcelain`.
 4. Remove separately recorded ordinary temporary artifacts with `rf <exact-path>` after verifying ownership. For task-owned 1Password snapshots, stop consumers, remove each exact recorded secret file with `rm --`, remove its empty private directory with `rmdir --`, and verify absence as `$1password-handoff` requires. Never send secret snapshots to Trash. Preserve requested deliverables, source evidence, and primary-checkout files.
