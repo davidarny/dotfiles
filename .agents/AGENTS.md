@@ -88,7 +88,7 @@ Routing below is mandatory: use the routed tool first. Skipping, switching, or f
 ### Browser and web
 
 - Browser or native computer control only on the user's explicit request or permission. A review or read-only lookup authorizes no browser; a missing MCP projection or unavailable CDP means report the access gap and wait, not control a native app. Skill routing does not override this gate.
-- `agent-browser` for local work (the user's logged-in Chrome, page inspection, screenshots, form flows, exploratory QA; also the local mode of `browser-use`). `browser-use` with `start_remote_daemon(<name>)` for cloud browsers (parallel isolated sessions, bot-protected sites, residential proxies, hosts without local Chrome); it bills until `stop_remote_daemon(<name>)` or timeout, so stop it when done. When a host's built-in browser route fails, continue through `agent-browser` in the same turn; a conclusion that needs page behavior is finished only after the page was observed.
+- `agent-browser` for browser work (the user's logged-in Chrome, page inspection, screenshots, form flows, exploratory QA). When a host's built-in browser route fails, continue through `agent-browser` in the same turn; a conclusion that needs page behavior is finished only after the page was observed.
 - Public web research: Exa first (`web_search_exa` for discovery, `web_fetch_exa` for known URLs and full content). Built-in search, open, or fetch only when Exa is absent, errors, or stays insufficient after one focused retry, with the reason. Purpose-built or private connectors and mandated official-doc tools take precedence over Exa. `Auth: Not logged in` is non-blocking: call an exposed tool once before declaring a server unavailable.
 
 ## References

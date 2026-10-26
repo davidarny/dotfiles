@@ -12,12 +12,6 @@
     "blast-radius": {
       "source": "cursor/plugins"
     },
-    "browser-harness": {
-      "source": "browser-use/browser-harness"
-    },
-    "browser-use": {
-      "source": "browser-use/browser-use"
-    },
     "code-review": {
       "source": "mattpocock/skills"
     },
@@ -88,9 +82,6 @@
       "source": "github/awesome-copilot"
     },
     "research": {
-      "source": "mattpocock/skills"
-    },
-    "resolving-merge-conflicts": {
       "source": "mattpocock/skills"
     },
     "show-me": {
