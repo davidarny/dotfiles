@@ -18,6 +18,9 @@
     "codebase-design": {
       "source": "mattpocock/skills"
     },
+    "council": {
+      "source": "t3dotgg/tstack"
+    },
     "diagnosing-bugs": {
       "source": "mattpocock/skills"
     },
