@@ -2,9 +2,9 @@
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-bun = "1.4.3"
+bun = "1.4.4"
 go = "1.27.3"
-java = "27.0.0"
+java = "27.0.1"
 node = "26.12.1"
 rust = "1.99.1"
 yarn = "latest"
