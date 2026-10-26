@@ -27,6 +27,9 @@
     "frontend-design": {
       "source": "anthropics/skills"
     },
+    "git-merge-conflicts": {
+      "source": "kapicic/git-merge-conflict-skill"
+    },
     "gitlab-cli-skills": {
       "source": "vince-winkintel/gitlab-cli-skills"
     },
