@@ -1,18 +1,16 @@
 # Mostbet Review Comment Format
 
-Apply `$unslop` to every human-facing review text. The rules below describe defect comments, not a mandatory template for all review outcomes.
+Apply `$unslop` to every human-facing review text. The structure below is for defect comments only.
 
 ## Outcome notes
 
-For an authorized review summary with no findings, state the outcome and the concrete behavior or completed checks supporting it. Choose short prose, bullets, or `$show-me` when a visual helps. Explain the result in the reader's terms and use descriptive evidence links where useful. Keep the investigation ledger private. The defect headline and `Фикс:` sections do not apply to a clean review summary.
+A summary with no findings states the outcome and the concrete behavior or completed checks supporting it, in short prose, bullets, or `$show-me`, with descriptive evidence links. The ledger stays private; the defect headline and `Фикс:` do not apply.
 
 ## Defect comments
 
-Write one self-contained Russian comment per validated finding.
+One self-contained Russian comment per validated finding.
 
 ## Required structure
-
-Use this structure for a code fix:
 
 ````markdown
 **<Конкретный дефект и его последствие>**
@@ -28,11 +26,11 @@ Use this structure for a code fix:
 ```
 ````
 
-For a code fix, include a minimal code snippet after `Фикс:` by default. Use the reviewed source's actual identifiers, APIs, types, and repository conventions. Use prose alone for a non-code action or when available source and contract evidence cannot establish a correct snippet; explain that specific evidence gap.
+Include a minimal snippet after `Фикс:` by default, with the reviewed source's actual identifiers, APIs, types, and repository conventions. Use prose alone for a non-code action or when source and contract evidence cannot establish a correct snippet; explain that evidence gap.
 
 ## Headline
 
-Use a bold factual statement. Include the consequence when it improves precision.
+A bold factual statement, with the consequence when it improves precision.
 
 Good:
 
@@ -50,59 +48,32 @@ Avoid:
 
 ## Evidence narrative
 
-Write a compact causal chain:
+A compact causal chain:
 
 ```text
 changed code → reachable trigger → incorrect state/behavior → user or system impact
 ```
 
-Use:
+Use exact paths and current line numbers; the exact Jira requirement or artifact when the defect is requirement-specific; backticked identifiers, flags, values, and component names; concrete state sequences such as `[enter, leave]`; actual row counts, defaults, and return values; the precise reason an existing guard or test is insufficient.
 
-- exact paths and current line numbers;
-- the exact Jira requirement or artifact when the defect is requirement-specific;
-- backticked identifiers, flags, values, and component names;
-- concrete state sequences such as `[enter, leave]`;
-- actual row counts, defaults, and return values when relevant;
-- the precise reason an existing guard or test is insufficient.
-
-Do not:
-
-- dump the private validation checklist;
-- cite an artifact that was only listed but not inspected;
-- speculate about unsupported future changes;
-- cite a path without explaining the behavior;
-- use vague impact language;
-- repeat the same finding across multiple lines;
-- mention that an AI generated or co-authored the comment.
+Never dump the private validation checklist, cite an artifact that was listed but not inspected, speculate about future changes, cite a path without the behavior, use vague impact language, repeat one finding across several lines, or mention AI generation or co-authorship.
 
 ## No service commentary
 
-The published comment contains only the defect, evidence, impact, and fix. Never add prefaces, suffixes, or asides about the review process, comment placement, fallbacks, or tooling behavior.
-
-Keep any operational context needed by the user in the completion report, never in the MR discussion.
+The comment holds only the defect, evidence, impact, and fix: no prefaces, suffixes, or asides about the review process, comment placement, fallbacks, or tooling. Operational context for the user goes in the completion report.
 
 ## Fix section
 
-Start with the literal prefix `Фикс:`.
-
-The fix should be:
-
-- minimal;
-- consistent with repository patterns;
-- directly tied to the proven cause;
-- safe for the branches discussed in the evidence;
-- concise enough to review inline.
-
-Prefer a focused snippet over a large patch. Do not present a broad refactor as mandatory when a local correction solves the defect.
+Start with the literal prefix `Фикс:`. The fix is minimal, consistent with repository patterns, tied to the proven cause, safe for the branches in the evidence, and short enough to review inline. A broad refactor is never mandatory when a local correction solves the defect.
 
 ### Snippet quality
 
-The author reads the snippet as the shape to copy, so write it the way the file would hold it.
+The author copies the snippet's shape, so write it the way the file would hold it.
 
-- Establish the repository's convention by counting current usage rather than by recall. Naming of module constants, named types versus inline shapes, and file placement all vary per repo, and `code-style/` plus `eslint.config.mjs` frequently document none of them. Report the count when the user questions the choice.
-- Give every object, array, or schema its own line per entry. A declaration collapsed onto one line hides the shape the comment is asking for.
-- Name each nested literal the fix would extract, including the ones the defect did not mention. A snippet that extracts one nested block and leaves its siblings inline contradicts its own `Фикс:`.
-- Run a snippet whose correctness depends on library behavior, then keep the result private unless the user asks. Extraction that silently changes a generated value turns the fix into a new defect.
+- Establish the repository's convention by counting current usage, not by recall: naming of module constants, named types versus inline shapes, and file placement vary per repo, and `code-style/` plus `eslint.config.mjs` often document none of them. Report the count when the user questions the choice.
+- Give every object, array, or schema entry its own line; a one-line declaration hides the shape the comment asks for.
+- Name each nested literal the fix would extract, including siblings the defect did not mention; extracting one block and leaving its siblings inline contradicts the `Фикс:`.
+- Run a snippet whose correctness depends on library behavior; keep the result private unless the user asks. Extraction that silently changes a generated value is a new defect.
 
 ## Full example
 
@@ -133,22 +104,18 @@ const observer = createIntersectionObserver(entries => {
 
 ## Concision rules
 
-- Prefer two evidence paragraphs or fewer.
-- Keep the title to one line.
-- Keep the code example to the smallest meaningful hunk.
-- Omit background the author already knows unless it proves causality.
-- Do not add greetings, praise, summaries, or sign-offs.
+Two evidence paragraphs or fewer, a one-line title, the smallest meaningful hunk. Omit background the author knows unless it proves causality. No greetings, praise, summaries, or sign-offs.
 
 ## Plain Russian
 
-The author reads the comment once, between other tasks. Write so one pass is enough.
+The author reads once, between other tasks.
 
-- One idea per sentence. A sentence carrying a location, a mechanism, and a consequence at once splits into three.
-- Put the subject and verb first, then the qualifiers. A clause chain before the main verb makes the reader hold everything in memory before learning what the sentence is about.
-- Choose the plain verb: `проверяет` over `утверждает состояние`, `делает` over `осуществляет`, `нужен` over `используется потребителем`.
-- State the point directly instead of contrasting it with something nobody claimed. `Замер идёт в раннере` beats `Замер идёт не в браузере, а в раннере`.
-- Keep punctuation to periods, commas, and colons, matching `$unslop`.
-- Reach for `$humanizer` when a drafted comment runs long or reads like a specification.
+- One idea per sentence: location, mechanism, and consequence are three sentences.
+- Subject and verb first, qualifiers after.
+- Plain verbs: `проверяет` over `утверждает состояние`, `делает` over `осуществляет`, `нужен` over `используется потребителем`.
+- State the point directly, without contrasting it with something nobody claimed: `Замер идёт в раннере` beats `Замер идёт не в браузере, а в раннере`.
+- Punctuation: periods, commas, colons.
+- `$humanizer` when a draft runs long or reads like a specification.
 
 Compare:
 
@@ -158,14 +125,4 @@ Compare:
 
 ## Pre-publication text check
 
-Before posting, confirm:
-
-- the headline states exactly one validated defect;
-- every factual assertion is supported by the validation record;
-- all paths and line numbers match the current head;
-- the trigger and impact are explicit;
-- `Фикс:` addresses the proven cause;
-- any included snippet matches the current source, types, caller contracts, and repository conventions, and any behavior-dependent example has passed a focused check;
-- no hedging words hide missing evidence;
-- no sentence contains service commentary unrelated to the finding itself;
-- no AI attribution or internal reasoning appears.
+Confirm one validated defect in the headline; every assertion backed by the validation record; paths and line numbers matching the current head; explicit trigger and impact; `Фикс:` addressing the proven cause; any snippet matching current source, types, caller contracts, and conventions, with a behavior-dependent example checked; no hedging over missing evidence, service commentary, AI attribution, or internal reasoning.
