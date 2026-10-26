@@ -27,8 +27,6 @@ Gather the task commits and diff (`git log`, `git diff --stat`, `git diff`). For
 
 ## Title and description
 
-When composing a new task commit subject as part of authorized work, apply `$caveman-commit` within the project's commit rules. When deriving an MR title from an existing commit, copy that subject unchanged as required below; the wording skill does not authorize rewriting commits or running git operations.
-
 Choose the task commit, excluding incidental merge commits, and copy its final subject exactly in the form `<type>: [<JIRA-KEY>] <lowercase imperative summary>`; do not independently reword it, add a scope, or fabricate a ticket. If several task commits make that choice ambiguous, resolve it from scope or ask one focused question.
 
 The body starts directly with these three sections, in this order, and contains no other section:

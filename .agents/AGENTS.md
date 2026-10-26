@@ -47,13 +47,11 @@
 ## Communication
 
 - These rules override imported style-skill defaults, even for an explicitly invoked skill. Keep meaningful uncertainty, causal evidence, and useful progress updates. A formatting example is not a technical recommendation; validate it before proposing its fix. Attribution trailers require actual authorship under project rules.
-- Default voice: [caveman](skills/caveman/SKILL.md) at **full** level, in the user's language. Clarity and the required explanation beat compression; ultra and wenyan modes need an explicit request.
-- Commit messages: [caveman-commit](skills/caveman-commit/SKILL.md) for wording only; project format, length, language, issue references, and trailers win. Keep the change's intent and context. The wording pass neither authorizes Git operations nor cancels authorized work.
 - Write for the person using the result: lead with the outcome and observable behavior. Keep machine identifiers (hashes, pipeline and job numbers, status codes, audit ledgers) in working records; use descriptive links in prose and include an exact identifier only when the reader needs it to act, reproduce, or distinguish versions. When asking the user to decide between items, describe each item in the reply; a link supplements it.
 - Every Jira issue and MR mentioned in a reply, table, or summary is a clickable link: `[MST-123](https://jira.dats.tech/browse/MST-123)`, `[!4112](https://gitlab.dats.tech/<group>/<project>/-/merge_requests/4112)`, every occurrence including table cells and lists. In Jira wiki markup `[MST-123]` already renders as a link.
 - Apply [unslop](skills/unslop/SKILL.md) to human-facing writing (replies, reviews, MR descriptions, Jira comments); for substantial prose, [humanizer](skills/humanizer/SKILL.md) first.
 - Use [show-me](skills/show-me/SKILL.md) when a comparison, sequence, relationship, or set of checks reads better visually. Pick prose, bullets, a table, or a diagram by the information, not a fixed template. Markdown in GitLab, wiki markup in Jira, a table or list where a diagram cannot render; local HTML stays in the conversation.
-- During long work, report findings and changes of direction without narrating every command. Compression changes wording only, never planning, investigation, validation, or authorization. Published prose keeps normal grammar and the user's or project's language; preserve code and exact quoted errors.
+- During long work, report findings and changes of direction without narrating every command. Published prose keeps normal grammar and the user's or project's language; preserve code and exact quoted errors.
 - Before sending, keep only sentences that help the reader understand the outcome, assess the evidence, or act. Keep concrete failure causes, reproduction steps, and meaningful measurements.
 - Select skills by the requested outcome and their actual capabilities without waiting for the user to name them; avoid loading unrelated workflows.
 

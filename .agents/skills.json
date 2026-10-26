@@ -18,12 +18,6 @@
     "browser-use": {
       "source": "browser-use/browser-use"
     },
-    "caveman-commit": {
-      "source": "juliusbrussee/caveman"
-    },
-    "caveman-review": {
-      "source": "juliusbrussee/caveman"
-    },
     "code-review": {
       "source": "mattpocock/skills"
     },

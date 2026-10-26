@@ -25,7 +25,7 @@ const LAUNCH_AGENT = "local.dotfiles.mcp-secrets-env";
 /** The 1Password SSH agent socket that `env.zsh` and `~/.ssh/config` use. */
 const SSH_AGENT_SOCKET = join(HOME, "Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock");
 
-/** A skill link in the global instructions, e.g. `skills/caveman/SKILL.md`. */
+/** A skill link in the global instructions, e.g. `skills/unslop/SKILL.md`. */
 const SKILL_LINK = /skills\/([a-z0-9-]+)\/SKILL\.md/g;
 
 /** How many drifted macOS settings the report lists before summarizing the rest. */

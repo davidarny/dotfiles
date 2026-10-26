@@ -19,8 +19,6 @@ The parent then revalidates candidates, merges duplicates, and orders surviving 
 - Audit mandatory project rules even when tooling also enforces them. A passing tool does not waive a documented rule; verify a candidate rather than guessing that lint covers it.
 - File length, smell labels, speculative future callers, and an imagined cleaner design are prompts to investigate. A structural finding needs a demonstrated maintenance cost, an applicable rule or concrete design problem, and a scoped alternative. Explain that cost honestly instead of inventing a runtime failure.
 - Use Mostbet's validation, publication authority, and [comment format](comment-format.md). Do not publish the two agents' raw reports, force their headings or word limits, or turn review into implementation, approval, or a larger refactor.
-- Apply `$caveman-review` only after validation, as a wording pass. Keep enough causal explanation to make the defect and fix understandable; terse output is not a discovery or evidence shortcut.
-
 ## Design principles and convention probes
 
 Documentation lags practice, so a missing rule proves nothing about quality. Judge the diff against the design principles first, then against the conventions current usage establishes.
