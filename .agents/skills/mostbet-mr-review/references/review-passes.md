@@ -11,6 +11,8 @@ Apply `$code-review` with two separate perspectives:
 
 With native subagents and delegation allowed, run both in parallel on the same pinned diff, commits, dossier, and guides, with independent discovery, a bounded scope each, and trigger, impact, source evidence, counterevidence, and a plausible fix required per candidate. Solo, run them as separate passes. A follow-up uses only what the selected discussion needs.
 
+An MR authored by the user (`d.arutyunyan`) gets a third perspective: one Sol reviewer started as in `$sol-loop` steps 1–2, with its round 1 brief on the pinned base and head. Its findings are candidates like any other; a fix of them pushed under this review goes through the sol-loop rounds the global rule requires before push. Skip it when Sol is unreachable or the user asked to work without subagents, and say so in the report.
+
 The parent revalidates candidates, merges duplicates, and orders surviving findings by consequence while keeping each tagged as behavior defect, rule violation, or design concern. Agent agreement, persuasive wording, accepted replies, and resolved threads are not correctness evidence.
 
 ### Mostbet overrides for imported skills
