@@ -67,7 +67,7 @@ args = ["--python", "3.12", "elasticsearch-mcp-server@2.1.3"]
 env_vars = ["ELASTICSEARCH_PASSWORD"]
 
 [mcp_servers.elasticsearch-main.env]
-ELASTICSEARCH_HOSTS = "https://elastic-logs-htzn-2.infra.dats.host:9200,https://elastic-logs-htzn-3.infra.dats.host:9200,https://elastic-logs-htzn-4.infra.dats.host:9200"
+ELASTICSEARCH_HOSTS = "https://elastic-logs-main-frnx-1.prod.dats.host:9200,https://elastic-logs-main-frnx-2.prod.dats.host:9200,https://elastic-logs-main-frnx-3.prod.dats.host:9200"
 ELASTICSEARCH_USERNAME = "d.arutyunyan"
 DISABLE_HIGH_RISK_OPERATIONS = "true"
 VERIFY_CERTS = "false"
@@ -78,7 +78,7 @@ args = ["--python", "3.12", "elasticsearch-mcp-server@2.1.3"]
 env_vars = ["ELASTICSEARCH_PASSWORD"]
 
 [mcp_servers.mostbet-elasticsearch.env]
-ELASTICSEARCH_HOSTS = "https://elastic-logs-mostbet-frnx-1.prod.dats.host:9200"
+ELASTICSEARCH_HOSTS = "https://elastic-logs-mostbet-frnxse-1.prod.dats.host:9200,https://elastic-logs-mostbet-frnxse-2.prod.dats.host:9200,https://elastic-logs-mostbet-frnxse-3.prod.dats.host:9200"
 ELASTICSEARCH_USERNAME = "d.arutyunyan"
 DISABLE_HIGH_RISK_OPERATIONS = "true"
 VERIFY_CERTS = "false"
