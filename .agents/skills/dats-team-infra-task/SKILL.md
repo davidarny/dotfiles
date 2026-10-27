@@ -5,7 +5,7 @@ description: Use when a host, network path, service, or pipeline needs the Dats.
 
 # Dats.Team infra tickets
 
-A developer account cannot create an issue in `INFRASTRUC` directly; Help Desk portal requests land there as ordinary issues. The request that uncovered an infra-owned cause (a host that stopped answering, a blocked network path, a service or pipeline that needs an operator) authorizes the ticket, and the published ticket is the deliverable. Write it in Russian with `$jira-syntax` markup.
+A developer account cannot create an issue in `INFRASTRUC` directly; Help Desk portal requests land there as ordinary issues. The request that uncovered an infra-owned cause (a host that stopped answering, a blocked network path, a service or pipeline that needs an operator) authorizes the ticket, and the published ticket is the deliverable. An ask that comes from your own risk assessment rather than a fault (rotating exposed credentials, purging logs or images, tightening access) is the user's decision, even when the Jira task says to agree the need with infra: show the user the evidence and the proposed ask, and file after they confirm (the user cancelled an unconfirmed rotation request, 2026-10-27). Write it in Russian with `$jira-syntax` markup.
 
 ## Establish the evidence
 
