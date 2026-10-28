@@ -31,6 +31,7 @@ Before reading evidence or touching any system, run [preflight](references/prefl
 - Creating, provisioning, or committing from a task worktree: [Mostbet worktrees](../mostbet-worktrees/SKILL.md) first.
 - Configuring, launching, monitoring, or exporting Catchpoint WebPageTest: [WPT investigations](references/wpt.md) first; it holds the whole REST sequence (credential, endpoints, payload, node/device/connection ids, result field map). Follow it through completed exports and page-identity validation, not just submission.
 - Pushing candidate revisions, triggering GitLab build/deploy pipelines, or reading any preprod measurement: [runtime and captures](references/runtime.md) first; it holds the whole preprod path (stands, deploy readback, narrowed Sitespeed pass, Grafana series first, on-box reports as fallback, the runner restore that ends the task).
+- Capturing a page from this machine (Playwright, CDP, `curl`) or counting loaded bytes, images, coverage, or bundle modules: [captures and byte accounting](references/captures.md) first.
 - Choosing or implementing a candidate, collecting runs, or assessing comparability: the relevant sections of [candidate verification](references/candidate-verification.md); its implementation section applies only when changing a candidate is in scope.
 
 ## Workflow

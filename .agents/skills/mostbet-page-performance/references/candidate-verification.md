@@ -28,6 +28,15 @@ Before editing source or triggering a candidate build for JS or HTML work:
 
 An unknown link or contribution means more attribution; source possibility and a cheap edit admit nothing.
 
+## Measured hypotheses
+
+Closed in MST-215555; re-propose only with new evidence against the premise:
+
+- Head `preconnect` or `dns-prefetch` for `NEXT_CDN_HOST`. Production already sends `Link: <cdn>; rel=preconnect; crossorigin` as a response header (Next 16 emits it while no `next/font/local` declaration preloads), headers and first body bytes arrive under a millisecond apart, and the first CDN stylesheet request starts 11 ms after the headers, so an in-document hint gains at most ~10 ms. The CDN connection (DNS+TCP+TLS 0.53–0.65 s) stays on the critical path; only 103 Early Hints could start it earlier. Chrome keeps two CDN sockets: credentialed for CSS/JS, opened at stylesheet discovery, and anonymous from the crossorigin preconnect, used by fonts.
+- Roboto `preload: true`. It preloads all four files (109 KB) through `Link: rel=preload; as=font` headers, RTL locales included. On preprod 3gfast Roboto text painted 1.3–3.2 s earlier, but desktop FCP rose 80–106 ms, LCP 164–378 ms, TTFB 30 ms: rejected.
+
+Open hypothesis: `dns-prefetch` for the image hosts (`upload2`, `upload22`), whose LCP banner waits 300–460 ms for DNS on production.
+
 ## Test one candidate
 
 Validate an existing candidate's diff and evidence; implement or revise only when changes are in scope.

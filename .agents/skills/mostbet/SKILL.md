@@ -37,7 +37,9 @@ A small review correction runs the affected checks and required repository gates
 ## Environment and evidence
 
 - Use the configured `mise` Node/npm and verify the runtime scripts actually use.
-- Before running, comparing, or diagnosing `mostbet-next` E2E locally, read [local E2E](references/e2e-local.md).
+- Before running, comparing, or diagnosing `mostbet-next` E2E locally, and before retrying or classifying a failed `mr:test` or `mr:e2e` job, read [local E2E](references/e2e-local.md).
+- Before querying `mostbet-next` server logs in Elasticsearch, read [SSR logs](references/ssr-logs.md).
+- Before a Node version bump, read [Node bump](references/node-bump.md).
 - Browser flags, authentication setup, and measurement transport changes stay in the synthetic repository when the cause belongs there.
 - Observability: the available MCP first. After a verified MCP transport or capability failure, use the service's documented HTTP API with the configured credentials and bounded queries, credentials kept out of arguments, logs, and artifacts; reuse the diagnosis within the task. A broken MCP does not make the backend unavailable.
 - Cross-project conclusions distinguish source/CI dependencies, deployment configuration, and telemetry/API contracts (edge types and source locations in the [relationship map](references/relationship-map.md)). Verify inferred edges before relying on them; report only the affected repositories and the evidence the decision needs.

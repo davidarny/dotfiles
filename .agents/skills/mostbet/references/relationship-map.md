@@ -87,7 +87,7 @@ Potential `operational/config` and external API contracts, established per task.
 
 ### `mostbet-core -> deploy`
 
-`explicit` CI include (`deploy/mostbet/core/.gitlab-ci.yml`, switchable through `CI_DEPLOY_REF`): tags created by `make` targets drive prerelease/release publishing, Figma token sync pushed to `master`, and Storybook stands; MR pipelines run the checks.
+`explicit` CI include (`deploy/mostbet/core/.gitlab-ci.yml`, switchable through `CI_DEPLOY_REF`): tags created by `make` targets drive release publishing, Figma token sync pushed to `master`, and Storybook stands; MR pipelines run the checks.
 
 - Impact: changing tag patterns, publish commands or Nexus settings in `deploy` changes how every `@core/*` release happens without a core source change.
 

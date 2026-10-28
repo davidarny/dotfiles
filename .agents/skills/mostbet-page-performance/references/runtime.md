@@ -69,7 +69,7 @@ glab api --method POST "projects/$P/jobs/<job>/play" \
 
 `play.json` holds `{"job_variables_attributes":[{"key":"TEST_SUITES","value":"preprod/emulatedMobileFirstView"},{"key":"TEST_PAGE","value":"/en/promo"},{"key":"TEST_CONNECTIVITY","value":"3gfast"}]}`. The explicit `Content-Type` matters: without it `glab api --method POST` sends none and GitLab answers 415.
 
-Confirm on the runner: `pgrep -af loop.sh` shows the exports and the narrowed suite. If the job fails before reaching the runner, narrow over SSH per [When deploy_single cannot run](#when-deploy_single-cannot-run).
+Confirm on the runner: `pgrep -af loop.sh` shows the exports and the narrowed suite. If the job fails, continue over SSH per [When deploy_single cannot run](#when-deploy_single-cannot-run).
 
 ### 3. Read the numbers from Grafana
 
@@ -158,6 +158,8 @@ Confirm with `pgrep -af loop.sh` on the runner that the exports are gone and the
 ### When deploy_single cannot run
 
 The job can fail before reaching the runner, for example when the CI runner cannot pull its ansible image. Narrow and restore over SSH then; the runner's files stay as the last deploy left them.
+
+A failure at the image build step («Сборка docker-образа», `no space left on device` on a full runner disk) comes after the job stopped the loop and delivered the files, its own `start_tmux.sh` included, and leaves the runner idle. Start that delivered run on the existing image: `ssh <runner> 'sudo -n -u perf_deploy_user /home/sitespeedio/performance-synthetic-monitoring-tests/start_tmux.sh'`, then confirm with `pgrep -af loop.sh`.
 
 - The loop runs in the `tests` tmux session of `perf_deploy_user`, not of `sitespeedio`.
 - Stop it in one SSH call: kill the processes matched by `pgrep -f '[l]oo[p][.]sh|[r]u[n][.]sh'`, then `sudo -n docker rm -f sitespeedio` and remove `sitespeed.run`. The bracketed pattern keeps `pgrep` from matching the call's own command line; a stop call spelling out `loop.sh` kills its own SSH session.

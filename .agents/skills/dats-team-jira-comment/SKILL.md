@@ -13,7 +13,7 @@ From the current request and context:
 
 - `Draft` prepares text without Jira writes.
 - `Publish` adds one new comment, only with explicit publication authorization.
-- `Edit` changes one existing comment, only when its target is explicitly identified or confirmed.
+- `Edit` changes one existing comment, only when its target is explicitly identified or confirmed. A correction to a published report edits that comment in place rather than adding a new one.
 
 Investigation, reporting, finishing a task, creating an MR, or showing a draft does not authorize a Jira write. Comment permission excludes fields, status, assignee, links, attachments, and other issue state.
 
@@ -23,6 +23,7 @@ Investigation, reporting, finishing a task, creating an MR, or showing a draft d
 2. Check the latest comments for an identical result before posting. Inspect linked tasks, MRs, dashboards, or repository evidence when they support the claim.
 3. Complete safe in-scope checks before drafting. State verified facts as facts, mark material hypotheses and unknowns, and match wording to the decision state (proposal, local implementation, published MR, deployed, or verified after deployment).
 4. Verify Jira link type and direction from the current issue's side before describing a dependency.
+5. Before publishing measurements, have one read-only Sol (started as in `$sol-loop` step 2) recheck every number and its method: the brief carries the draft and, per number, the command, its raw output, units, and cache and filter state. Fix or drop what it disproves. Skip when the user asked to work without subagents.
 
 ## Body
 
