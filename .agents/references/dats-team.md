@@ -66,7 +66,7 @@ Projects normally live under `~/Developer/Dats.Team`.
 
 - Task branch: the exact Jira key (`MST-185094`, `INFRASTRUC-79752`). Several branches for one task take a kebab-case suffix, `<KEY>-<suffix>` (`MST-207625-sidebar`); commits still carry `[<KEY>]`. Derive the key from the issue, branch, or MR; ask only when a new task branch needs an unknown key. Release branches use the exact supplied name through `mostbet-release-update`. Read-only work needs no branch.
 - Commit: `type: [KEY] imperative lowercase description`, no period. Types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `perf`, `style`, `ci`, `build`.
-- Forge: GitLab at `gitlab.dats.tech` through authenticated `glab`, never `gh`. Run `glab` from the target checkout; outside one it targets `gitlab.com`, so pass `--hostname gitlab.dats.tech` to `glab api` and `-R gitlab.dats.tech/<group>/<project>` to other commands. A GitLab `401` is a token problem only after confirming the request went to `gitlab.dats.tech`. Say MR, not PR.
+- Forge: GitLab at `gitlab.dats.tech` through authenticated `glab`, never `gh`. Run `glab` from the target checkout; outside one it targets `gitlab.com`, so pass `--hostname gitlab.dats.tech` to `glab api` and `-R gitlab.dats.tech/<group>/<project>` to other commands. A GitLab `401` is a token problem only after confirming the request went to `gitlab.dats.tech`. Say MR, not PR. `glab api` has no `--jq`: pipe its JSON to `jq` (structured commands such as `glab ci status` take `--output json --jq`).
 - MR: [dats-team-mr-create](../skills/dats-team-mr-create/SKILL.md) owns title, Russian body, assignee, reviewers, duplicates, and publication. Prefer a description file for multiline text; target `master` unless the workflow specifies another.
 - Git over SSH signs through the 1Password agent and may wait for approval. For unattended Git work (including scripts that call `git ... origin`), run each Git command or script with process-scoped HTTPS rewriting and the `glab` credential helper:
 
@@ -92,8 +92,10 @@ Projects normally live under `~/Developer/Dats.Team`.
 
 ## Publishing to the team
 
-- A request to review a GitLab MR authorizes publishing validated inline findings within the requested scope and reporting direct links, unless limited to draft, local-only, read-only, or report-only work. Review alone does not authorize branch edits, approvals, or merges.
+- A request to review a GitLab MR authorizes publishing validated inline findings within the requested scope and reporting direct links, unless limited to draft, local-only, read-only, or report-only work. Review alone does not authorize branch edits, approvals, or merges. When the request includes approval, approve only once no valid finding or discussion whose claim validated as a defect stays open and no CI failure traces to the MR's own changes.
 - Keep 1Password and internal credential or access mechanisms out of Jira, GitLab, and other team-facing publications; handle agent access problems privately in the coordination chat.
+- Before attaching a file or archive to Jira or GitLab, scan its contents for home and temp paths, local endpoints, and secret-bearing URLs (bundler output embeds absolute home paths) and sanitize them; verify a GitLab upload through the path the API returned, since a lookup by numeric upload ID answers 403.
+- Run the Jira wiki-markup validator as `JIRA_SYNTAX_SCAN_LOCALE=C ~/.agents/skills/jira-syntax/scripts/validate-jira-syntax.sh <file>`: under the default UTF-8 locale macOS awk aborts its dash scan on Cyrillic with `towc: multibyte conversion failure`.
 - Publish For QA only in the Jira issue description through [dats-team-for-qa](../skills/dats-team-for-qa/SKILL.md); link to it from an MR instead of putting scenarios there.
 - Automated report comments lead with the verdict, then headed sections with tables for per-item before/after values; the main results table stays visible, long supplementary detail goes behind disclosure, and formulas, raw significance values, internal hashes, and generic diagnostics go to linked documentation or artifacts. Review representative normal, warning, and failure outputs before publishing a template change.
 
@@ -102,6 +104,7 @@ Projects normally live under `~/Developer/Dats.Team`.
 - Performance investigations measure and profile the normal user workflow and its dominant stages before ranking proposals, by saved work and scenario frequency; rare fast paths are secondary. Before moving checks between stages, establish the actual commit/push cadence (a stated cadence counts; measure only when unknown) and compare the complete workflow: moving the same wait changes feedback timing, batching savings need evidence that batching occurs, and coverage and where feedback moves are preserved.
 - When expanding synthetic monitoring, validate every route on each target stand in its guest/auth role: HTTP status, final URL, rendered content, hard and soft 404 detection proven against a missing-page control. Metric presence alone is not a valid page measurement.
 - No A/B test proposals: the user cancelled further A/B work until a new explicit request.
+- Before saving a Grafana dashboard through the API or MCP, read its full current JSON and version, give each new panel an ID above the dashboard-wide maximum (row-nested panels included), and read the saved panels back.
 
 ## Cleanup
 

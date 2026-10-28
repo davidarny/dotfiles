@@ -10,7 +10,7 @@ suppress_unstable_features_warning = true
 [features]
 multi_agent = true
 default_mode_request_user_input = true
-memories = true
+memories = false
 chronicle = true
 context_management = true
 
@@ -78,8 +78,8 @@ enabled = true
 enabled = true
 
 [memories]
-generate_memories = true
-use_memories = true
+generate_memories = false
+use_memories = false
 
 [apps.connector_openai_codex_document_control]
 enabled = true

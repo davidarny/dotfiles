@@ -20,6 +20,7 @@ For reading `mostbet-next` server logs through the Elasticsearch MCP. The field 
 
 - `in_http` keeps the request cookies (`user_token` masked as `[HIDDEN]`) and headers; `req.headers.rsc` marks client navigations.
 - Exclude the synthetic fleet by `req.headers.x-real-ip` from `performance-synthetic-monitoring-tests/machines.csv` plus the `disable_popups=true` cookie: the fleet makes about three quarters of `/en/sport` full loads.
+- MST-215090 strips query strings, cookies, authorization, and non-allowlisted headers from `in_http`; once it reaches production, re-check which request fields remain before relying on `x-real-ip`, `rsc`, or the `disable_popups` cookie.
 
 ## Known quirks
 

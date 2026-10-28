@@ -2,7 +2,7 @@
 
 Rules for setting up or changing Claude, Codex, OpenCode, Pi, their MCPs, skills, plugins, or sync; as mandatory as `AGENTS.md`.
 
-- Verify the active config with the agent CLI before editing; a plausible file path is not proof the agent reads it. Registrations: `claude mcp list`, `codex mcp list`, OpenCode config key inspection, `pi mcp list`.
+- Verify the active config with the agent CLI before editing; a plausible file path is not proof the agent reads it. The CLI can accept a value the model then clamps: Codex caps `model_context_window` at the model maximum (check `codex debug models` and the session's effective window). Registrations: `claude mcp list`, `codex mcp list`, OpenCode config key inspection, `pi mcp list`.
 - Global instruction paths: Claude `~/.claude/CLAUDE.md`; Codex `~/.codex/AGENTS.md`; OpenCode `~/.config/opencode/AGENTS.md`; Pi `~/.pi/agent/AGENTS.md`.
 - Runtime config paths: Claude `~/.claude/settings.json` plus user MCP state in `~/.claude.json`; Codex `~/.codex/config.toml`; OpenCode `~/.config/opencode/opencode.json`; Pi `~/.pi/agent/mcp.json`, a symlink to the shared `~/.agents/mcp.json` (a project `.pi/mcp.json` overrides it in trusted projects). MCP servers for all four agents come from `mcp/servers.toml` in the dotfiles via `just mcp-sync`; change them there.
 
@@ -25,5 +25,6 @@ Rules for setting up or changing Claude, Codex, OpenCode, Pi, their MCPs, skills
 ## Shared skills
 
 - Remote skills are upstream-managed: no local edits to their contents or metadata. Only `mostbet`, `mostbet-*`, `dats-team-*`, and other locally authored skills (such as `1password-handoff`) may be customized, in their canonical `~/.agents/skills/<skill-name>/` directory; overrides for remote skills go into the shared instruction files or those local skills. Built-in and plugin-managed skills keep their vendor locations and updates.
+- Removing an MCP server, tool, or skill removes every reference to it: the `mcp/servers.toml` entry, local skills and their `agents/openai.yaml`, shared instruction files, and generated harness configs and links; then run `just mcp-sync`, `just skills-sync`, and `just doctor`.
 - Create every skill in `~/.agents/skills/<skill-name>/` with `SKILL.md` and supporting files as the single source of truth; edit existing skills there.
 - Link each skill into all four harnesses with relative directory symlinks: `~/.codex/skills/<skill-name>` and `~/.claude/skills/<skill-name>` → `../../.agents/skills/<skill-name>`; `~/.pi/agent/skills/<skill-name>` and `~/.config/opencode/skills/<skill-name>` → `../../../.agents/skills/<skill-name>`. Inspect existing destinations first and resolve conflicting contents instead of replacing them; keep no harness-specific copies. Before reporting completion, verify all four symlinks resolve to the canonical `SKILL.md`.

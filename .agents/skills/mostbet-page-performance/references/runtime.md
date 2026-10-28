@@ -6,9 +6,9 @@ Local work may inspect source and downloaded artifacts or run focused correctnes
 
 ## Performance stands
 
-- Only `https://preprod14.mostbet-ssr.com` and `https://preprod15.mostbet-ssr.com`, reserved for the performance team (`code-style/16-deploy.md`). These suite URLs redirect to `https://preprod14-ssr.dev-mst.com` and `https://preprod15-ssr.dev-mst.com`; keep the suite URLs and verify the redirect preserves path and query, migrating only on explicit request or verified route behavior. Every other preprod stand belongs to QA; every `dev*` stand stays outside this workflow, whatever the deploy mechanism makes reachable.
+- Only `https://preprod14-ssr.dev-mst.com` and `https://preprod15-ssr.dev-mst.com`, reserved for the performance team (`code-style/16-deploy.md`). The suites target them directly: the legacy `https://preprodN.mostbet-ssr.com` hosts answer 308, and auth cookies set for the legacy host never reach the final document, so Auth routes would render guest pages. Every other preprod stand belongs to QA; every `dev*` stand stays outside this workflow, whatever the deploy mechanism makes reachable.
 - A stand runs the frontend against the `https://mostbet-gate.com` backend (`DEPLOY_ENV=preproduction`, `CLUSTER=stage`, `HELM_RELEASE=web-<release>`), so its timing describes that backend, not production.
-- The preprod suites reach the stands with cookie `wellcome=in202511` and no `design=new`: the stand sets that itself.
+- The preprod suites send `wellcome=in202511` and `design=new` on every row.
 
 ## Deploying a revision to a stand
 
@@ -46,7 +46,7 @@ Before the first deploy, record each stand's `branch`, `commitSha`, and `pipelin
 Cells live in `tests/preprod/<cell>/<cell>.txt`, one line per URL and connectivity:
 
 ```text
-https://preprod14.mostbet-ssr.com/en/promo --browsertime.connectivity.profile 3gfast --cookie wellcome=in202511
+https://preprod14-ssr.dev-mst.com/en/promo --browsertime.connectivity.profile 3gfast --cookie wellcome=in202511 --cookie design=new
 ```
 
 Add the route for both stands, matching the file's grouping and its three profiles (`4g`, `3gfast`, `native`). Commit on the Jira branch and push. Leave `preprod0` lines alone; that stand is not in this comparison.
@@ -67,7 +67,7 @@ glab api --method POST "projects/$P/jobs/<job>/play" \
   -H "Content-Type: application/json" --input play.json
 ```
 
-`play.json` holds `{"job_variables_attributes":[{"key":"TEST_SUITES","value":"preprod/emulatedMobileFirstView"},{"key":"TEST_PAGE","value":"/en/promo"},{"key":"TEST_CONNECTIVITY","value":"3gfast"}]}`. The explicit `Content-Type` matters: without it `glab api --method POST` sends none and GitLab answers 415.
+`play.json` holds `{"job_variables_attributes":[{"key":"TEST_SUITES","value":"preprod/emulatedMobileFirstView"},{"key":"TEST_PAGE","value":"/en/promo"},{"key":"TEST_CONNECTIVITY","value":"3gfast"}]}`.
 
 Confirm on the runner: `pgrep -af loop.sh` shows the exports and the narrowed suite. If the job fails, continue over SSH per [When deploy_single cannot run](#when-deploy_single-cannot-run).
 

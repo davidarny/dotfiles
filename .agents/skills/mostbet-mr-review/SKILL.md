@@ -16,7 +16,7 @@ Keep candidate findings private, try to disprove them before publication, and fi
 
 Sections 2–6 describe the full review; a follow-up applies each step to the selected claims only, and a rewrite validates each restated claim the same way.
 
-Classify each claim independently. Challenging comments calls for counterevidence; fixing findings includes scoped implementation, checks, commit, and push under the shared autonomy policy. Publish replies or resolve discussions when that is part of the requested outcome; resolve only after the concern is verified as addressed or explicitly withdrawn. Merge state GitLab already shows (conflicts, commits behind target) goes only in the user report and does not withhold approval of a clean diff. A thread still unfixed at the current head stays open and silent; a reply there must add information the thread lacks (a rebuttal of the author's counterargument, the specific gap a partial fix left).
+Classify each claim independently. Challenging comments calls for counterevidence; fixing findings includes scoped implementation, checks, commit, and push under the shared autonomy policy. Publish replies or resolve discussions when that is part of the requested outcome; resolve only after the concern is verified as addressed or explicitly withdrawn. Merge state GitLab already shows (conflicts, commits behind target) goes only in the user report and does not withhold approval of a clean diff. A thread resolved while its defect remains at the current head is reopened in place with current-source evidence. A thread still unfixed at the current head stays open and silent; a reply there must add information the thread lacks (a rebuttal of the author's counterargument, the specific gap a partial fix left).
 
 ## Review contract
 
@@ -34,6 +34,8 @@ Classify each claim independently. Challenging comments calls for counterevidenc
 Delegate a full review or an independent judgment pass only to a subagent with the same model and reasoning effort as the parent (set both explicitly when the tool permits) or a verified comparable level; otherwise run the pass in the parent. Lower-capability subagents get bounded mechanical work with checkable output (listing changed files, extracting issue fields, collecting CI results); verify it before use. Requirement interpretation, classification, discussion resolution, approval, and publication stay with the parent or a comparable reviewer.
 
 ## 1. Pin the review target
+
+A remote-only brief («только удалённо», «только через glab api») limits local work, not publication: it replaces steps 1–2 with API reads. Pin base and head from the MR `versions` endpoint, read each file at the head SHA through `repository/files/<path>/raw?ref=<sha>` (instruction files included), and take test evidence from existing CI jobs. Under HTTP 429, request known files, a narrow `tree?path=`, or `search?scope=blobs`, wait 30–60 s, and repeat the same request. Word runtime, rendering, and design claims there as source-level.
 
 1. Resolve the MR IID, project, source and target branches, base SHA, and head SHA. Fetch current refs and record the immutable comparison:
 
@@ -88,4 +90,4 @@ A published comment stays yours to correct: when later evidence shows a claim wa
 
 Finish the requested result: a full review ends with a verified report and direct links to every published finding; a follow-up covers every requested discussion and only its authorized action; a re-review uses the current head.
 
-Lead with the outcome, then the findings or observed behavior supporting it. When no candidate survives, say plainly that there are no findings in the reviewed changes and summarize useful completed checks. Keep revision SHAs, candidate counts, access logs, and the evidence ledger in working records; use descriptive links for findings and evidence the reader needs. Reader-friendly reporting does not reduce the investigation, freshness, or validation requirements above.
+Lead with the outcome, then the findings or observed behavior supporting it. State CI as it stands at the reviewed head: a job still running is unfinished, not green. When no candidate survives, say plainly that there are no findings in the reviewed changes and summarize useful completed checks. Keep revision SHAs, candidate counts, access logs, and the evidence ledger in working records; use descriptive links for findings and evidence the reader needs. Reader-friendly reporting does not reduce the investigation, freshness, or validation requirements above.

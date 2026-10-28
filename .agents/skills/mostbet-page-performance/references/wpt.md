@@ -1,6 +1,6 @@
 # Catchpoint WebPageTest investigations
 
-Drive Catchpoint through its REST API only; the portal UI, its GraphQL calls, and browser automation against it are outside this workflow. When the API cannot deliver something, record the gap and use the substitute named below.
+Drive Catchpoint through its REST API only; the portal UI, its GraphQL calls, and browser automation against it are outside this workflow. When the API cannot deliver something, record the gap and use the substitute named below. Monthly visual Full Load labels are a separate workflow (repository routing, `sitespeed-lcp-export`).
 
 ## Establish the target
 
@@ -99,6 +99,8 @@ Poll every 30–60 seconds against a bounded deadline and continue independent s
 | Filmstrip | `videoFrames[]` (`time`, `visuallyComplete`, `image` as base64 JPEG) |
 
 `cpuTimes.breakDown` comes back zeroed, so main-thread attribution rests on `fullyLoadedCPUms`, `mainThreadBlockingTimes` and request-level timing.
+
+`visualComplete` and the frames' `visuallyComplete` measure progress against the last captured frame, so a late overlay such as the bonus dialog drags them to the end of the recording. Take the moment the page content finished from the filmstrip frames around that boundary.
 
 ### 5. Validate before interpreting
 

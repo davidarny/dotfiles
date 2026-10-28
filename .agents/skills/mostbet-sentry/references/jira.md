@@ -1,6 +1,6 @@
 # Jira tasks from Sentry
 
-Write through the Atlassian Jira MCP. Descriptions and comments are Russian Jira wiki markup, checked with the `jira-syntax` validator; when its awk scan fails on characters such as `«»`, scan for `-text-` strikethrough and bare `!...!` by hand.
+Write through the Atlassian Jira MCP. Descriptions and comments are Russian Jira wiki markup, checked with the `jira-syntax` validator (run as `dats-team.md` shows).
 
 ## Create
 

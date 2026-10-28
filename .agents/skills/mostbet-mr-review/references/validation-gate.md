@@ -49,11 +49,13 @@ The behavior must be introduced, changed, or newly exposed by the reviewed diff,
 
 For QA reports from a mobile WebView, verify the deployed revision and compare the exact reported URL through base and head. Trace the resulting URL through the tested mobile build's navigation and deep-link handlers using accessible repository sources; a missing local checkout is only a discovery gap. Attribute each reported symptom separately, and finish the producer-to-consumer check or name the actual external blocker before answering whether the MR caused it.
 
+A failed CI job counts against the diff only after its trace is matched against the known CI flakes (`mostbet` skill, `references/e2e-local.md`) and compared with the same job at the base; an expired artifact or a known flake bounds the evidence rather than proving a defect.
+
 Reject unrelated pre-existing defects, broad redesign opportunities, cleanup outside the changed contract, and problems already fixed in the current head.
 
 ### 3. Reachability
 
-Name the exact path to the defect: callers and call order; feature-flag combinations; authenticated/anonymous and server/client branches; empty, partial, error, timeout, and unmount states; production configuration and defaults; mutual exclusion or invariants that make the state impossible. Reject a trigger unreachable under supported behavior.
+Name the exact path to the defect: callers and call order; feature-flag combinations; authenticated/anonymous and server/client branches; viewport breakpoints and DPR, checked on both sides of each boundary; empty, partial, error, timeout, and unmount states; production configuration and defaults; mutual exclusion or invariants that make the state impossible. Reject a trigger unreachable under supported behavior.
 
 ### 4. Semantic correctness
 

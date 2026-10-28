@@ -44,7 +44,7 @@ A convention finding still passes the gate: the establishing count, the concrete
 
 ## Test sensitivity
 
-For tests covering changed behavior, name the regression the test prevents and ask: **if the implementation lost that behavior, would this test fail?** Follow the mock and assertion, not the name. The test must observe the real boundary: a timeout test exercises cancellation of a pending operation, not an injected error with a timeout-like message; a retry test shows the next attempt after the relevant failure. Mocks control external dependencies while keeping the contract under test.
+For tests covering changed behavior, name the regression the test prevents and ask: **if the implementation lost that behavior, would this test fail?** Follow the mock and assertion, not the name. The test must observe the real boundary: a timeout test exercises cancellation of a pending operation, not an injected error with a timeout-like message; a retry test shows the next attempt after the relevant failure. Mocks control external dependencies while keeping the contract under test. A Jest config that maps CSS modules and SVG to stubs (as `mostbet-next` does) leaves unit tests unable to prove a computed style or rendered graphic; that claim needs a rendered check on a production build and stays `inconclusive` when none is permitted.
 
 When source cannot settle sensitivity, compare the correct and a deliberately broken variant through a small temporary mutation or negative control in an isolated setup, without changing the submitted branch, proportional to the claim; add no mutation-testing dependency and demand no tests for every line. A finding names the missing protection and the smallest regression test that supplies it.
 
@@ -62,9 +62,9 @@ For flattening, merging, filtering, deduplication, and cache-key changes, identi
 
 ## Interrupted work and repeated entry
 
-For changed asynchronous or stateful flows, trace start, success, error, cancellation, superseding request, unmount, and re-entry; establish who owns the operation and who clears its loading state. An ignored stale response can leave a flag stuck; an error can re-enable an observer and retrigger the same request forever.
+For changed asynchronous or stateful flows, trace start, success, error, the window before recovery, cancellation, superseding request, unmount, and re-entry; establish who owns the operation and who clears its loading state. An ignored stale response can leave a flag stuck; an error can re-enable an observer and retrigger the same request forever.
 
-Test the reachable sequence, including ordering or batched delivery, and empty or filtered data when a sentinel, listener, or next request depends on visible content. A timing story alone is not proof; use source and a focused state/event check when order matters.
+Test the reachable sequence, including ordering or batched delivery, and empty or filtered data when a sentinel, listener, or next request depends on visible content. A timing story alone is not proof; use source and a focused state/event check when order matters. `page.reload()` starts a new document with fresh app state, so a test built on it cannot cover repeated delivery or reopening within one document; re-trigger inside the page.
 
 Keep resource cleanup tied to acquisition even when a sibling operation fails first. For UI transitions, compare loading, ready, empty, and error states, including geometry, semantics, and event ownership: a backdrop event bubbling through player handlers or a heading disappearing after hydration is part of the contract.
 

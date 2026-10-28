@@ -296,6 +296,8 @@ Three Python CLI flows:
 2. `wpt-export`: submit, collect, aggregate, and export Catchpoint WebPageTest results to Google Sheets.
 3. `performance-degradation-report`: read both sources back from the sheet and publish month-over-month degradations to Confluence.
 
+Monthly WebPageTest visual Full Load labels for the Performance Metrics Sheet live in `~/Developer/Personal/wpt-full-load-lab` with its own `AGENTS.md` and project skill; they stay out of this repository until the user asks for integration.
+
 Stack: Python; Click, requests, gspread, python-dotenv; setuptools/pip editable installation; Pytest; Make targets; GitLab CI scheduled/manual export jobs.
 
 ### Important paths
