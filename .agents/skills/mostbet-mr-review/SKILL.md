@@ -12,6 +12,7 @@ Keep candidate findings private, try to disprove them before publication, and fi
 - **Full MR review:** complete Jira and artifact dossier, then finding discovery across the whole diff.
 - **Targeted discussion follow-up:** the same bar applied only to the requested discussions at the current MR head, with only the requirements, history, source, callers, and artifacts needed to judge those claims. Read every requested discussion and reply, including fixed, superseded, and rejected claims. Unrelated findings stay outside the ledger and action scope; never expand into a full review.
 - **Comment rewrite:** restate the user's own existing comments in this format. Replace each note's body in place with `PUT /projects/:id/merge_requests/:iid/notes/:note_id`, one note per thread; a reply under the original leaves the old wording standing. A comment the user wrote is a claim to prove, not evidence.
+- **Read-only reviewer pass:** another agent's brief (a sol-loop reviewer) on a base-to-working-tree diff. Apply sections 1–4 to the brief's base, intent, and Jira key, run the review passes solo, and answer in the brief's format and severity scale; skip the Sol perspective, delegation, comment format, publication, fixes, approvals, and MR-only steps (MR IID, head SHA, discussions, freshness).
 
 Sections 2–6 describe the full review; a follow-up applies each step to the selected claims only, and a rewrite validates each restated claim the same way.
 
