@@ -7,7 +7,7 @@ Run after the task dossier and project-rule checklist are ready. The passes gene
 Apply `$code-review` with two separate perspectives:
 
 - **Requirements and behavior:** each relevant requirement and correctness invariant against reachable behavior; data and state traced through actual callers, error paths, and consumers; the tests that claim to protect those paths.
-- **Standards and design:** documented rules, plus `$thermo-nuclear-code-quality-review` as a maintainability pass: avoidable branching, indirection, duplicated state, weak type boundaries, misplaced responsibilities, non-atomic updates. Seek a concrete restructuring that removes complexity while preserving required behavior; distinguish a mandatory rule from a design judgment.
+- **Standards and design:** documented rules, plus a maintainability pass: avoidable branching, indirection, duplicated state, weak type boundaries, misplaced responsibilities, non-atomic updates. Seek a concrete restructuring that removes complexity while preserving required behavior; distinguish a mandatory rule from a design judgment.
 
 With native subagents and delegation allowed, run both in parallel on the same pinned diff, commits, dossier, and guides, with independent discovery, a bounded scope each, and trigger, impact, source evidence, counterevidence, and a plausible fix required per candidate. Solo, run them as separate passes. A follow-up uses only what the selected discussion needs.
 

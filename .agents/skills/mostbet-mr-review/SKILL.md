@@ -54,7 +54,7 @@ Map intended behavior, changed contracts, relevant callers/callees, flags/config
 
 ## 3. Discover and validate candidates privately
 
-Read [the review passes](references/review-passes.md) before discovery. Apply `$code-review` with independent requirements/behavior and standards/design perspectives, `$thermo-nuclear-code-quality-review` inside the design pass; the reference defines Mostbet overrides, bounded parallel work, test sensitivity, and the conditional use of `$blast-radius`. A follow-up uses only the pass that judges the selected claim.
+Read [the review passes](references/review-passes.md) before discovery. Apply `$code-review` with independent requirements/behavior and standards/design perspectives; the reference defines Mostbet overrides, bounded parallel work, test sensitivity, and the conditional use of `$blast-radius`. A follow-up uses only the pass that judges the selected claim.
 
 Inspect every changed hunk with its context. Record per candidate: current path/diff line, requirement or invariant, falsifiable claim, reachable trigger and source-to-effect path, observable impact, supporting/counterevidence, smallest decisive check, plausible minimal fix. Prioritize broken requirements; reachable runtime/SSR/hydration/async/state/cache/error defects; flag and empty/partial-data regressions; security/data-loss/operational risks; misleading contracts whose scope contradicts behavior. In a follow-up, include a candidate only when needed to answer a requested claim.
 
