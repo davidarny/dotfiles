@@ -103,6 +103,17 @@ TESTRAIL_URL = "http://media.test8bit.com/testrail"
 TESTRAIL_USERNAME = "readonly@8bitov.com"
 TESTRAIL_API_KEY = "${TESTRAIL_API_KEY}"
 
+[superset]
+# The site signs in through Keycloak; the REST API takes this account's db login.
+command = "uvx"
+args = ["--python", "3.12", "mcp-superset@0.3.1", "--transport", "stdio"]
+timeout = 120
+
+[superset.env]
+SUPERSET_BASE_URL = "https://superset.lanabew.com"
+SUPERSET_USERNAME = "${SUPERSET_USERNAME}"
+SUPERSET_PASSWORD = "${SUPERSET_PASSWORD}"
+
 [sitespeed-minio]
 command = "bunx"
 args = ["-y", "github:chenchiwei/s3-mcp-server#ceebf773d6881fb6cd3abc80709088d4792518c6"]

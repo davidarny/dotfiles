@@ -6,7 +6,7 @@ Rules for Dats.Team work, as mandatory as `AGENTS.md`.
 
 - Before the first network request to any Dats.Team resource in a turn, verify Jira reachability:
   `curl --silent --show-error --fail --connect-timeout 5 --max-time 10 https://jira.dats.tech/rest/api/2/serverInfo | jq -e '.baseUrl == "https://jira.dats.tech"' >/dev/null`
-- This preflight gates every Dats.Team host and tool: GitLab and the MCP servers `elasticsearch-main`, `mostbet-elasticsearch`, `grafana`, `sitespeed-minio`, `heapdumps-minio`, `atlassian-jira-dc`, `atlassian-confluence-dc`.
+- This preflight gates every Dats.Team host and tool: GitLab and the MCP servers `elasticsearch-main`, `mostbet-elasticsearch`, `grafana`, `sitespeed-minio`, `heapdumps-minio`, `atlassian-jira-dc`, `atlassian-confluence-dc`, `superset`.
 - When it fails, call nothing and diagnose nothing yet (not credentials, permissions, MCP startup, or service health): tell the user GlobalProtect may be disconnected, ask them to connect it, rerun after they confirm. GlobalProtect processes, the enabled system extension, and `utun` interfaces do not prove the tunnel is connected.
 - Rerun it before troubleshooting any Dats.Team `403`, timeout, DNS, connection, or unexpected MCP availability error.
 
@@ -105,6 +105,7 @@ Projects normally live under `~/Developer/Dats.Team`.
 - When expanding synthetic monitoring, validate every route on each target stand in its guest/auth role: HTTP status, final URL, rendered content, hard and soft 404 detection proven against a missing-page control. Metric presence alone is not a valid page measurement.
 - No A/B test proposals: the user cancelled further A/B work until a new explicit request.
 - Before saving a Grafana dashboard through the API or MCP, read its full current JSON and version, give each new panel an ID above the dashboard-wide maximum (row-nested panels included), and read the saved panels back.
+- The `superset` MCP (`superset.lanabew.com`) runs under the shared `Superset` 1Password account. Superset answers data queries asynchronously, so `superset_chart_get_data` and `result_type: "full"` return `status: pending` with a `job_id`; read data through `superset_chart_data` with `result_type: "results"`, building the query from the chart's `form_data` (`superset_dashboard_charts`). A chart 404, `DATASOURCE_SECURITY_ACCESS_ERROR`, or SQL Lab 403 means the account lacks access to that dataset: name the dataset to the user instead of debugging the server.
 
 ## Cleanup
 

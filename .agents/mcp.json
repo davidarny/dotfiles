@@ -129,6 +129,23 @@
       },
       "exposure": "direct"
     },
+    "superset": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "mcp-superset@0.3.1",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "SUPERSET_BASE_URL": "https://superset.lanabew.com",
+        "SUPERSET_USERNAME": "${SUPERSET_USERNAME}",
+        "SUPERSET_PASSWORD": "${SUPERSET_PASSWORD}"
+      },
+      "timeout": 120,
+      "exposure": "direct"
+    },
     "sitespeed-minio": {
       "command": "bunx",
       "args": [

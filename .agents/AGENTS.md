@@ -93,7 +93,7 @@ Routing below is mandatory: use the routed tool first; skip, switch, or fall bac
 
 As mandatory as this file; when a trigger applies, read the whole file before acting. Paths are relative to `~/.agents/`.
 
-- [references/dats-team.md](references/dats-team.md): before working in a Dats.Team project (`~/Developer/Dats.Team`, Mostbet), before acting on a Jira, Confluence, or `gitlab.dats.tech` URL or issue key, and before any request to a Dats.Team host or MCP server (`atlassian-jira-dc`, `atlassian-confluence-dc`, `grafana`, `elasticsearch-main`, `mostbet-elasticsearch`, `sitespeed-minio`, `heapdumps-minio`, `testrail`).
+- [references/dats-team.md](references/dats-team.md): before working in a Dats.Team project (`~/Developer/Dats.Team`, Mostbet), before acting on a Jira, Confluence, or `gitlab.dats.tech` URL or issue key, and before any request to a Dats.Team host or MCP server (`atlassian-jira-dc`, `atlassian-confluence-dc`, `grafana`, `elasticsearch-main`, `mostbet-elasticsearch`, `sitespeed-minio`, `heapdumps-minio`, `testrail`, `superset`).
 - [references/agent-config.md](references/agent-config.md): before setting up or changing Claude, Codex, OpenCode, or Pi, their MCP servers, skills, plugins, instruction files, or sync.
 - [references/agent-sessions.md](references/agent-sessions.md): reading, auditing, or recovering context from another agent's session (Claude or Codex transcripts).
 - [references/orchestration.md](references/orchestration.md): dispatching several chats or agents on one machine.

@@ -135,6 +135,23 @@
       "TESTRAIL_API_KEY": "${TESTRAIL_API_KEY}"
     }
   },
+  "superset": {
+    "type": "stdio",
+    "command": "uvx",
+    "args": [
+      "--python",
+      "3.12",
+      "mcp-superset@0.3.1",
+      "--transport",
+      "stdio"
+    ],
+    "env": {
+      "SUPERSET_BASE_URL": "https://superset.lanabew.com",
+      "SUPERSET_USERNAME": "${SUPERSET_USERNAME}",
+      "SUPERSET_PASSWORD": "${SUPERSET_PASSWORD}"
+    },
+    "timeout": 120000
+  },
   "sitespeed-minio": {
     "type": "stdio",
     "command": "bunx",
