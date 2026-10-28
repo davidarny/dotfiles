@@ -17,15 +17,15 @@ Read the Jira issue and relevant MR or change. Extract only what a tester needs:
 - fallback, error, or regression cases directly affected by the change;
 - a measurable acceptance threshold only when the task requires one.
 
-The tester's only tools are the deploy panel and a browser: they deploy the MR branch to a preprod stand and run every scenario there before release, without access to the code, Git, MRs, or pipelines (user, 2026-10-28). Write each check as a browser-observable action and outcome (what the page shows, how the UI behaves, what DevTools exposes); server-side and CI effects stay with the developer's own verification. Describe source-traced regression risk in the same browser terms. With no browser-visible effect, CI-, build-, and pipeline-only changes included, open with one sentence saying so and write the scenario as a regression comparison against a preprod stand running master.
+The tester's only tools are the deploy panel and a browser: they deploy the MR branch to a preprod stand and run every scenario there before release, without access to the code, Git, MRs, or pipelines (user, 2026-10-28). Deployment is their routine, so scenarios start on the stand with the branch already deployed (user, 2026-10-28). Write each check as a browser-observable action and outcome (what the page shows, how the UI behaves, what DevTools exposes); server-side and CI effects stay with the developer's own verification. Describe source-traced regression risk in the same browser terms. With no browser-visible effect, CI-, build-, and pipeline-only changes included, open with one sentence saying so and write the scenario as a regression comparison against a preprod stand running master.
 
-Leave out implementation details, full benchmark output, and generic neighboring checks. Setup, deployment, pipeline status, environment readiness, and expected results come from evidence; report a blocker when evidence cannot define a meaningful result. A missing account, flag, or balance prerequisite stays a prerequisite, never an assumed result.
+Leave out implementation details, full benchmark output, and generic neighboring checks. Setup, environment readiness, and expected results come from evidence; report a blocker when evidence cannot define a meaningful result. A missing account, flag, or balance prerequisite stays a prerequisite, never an assumed result.
 
-QA deploys one branch at a time and tests branches separately: give each branch its own handoff, name the exact branch to deploy next to its MR link, and never ask QA to deploy several branches together. An engineering investigation report goes in a separate Jira comment through `$dats-team-jira-comment`.
+QA deploys one branch at a time and tests branches separately: give each branch its own handoff and never ask QA to deploy several branches together. An engineering investigation report goes in a separate Jira comment through `$dats-team-jira-comment`.
 
 ## Structure
 
-Start with `h3. For QA`, then the branch to deploy and the reachable MR link. With several branches, title each section `h3. For QA: <branch>`. A narrow change takes a short sentence or compact bullets; a multi-step change adds only sections that carry information:
+Start with `h3. For QA`, then the reachable MR link. Name the branch beside it only when it differs from the Jira key, such as a kebab-case suffix. With several branches, title each section `h3. For QA: <branch>`. A narrow change takes a short sentence or compact bullets; a multi-step change adds only sections that carry information:
 
 - `*Предусловия*` for required setup;
 - `*Основной сценарий*` with numbered user actions;
