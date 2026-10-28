@@ -39,6 +39,7 @@ A small review correction runs the affected checks and required repository gates
 - Use the configured `mise` Node/npm and verify the runtime scripts actually use.
 - Before running, comparing, or diagnosing `mostbet-next` E2E locally, and before retrying or classifying a failed `mr:test` or `mr:e2e` job, read [local E2E](references/e2e-local.md).
 - Before querying `mostbet-next` server logs in Elasticsearch, read [SSR logs](references/ssr-logs.md).
+- Real-user Web Vitals (RUM) live in Superset; synthetic Sitespeed metrics live in Grafana. Find a Superset dashboard by title through `superset_dashboard_list`, follow one marked outdated (title or banner) to the replacement it links, and take its datasets from `superset_dashboard_datasets`. `performance-scripts` holds a working RUM quantile query: `lib/superset.ts`, dataset in `config.json` under `rum`.
 - Before a Node version bump, read [Node bump](references/node-bump.md).
 - Browser flags, authentication setup, and measurement transport changes stay in the synthetic repository when the cause belongs there.
 - Observability: the available MCP first. After a verified MCP transport or capability failure, use the service's documented HTTP API with the configured credentials and bounded queries, credentials kept out of arguments, logs, and artifacts; reuse the diagnosis within the task. A broken MCP does not make the backend unavailable.

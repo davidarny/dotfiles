@@ -9,7 +9,7 @@ One verified bottleneck at a time. Source reads and single runs are diagnostics;
 
 ## Boundaries
 
-- Grafana for a production regression.
+- Grafana for a production regression; Superset RUM Web Vitals for what real users experience on the route.
 - Evidence matches the claim: source for implementation, installed versions for API contracts, runtime artifacts for observed behavior, history for design decisions. Memory and earlier reports are leads to verify.
 - A restart "without prior agent work" starts a fresh evidence chain from the supplied inputs; nothing from the excluded session or its scratch artifacts.
 - Separate `verified fact`, `hypothesis`, `unknown`; publish only verified facts unless hypotheses are requested.
