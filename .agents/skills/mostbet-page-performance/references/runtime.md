@@ -75,9 +75,9 @@ Confirm on the runner: `pgrep -af loop.sh` shows the exports and the narrowed su
 
 Every pass also writes to VictoriaMetrics. Read the comparison here first (one MCP call, no SSH); on-box reports only for what these series lack.
 
-Grafana MCP, datasource uid `ac874ca1-8d7f-4da8-8b3f-37df78544021`. Dashboard **Preprod Compare**, uid `359c9f03-5677-43a3-802a-8c50169d5ecc` (folder `Performance`, uid `bfd4c6gzyxq0wf`), frames this comparison; the folder also holds `Compare Web Vitals`, `LCP report`, `Web Performance regressions`, and `CI Performance Comparison [VM]`.
+Grafana MCP, datasource `victoriametrics_performance` (uid `ac874ca1-8d7f-4da8-8b3f-37df78544021`). Dashboard **Preprod Compare**, uid `359c9f03-5677-43a3-802a-8c50169d5ecc` (folder `Performance`, uid `bfd4c6gzyxq0wf`), frames this comparison; list the folder for the other Sitespeed dashboards. When a uid stops resolving, find the datasource or dashboard by name.
 
-Series are `<metric>_<aggregation>`, aggregation one of `min`, `mean`, `median`, `p90`, `max` (the data also carries `p10`, `p99`, `mdev`, `rsd`, `stddev`). Selector:
+Series are `<metric>_<aggregation>`, aggregation one of `min`, `mean`, `median`, `p90`, `max` (the data also carries `p10`, `p99`, `mdev`, `rsd`, `stddev`). Metric names and label values below are from the current fleet; confirm them with `list_prometheus_metric_names` and `list_prometheus_label_values` before building a query on them. Selector:
 
 ```promql
 largestContentfulPaint_median{environment="preprod", statistics="googleWebVitals",

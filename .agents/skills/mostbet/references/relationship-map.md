@@ -38,7 +38,7 @@ performance-synthetic-monitoring-tests
     +------------------------------+
     |                              |
     v                              v
-performance-budgets         sitespeed-lcp-export
+performance-scripts         sitespeed-lcp-export
     |                              |
     v                              v
 Grafana dashboards/alerts   Google Sheets reports
@@ -113,12 +113,12 @@ Potential `operational/config` and external API contracts, established per task.
 - Evidence: current ingress/host values under `deploy/mostbet-next/web/`; current URL and journey files under `performance-synthetic-monitoring-tests/tests/`.
 - Impact: environment, domain, redirect, auth, cookie, or ingress changes can invalidate synthetic targets.
 
-### `performance-synthetic-monitoring-tests -> performance-budgets`
+### `performance-synthetic-monitoring-tests -> performance-scripts`
 
 `telemetry/protocol`: Sitespeed produces metric names and dimensions consumed by budget queries and selectors. Not a shared package or direct CI dependency.
 
 - Producer evidence: `performance-synthetic-monitoring-tests/config/`, `performance-synthetic-monitoring-tests/deploy/templates/`, `performance-synthetic-monitoring-tests/machines.csv`, `performance-synthetic-monitoring-tests/tests/`.
-- Consumer evidence: `performance-budgets/config.json`, `performance-budgets/lib/`, `performance-budgets/grafana/`.
+- Consumer evidence: `performance-scripts/config.json`, `performance-scripts/lib/`, `performance-scripts/grafana/`.
 - Impact: verify metric names, labels, page groups, test names, profiles, units, aggregation, and historical continuity on both sides.
 
 ### `performance-synthetic-monitoring-tests -> sitespeed-lcp-export`
@@ -141,14 +141,14 @@ Potential `operational/config` and external API contracts, established per task.
 - Impact: compare both for API URL/version, authentication header, payload fields, node/device/network mappings, custom headers, throttling, retries, result metrics, and environment variable names.
 - Ownership: the synthetic repository provides an interactive submit path; the exporter provides submit, collection, aggregation, scheduled jobs, and sheet writes.
 
-### `performance-budgets <-> sitespeed-lcp-export`
+### `performance-scripts <-> sitespeed-lcp-export`
 
 `telemetry/protocol`: both use similar Grafana datasource proxy and Prometheus-compatible query conventions. No shared code, workspace linkage, or automatic synchronization.
 
-- Evidence: `performance-budgets/lib/prometheus.ts`, `performance-budgets/config.json`, `sitespeed-lcp-export/sitespeed_lcp_export/grafana.py`, `sitespeed-lcp-export/sitespeed_lcp_export/config.py`.
+- Evidence: `performance-scripts/lib/prometheus.ts`, `performance-scripts/config.json`, `sitespeed-lcp-export/sitespeed_lcp_export/grafana.py`, `sitespeed-lcp-export/sitespeed_lcp_export/config.py`.
 - Impact: datasource/proxy/auth/query-semantics changes may need coordinated updates.
 
-### `performance-budgets -> mostbet-next`
+### `performance-scripts -> mostbet-next`
 
 `operational/config` for target mapping; otherwise performance governance: budgets evaluate telemetry for deployed frontend pages and journeys.
 
@@ -184,11 +184,11 @@ deployed frontend
   -> Sitespeed suites on managed measurement hosts
   -> metric names and fleet/test labels
   -> external telemetry storage and Grafana access
-  -> performance-budgets synthetic queries
+  -> performance-scripts synthetic queries
   -> RUM comparison, budget reports, dashboards, and alerts
 ```
 
-A producer schema change starts in `performance-synthetic-monitoring-tests`; a threshold/dashboard/report change starts in `performance-budgets`.
+A producer schema change starts in `performance-synthetic-monitoring-tests`; a threshold/dashboard/report change starts in `performance-scripts`.
 
 ### Monthly Sitespeed reporting
 
@@ -227,7 +227,7 @@ This application telemetry plane is distinct from browser-level Sitespeed teleme
 
 No verified direct integration exists for:
 
-- `performance-budgets <-> deploy`;
+- `performance-scripts <-> deploy`;
 - `sitespeed-lcp-export <-> deploy`;
 - sibling repositories through Git submodules;
 - sibling repositories through npm, Bun, pip, Composer, or Go workspace links (the core published-package edge above is separate from local workspace linkage);

@@ -15,7 +15,7 @@ This document records stable ownership and navigation. Changing details (version
 | `deploy/` | Git repository | Central GitOps, build, and Kubernetes deployment configuration. |
 | `deploy-panel/` | Git repository | SSO web panel that triggers GitLab deploy pipelines for stands. |
 | `performance-synthetic-monitoring-tests/` | Git repository | Sitespeed and Catchpoint synthetic test production and fleet management. |
-| `performance-budgets/` | Git repository | Performance budget collection, reporting, Grafana dashboards, and alerts. |
+| `performance-scripts/` | Git repository (GitLab `datsteam/performance/performance-scripts`) | Performance budget collection, reporting, Grafana dashboards, and alerts. |
 | `sitespeed-lcp-export/` | Git repository | Sitespeed LCP and Catchpoint WPT export to Google Sheets. |
 
 The Git repositories are independent. `mostbet-core` owns its own npm workspaces and publishes packages consumed by other repositories; a published dependency is not a local workspace link or automatic synchronization.
@@ -30,7 +30,7 @@ The Git repositories are independent. `mostbet-core` owns its own npm workspaces
 | `deploy` | GitLab CI, image build, Helm/Kubernetes, ingress, Vault integration, runtime environment | CI/CD, images, deployment jobs, environments, resources, probes, metrics scrape, ingress, injected API/OTEL config |
 | `deploy-panel` | Panel actions, SSO role mapping, GitLab trigger calls | A stand/variant missing from the panel, action access for a team role, panel UI/API behavior |
 | `performance-synthetic-monitoring-tests` | Sitespeed/WPT producer and measurement fleet | Synthetic scenarios, URL lists, metrics production, browser/network profiles, custom plugins, Ansible VM deployment |
-| `performance-budgets` | Budget calculation and Grafana resources | Thresholds, PromQL, RUM/synthetic comparison, reports, dashboards, alert rules |
+| `performance-scripts` | Budget calculation and Grafana resources | Thresholds, PromQL, RUM/synthetic comparison, reports, dashboards, alert rules |
 | `sitespeed-lcp-export` | Monthly performance exports | Google Sheets layout/writes, Sitespeed LCP export, Catchpoint submit/collect/aggregate flows |
 
 When a task spans domains, the primary repository is the one whose file or contract must change; downstream consumers stay secondary until evidence shows they need edits.
@@ -250,7 +250,7 @@ Validate changed JSON configuration separately. Full suite execution is operatio
 
 ---
 
-## `performance-budgets`
+## `performance-scripts`
 
 Collects synthetic metrics through Grafana/Prometheus-compatible APIs and RUM Web Vitals through Superset, calculates UX/content/network/API budgets, writes Markdown/JSON reports, and builds/deploys Grafana dashboards and alert rules.
 
@@ -327,5 +327,5 @@ Google Sheets writes and Catchpoint submissions are external side effects: dry-r
 ### Routing cautions
 
 - The Sitespeed metric contract comes from `performance-synthetic-monitoring-tests`.
-- Grafana access conventions overlap with `performance-budgets`; no code package is shared.
+- Grafana access conventions overlap with `performance-scripts`; no code package is shared.
 - Catchpoint WPT ownership overlaps with the synthetic repository; compare both implementations before changing their common matrix or API assumptions.
