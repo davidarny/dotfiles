@@ -79,10 +79,12 @@ Routing below is mandatory: use the routed tool first; skip, switch, or fall bac
 
 ### Code navigation
 
+- Read known files directly. Resolve symlinks before deciding whether a target is inside the search root; `~/.agents/...` may resolve into the dotfiles repo.
 - Exact symbol source and caller/callee paths: CodeGraph (`codegraph_explore`; health `codegraph status [path]`). Each worktree is its own project: on a stale, borrowed, or other-worktree index warning run `codegraph init -i` there, verify with `codegraph status`, retry; fall back only when that fails, with the error.
-- File, path, and literal content search in a git-indexed repo: FFF (`find_files`, `grep`, `multi_grep` in the MCP; `fffind`, `ffgrep`, `fff-multi-grep` in adapters) before `rg`, `grep`, `find`, glob, or read loops. They are MCP tools, not shell executables (never `command -v` them); check the index covers the repo with `/opt/homebrew/bin/fff-mcp --healthcheck` from it. `rg` only when FFF is unavailable, errors, is insufficient, or the target is outside a git index, with the reason.
+- File, path, and literal content search: use FFF first (`find_files`, `grep`, `multi_grep` in the MCP; `fffind`, `ffgrep`, `fff-multi-grep` in adapters). These are tool names, not shell executables. FFF also works outside Git repositories.
+- Establish FFF scope through the current session's tool: query a distinctive known filename or literal and compare the result with the target file. `fff-mcp` uses its startup root; shell `cd` does not retarget that process. `/opt/homebrew/bin/fff-mcp --healthcheck` diagnoses a new invocation, not the connected MCP's index. Use only root/path parameters actually present in the tool schema; a query path filters the existing index. Reuse a verified scope until the connection or target changes.
+- On an empty result, simplify the query and relax file constraints once. A miss alone proves neither absence nor an out-of-scope target; check the canonical path, ignore rules, and symlink coverage as relevant. If FFF is unavailable, errors, searches the wrong root, or still gives insufficient results, state the observed limitation and use narrowly scoped `rg` at the canonical target. Being outside the shell's cwd is not evidence for fallback.
 - Structural pattern, codemod, lint rule: `ast-grep` (`-p '<pattern>'` searches, `-r` previews a rewrite, `--json` for machine output, `scan` for YAML rules; `$VAR` one node, `$$$` variadic, a repeated metavariable matches the same node).
-- Read known files directly.
 
 ### Browser and web
 
