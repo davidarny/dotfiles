@@ -1,6 +1,6 @@
 ---
 name: dats-team-infra-task
-description: Use when a host, network path, service, or pipeline needs the Dats.Team infrastructure team; files the ticket through the OPS Help Desk portal.
+description: Use when a host, network path, service, or pipeline needs the Dats.Team infrastructure team, or when the task needs an access the account lacks (Superset, GitLab, Grafana, a server); files the ticket through the OPS Help Desk portal.
 ---
 
 # Dats.Team infra tickets
@@ -40,12 +40,15 @@ The field call returns `required` and `validValues` per field, so option ids are
 | Whitelists | 886 | сетевые разрешения и списки доступа |
 | Починить внутренний сервис/pipeline внутреннего сервиса (Gitlab CI/CD) | 1029 | внутренний сервис или его пайплайн |
 | Выдача доступа | 861 | доступ, роль или токен в GitLab, Grafana, Vault, K8S, на сервер |
+| Получение доступов (BI) | 1375 | доступ в BI-системы: Superset `superset.lanabew.com`, JupyterHub и Airflow платформы WA |
 | Доступ к деплой панели | 1732 | именно панель `deploy.mst9.tech` |
 | Я не нашел нужного раздела | 1030 | ничего не подошло |
 
 The catalogue holds more than fifty types: `limit=50` stops before `1030` and the server-hardware types, so fetch `start=50` too before concluding nothing fits.
 
-Both request types require `summary`, `customfield_14903` (DevTeam: `Mostbet.com` = `15802` for this workspace) and `customfield_16518` (Окружение: DEV `17656`, STAGE `17657`, PROD `17658`, INFRA `17659`), plus the type-specific fields below.
+Types `892` and `861` require `summary`, `customfield_14903` (DevTeam: `Mostbet.com` = `15802` for this workspace) and `customfield_16518` (Окружение: DEV `17656`, STAGE `17657`, PROD `17658`, INFRA `17659`), plus the type-specific fields below.
+
+Type `1375` has no DevTeam field and requires `summary`, `customfield_16511` (Платформа: the WA Superset is `AnalyticsOps` = `17618`), `customfield_15135` (кому нужен доступ, user array), `customfield_15139` (перечень объектов: datasets by name and id, SQL Lab database, dashboards by id), `customfield_15141` (согласующий руководитель), `customfield_15142` (владелец платформы: `j.lementovich` approves AnalyticsOps requests, 2026-10), `customfield_16518` (Окружение, PROD for Superset) and `customfield_15404` (обоснование); `description` is optional and carries the exact probe and error.
 
 Type `892` also requires `description`, `customfield_15502` (влияние на бизнес), `customfield_15513` (ссылка на репозиторий в GitLab) and `customfield_15504` (ссылка на логи или графики); a Grafana Explore deeplink showing the gap serves the logs field better than a dashboard root.
 
