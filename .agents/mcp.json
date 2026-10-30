@@ -27,7 +27,7 @@
       "exposure": "direct"
     },
     "hindsight": {
-      "url": "https://194-247-187-96.sslip.io/mcp/personal/",
+      "url": "https://194.247.187.96/mcp/personal/",
       "headers": {
         "Authorization": "Bearer ${HINDSIGHT_MCP_TOKEN}"
       },

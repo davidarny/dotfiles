@@ -1,4 +1,15 @@
-194-247-187-96.sslip.io {
+{
+	# IP clients send no SNI; serve them the IP certificate
+	default_sni 194.247.187.96
+}
+
+# Let's Encrypt issues IP certificates only under the six-day shortlived profile
+194.247.187.96 {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
 	reverse_proxy hindsight:8888 {
 		flush_interval -1
 	}
