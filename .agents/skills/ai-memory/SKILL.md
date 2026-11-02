@@ -19,7 +19,6 @@ Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.tom
 | TLS reverse proxy | `/opt/hindsight/Caddyfile`, from [assets/Caddyfile](assets/Caddyfile) |
 | Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Personal/Hindsight Self-hosted/password`), `OPENROUTER_API_KEY` (= `op://Hobby/OpenRouter/API key`) and `HINDSIGHT_DB_PASSWORD` (server only) |
 | Data | Docker volumes `hindsight_pg_data` (Postgres 18 + pgvector) and `hindsight_caddy_data` (certificates) |
-| Codex login | `/root/.codex`, mounted into the container and owned by UID 1000 |
 | Public endpoint | `https://194.247.187.96`; MCP for the bank `personal` at `/mcp/personal/`. Caddy renews the six-day Let's Encrypt IP certificate (`shortlived` profile) itself. No hostname: TLS with an `*.sslip.io` SNI was dropped on the user's network path even through VPN |
 
 Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and answers 401 without `Authorization: Bearer $HINDSIGHT_API_KEY`. Embeddings run locally on the CPU; a bank re-embeds on import.
@@ -28,16 +27,13 @@ Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and 
 
 Recall reranks 300 candidates with `cohere/rerank-v3.5` through OpenRouter (about 1 s per recall, roughly $0.003). The local MiniLM-L6 cross-encoder took 36–344 s per recall because the VPS loses over half its CPU to hypervisor steal. Pick a replacement by Hindsight's own reranker benchmark (`vectorize-io/hindsight-benchmarks`, `results/leaderboard/reranker`), not general leaderboards: there Cohere v3 matched MiniLM while Cohere 4 Pro/Fast and Voyage rerank-2 ranked worse.
 
-## LLM and quota
+## LLM
 
-Hindsight calls the ChatGPT subscription through the `openai-codex` provider: `gpt-6-luna`, then `gpt-reserve`, which Codex routes to the Luna Reserve pool, a separate weekly allowance that opens once the main limit is exhausted. With both exhausted, retain extraction, consolidation and mental-model refreshes defer until the reset; recall needs no LLM.
+Retain extraction, consolidation, reflect and mental-model refreshes call OpenRouter with the same `OPENROUTER_API_KEY` as the reranker: `qwen/qwen3.6-35b-a3b`, failing over to `google/gemini-3.1-flash-lite`. Recall needs no LLM. Pick a replacement by Hindsight's own LLM benchmark (`results/leaderboard/llm` in the same repository): compare `quality.accuracy` only within one `quality.dataset` and `context_mode`, and reject models with failed retain extractions (`retain.summary.success` below `total`). There Qwen3.6 35B-A3B scored 48.8 against 50.0 for `gpt-5.6-luna-low` at a fraction of the price.
 
-- Quota check (read-only): `ssh ai-memory python3 - < scripts/codex-quota.py`.
-- Mental-model refreshes go through reflect, which defers on a `gpt-6-luna` quota error instead of falling over to `gpt-reserve`, and the deferred task keeps the old reset time even after an early reset. Once the main quota is back, cancel pending `refresh_mental_model` operations (`DELETE /v1/default/banks/personal/operations/{id}`) and refresh each model (`POST .../mental-models/{id}/refresh`); consolidation skips a model whose last refresh failed until one succeeds.
-- Spend usage-reset credits only on the user's explicit request.
-- Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`).
-
-Re-login after a Codex 401 or expired refresh token: `codex login --device-auth` on the server, give the user the printed code and URL, then `chown -R 1000:1000 /root/.codex` and restart `hindsight`. Any Codex CLI run as root rewrites `auth.json` as root; repeat the `chown` after it. Copying `~/.codex/auth.json` from another machine breaks one of the two sessions when the refresh token rotates.
+- Spend: `GET https://openrouter.ai/api/v1/key` with the key gives cumulative `usage` and `usage_daily` in dollars.
+- Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`); these refreshes drove the earlier Hindsight Cloud bill.
+- A model whose last refresh failed is skipped by consolidation until a refresh succeeds: refresh it by hand (`POST /v1/default/banks/personal/mental-models/{id}/refresh`).
 
 ## Operate
 

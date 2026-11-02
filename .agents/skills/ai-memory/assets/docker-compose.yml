@@ -1,7 +1,6 @@
 # Self-hosted Hindsight memory for coding agents on ai-memory.
 # Secrets live in .env next to this file (mode 600): HINDSIGHT_DB_PASSWORD, HINDSIGHT_API_KEY,
 # OPENROUTER_API_KEY.
-# The LLM runs on the ChatGPT subscription through the Codex login in /root/.codex.
 name: hindsight
 
 services:
@@ -29,15 +28,17 @@ services:
         condition: service_healthy
     environment:
       HINDSIGHT_API_DATABASE_URL: postgresql://hindsight:${HINDSIGHT_DB_PASSWORD}@db:5432/hindsight
-      HINDSIGHT_API_LLM_PROVIDER: openai-codex
-      HINDSIGHT_API_LLM_MODEL: gpt-6-luna
-      # When the weekly Codex quota runs out, fall back to the Luna Reserve pool.
-      # Codex routes the "gpt-reserve" slug to that separate weekly allowance.
-      HINDSIGHT_API_LLM_1_PROVIDER: openai-codex
-      HINDSIGHT_API_LLM_1_MODEL: gpt-reserve
+      # Qwen3.6 35B-A3B matched gpt-5.6-luna in Hindsight's LLM benchmark (48.8 vs 50.0)
+      # at a fraction of the price; Gemini 3.1 Flash-Lite covers OpenRouter provider outages.
+      HINDSIGHT_API_LLM_PROVIDER: openrouter
+      HINDSIGHT_API_LLM_MODEL: qwen/qwen3.6-35b-a3b
+      HINDSIGHT_API_LLM_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
+      HINDSIGHT_API_LLM_1_PROVIDER: openrouter
+      HINDSIGHT_API_LLM_1_MODEL: google/gemini-3.1-flash-lite
+      HINDSIGHT_API_LLM_1_API_KEY: ${OPENROUTER_API_KEY}
       HINDSIGHT_API_LLM_STRATEGY: '{"mode": "failover"}'
       HINDSIGHT_API_LLM_MAX_CONCURRENT: "4"
-      # The Codex models drift into Russian, Mongolian or Turkish on English input.
+      # Models drift into other languages on English input.
       HINDSIGHT_API_LLM_OUTPUT_LANGUAGE: English
       HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
       HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
@@ -49,9 +50,6 @@ services:
       HINDSIGHT_API_RERANKER_OPENROUTER_MODEL: cohere/rerank-v3.5
       HINDSIGHT_API_RERANKER_OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
       HINDSIGHT_API_WORKER_ID: ai-memory
-    volumes:
-      # Must be owned by UID 1000: Hindsight rewrites auth.json when it refreshes the token.
-      - /root/.codex:/home/hindsight/.codex
     ports:
       - "127.0.0.1:8888:8888"
     networks: [internal, web]
