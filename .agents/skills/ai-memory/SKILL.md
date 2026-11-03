@@ -32,7 +32,7 @@ Recall reranks 300 candidates with `cohere/rerank-v3.5` through OpenRouter (abou
 Retain extraction, consolidation, reflect and mental-model refreshes call OpenRouter with the same `OPENROUTER_API_KEY` as the reranker: `qwen/qwen3.6-35b-a3b`, failing over to `google/gemini-3.1-flash-lite`. Recall needs no LLM. Pick a replacement by Hindsight's own LLM benchmark (`results/leaderboard/llm` in the same repository): compare `quality.accuracy` only within one `quality.dataset` and `context_mode`, and reject models with failed retain extractions (`retain.summary.success` below `total`). There Qwen3.6 35B-A3B scored 48.8 against 50.0 for `gpt-5.6-luna-low` at a fraction of the price.
 
 - Spend: `GET https://openrouter.ai/api/v1/key` with the key gives cumulative `usage` and `usage_daily` in dollars.
-- Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`); these refreshes drove the earlier Hindsight Cloud bill.
+- Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`); frequent refreshes drive LLM spend.
 - A model whose last refresh failed is skipped by consolidation until a refresh succeeds: refresh it by hand (`POST /v1/default/banks/personal/mental-models/{id}/refresh`).
 
 ## Operate
