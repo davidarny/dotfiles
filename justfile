@@ -8,7 +8,7 @@ default:
 
 # Set up this machine end to end; safe to rerun and stops where it needs you
 [group('setup')]
-bootstrap: brew-install mise-install link go-env _mcp-secrets-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache file-defaults macos
+bootstrap: brew-install mise-install link go-env _mcp-secrets-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache macos
     @echo "✓ Bootstrap done. tmux installs TPM and its plugins on first start; run just doctor to verify."
 
 # Read-only report of links, secrets, packages, MCP commands, skills, and plugins
@@ -218,11 +218,6 @@ macos-check:
 [group('macos')]
 macos-diff:
     @bun ./bin/macos-defaults.ts diff
-
-# Apply the repo's default macOS file associations
-[group('macos')]
-file-defaults:
-    @./.config/duti/set-file-defaults.sh
 
 # Resolve 1Password secret references into the sourced MCP env file
 [group('mcp')]

@@ -24,8 +24,6 @@ brew "docker"
 brew "docker-buildx"
 # Isolated development environments using Docker
 brew "docker-compose"
-# Select default apps for documents and URL schemes on macOS
-brew "duti"
 # AST-based pattern checker for JavaScript
 brew "eslint"
 # Modern, maintained replacement for ls
@@ -42,8 +40,6 @@ brew "gh"
 brew "glab"
 # User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
-# Review-first terminal diff viewer for agent-authored changesets
-brew "hunk"
 # Review-first terminal diff viewer for agent-authored changesets
 brew "hunk"
 # Tools and libraries to manipulate images in select formats

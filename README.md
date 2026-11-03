@@ -9,7 +9,7 @@ Install these by hand first:
 - Command Line Tools: `xcode-select --install`
 - [Homebrew](https://brew.sh), then `brew install just gh`
 - [1Password](https://1password.com/downloads/mac). Sign in and enable two options under Settings, Developer: "Integrate with 1Password CLI" and "Use the SSH agent".
-- [Zed](https://zed.dev). `just file-defaults` makes it the default editor for text files.
+- [Zed](https://zed.dev).
 
 The Brewfile lists command line tools only. Desktop apps are installed by hand.
 
