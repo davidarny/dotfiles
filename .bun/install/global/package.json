@@ -3,7 +3,6 @@
     "bun"
   ],
   "dependencies": {
-    "@bitkyc08/opencodex": "2.96.0",
     "@colbymchenry/codegraph": "^1.6.2"
   }
 }
