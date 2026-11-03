@@ -14,8 +14,6 @@ brew "bash"
 brew "bat"
 # Bash scripts that integrate bat with various command-line tools
 brew "bat-extras"
-# Resource monitor. C++ version and continuation of bashtop and bpytop
-brew "btop"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
 # GNU File, Shell, and Text utilities
@@ -42,10 +40,10 @@ brew "fzf"
 brew "gh"
 # Open-source GitLab command-line tool
 brew "glab"
-# Tool for glamorous shell scripts
-brew "gum"
 # User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
+# Review-first terminal diff viewer for agent-authored changesets
+brew "hunk"
 # Review-first terminal diff viewer for agent-authored changesets
 brew "hunk"
 # Tools and libraries to manipulate images in select formats
@@ -107,7 +105,3 @@ cask "claude-code@latest"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 cask "font-jetbrains-mono-nerd-font"
-# Homebrew's official GUI
-cask "homebrew-app"
-# Agentic development environment for command-line workflows
-cask "warp-agent-cli"
