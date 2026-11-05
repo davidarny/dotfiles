@@ -1,0 +1,59 @@
+# Self-hosted Karakeep bookmarks on ai-memory, deployed to /opt/karakeep.
+# Secrets live in .env next to this file (mode 600): NEXTAUTH_SECRET, MEILI_MASTER_KEY,
+# OPENAI_API_KEY (the OpenRouter key).
+# The hindsight project's Caddy terminates TLS on :8443 and reaches `web` over hindsight_web.
+name: karakeep
+
+services:
+  web:
+    image: ghcr.io/karakeep-app/karakeep:0.34.1
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      DATA_DIR: /data
+      NEXTAUTH_URL: https://194.247.187.96:8443
+      MEILI_ADDR: http://meilisearch:7700
+      BROWSER_WEB_URL: http://chrome:9222
+      DISABLE_SIGNUPS: "true"
+      OPENAI_BASE_URL: https://openrouter.ai/api/v1
+      # Multimodal with structured outputs at a fraction of a cent per bookmark;
+      # also the Hindsight LLM fallback.
+      INFERENCE_TEXT_MODEL: google/gemini-3.1-flash-lite
+      INFERENCE_IMAGE_MODEL: google/gemini-3.1-flash-lite
+      INFERENCE_CONTEXT_LENGTH: "8000"
+      INFERENCE_ENABLE_AUTO_SUMMARIZATION: "true"
+      INFERENCE_JOB_TIMEOUT_SEC: "120"
+    volumes:
+      - data:/data
+    networks: [internal, hindsight_web]
+
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:157.0.8103.38-r1
+    restart: unless-stopped
+    init: true
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+    networks: [internal]
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.55.0
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meilisearch:/meili_data
+    networks: [internal]
+
+networks:
+  internal:
+  hindsight_web:
+    external: true
+
+volumes:
+  data:
+  meilisearch:

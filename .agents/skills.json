@@ -78,6 +78,9 @@
     "jira-syntax": {
       "source": "netresearch/jira-skill"
     },
+    "karakeep": {
+      "source": "karakeep-app/karakeep"
+    },
     "playwright-cli": {
       "source": "microsoft/playwright-cli"
     },

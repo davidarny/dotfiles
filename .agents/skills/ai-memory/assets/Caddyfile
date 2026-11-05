@@ -14,3 +14,16 @@
 		flush_interval -1
 	}
 }
+
+# Karakeep from the karakeep compose project; reuses the IP certificate above
+194.247.187.96:8443 {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	request_body {
+		max_size 60MB
+	}
+	reverse_proxy karakeep-web-1:3000
+}

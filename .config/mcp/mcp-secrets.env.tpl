@@ -19,3 +19,6 @@ export SITESPEED_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/MiniIO/secretKey'
 export HEAPDUMPS_MINIO_ACCESS_KEY_ID='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/accessKey'
 export HEAPDUMPS_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/secretKey'
 export DATS_TEAM_AI_API_KEY='op://Dats.Team/Dats AI/API key'
+# Karakeep CLI (karakeep skill); the server address is not secret
+export KARAKEEP_API_KEY='op://Personal/Karakeep/API/API key'
+export KARAKEEP_SERVER_ADDR='https://194.247.187.96:8443'

@@ -1,11 +1,11 @@
 ---
 name: ai-memory
-description: Use when a request mentions ai-memory, the self-hosted Hindsight stack (194.247.187.96) or its MCP endpoint, Hindsight LLM quota errors, or moving, backing up, or restoring a Hindsight bank.
+description: Use when a request mentions ai-memory, the self-hosted Hindsight stack (194.247.187.96) or its MCP endpoint, Hindsight LLM quota errors, moving, backing up, or restoring a Hindsight bank, or deploying and operating the self-hosted Karakeep server.
 ---
 
 # ai-memory
 
-Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.toml`. Debian 13, 4 vCPU, 6 GB RAM, Docker Compose, nothing else.
+Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.toml` and the Karakeep bookmark manager. Debian 13, 4 vCPU, 6 GB RAM, Docker Compose, nothing else.
 
 ## Connect
 
@@ -21,7 +21,7 @@ Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.tom
 | Data | Docker volumes `hindsight_pg_data` (Postgres 18 + pgvector) and `hindsight_caddy_data` (certificates) |
 | Public endpoint | `https://194.247.187.96`; MCP for the bank `personal` at `/mcp/personal/`. Caddy renews the six-day Let's Encrypt IP certificate (`shortlived` profile) itself. No hostname: TLS with an `*.sslip.io` SNI was dropped on the user's network path even through VPN |
 
-Only Caddy publishes ports (80, 443). Hindsight listens on `127.0.0.1:8888` and answers 401 without `Authorization: Bearer $HINDSIGHT_API_KEY`. Embeddings run locally on the CPU; a bank re-embeds on import.
+Only Caddy publishes ports (80, 443, and 8443 for Karakeep; Docker's forward chain admits them, so `hostfw` needs no rule). Hindsight listens on `127.0.0.1:8888` and answers 401 without `Authorization: Bearer $HINDSIGHT_API_KEY`. Embeddings run locally on the CPU; a bank re-embeds on import.
 
 ## Reranker
 
@@ -61,6 +61,23 @@ SSH and firewall changes are lockout risks: keep the current session open, apply
 - Firewall: `/etc/nftables.conf` (service `nftables`) defines only `table inet hostfw`, an input filter admitting 22/tcp, 80/tcp, 443/tcp and 443/udp. Deliberately no `flush ruleset`: Docker keeps its own iptables-nft tables, and published container ports pass through forward.
 - fail2ban: `sshd` jail, systemd backend, nftables bans, `/etc/fail2ban/jail.local`.
 - Updates: `unattended-upgrades` installs Debian stable and security updates daily without rebooting; reboot by hand after a kernel update. Docker packages update only by hand.
+
+## Karakeep
+
+The same server hosts Karakeep, the user's bookmark manager (Safari Reading List moved there on 2026-11-05), at `https://194.247.187.96:8443`.
+
+| Item | Location |
+|---|---|
+| Compose project `karakeep` | `/opt/karakeep/docker-compose.yml`, from [assets/karakeep/docker-compose.yml](assets/karakeep/docker-compose.yml): `web`, `chrome` (crawler), `meilisearch` |
+| TLS | the hindsight project's Caddy: site `194.247.187.96:8443` in [assets/Caddyfile](assets/Caddyfile), same IP certificate; `web` joins the external network `hindsight_web` and Caddy proxies to `karakeep-web-1:3000` |
+| Secrets | `/opt/karakeep/.env`, mode 600: `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY` (both in `op://Personal/Karakeep/Server/...`), `OPENAI_API_KEY` (= `op://Hobby/OpenRouter/API key`) |
+| Login and API key | `op://Personal/Karakeep`; the API key also reaches the `karakeep` CLI (and the `karakeep` skill) as `KARAKEEP_API_KEY` through `just mcp-secrets` |
+| Data | volumes `karakeep_data` (SQLite and assets) and `karakeep_meilisearch` |
+
+- AI tagging and summaries call OpenRouter at `google/gemini-3.1-flash-lite` for text and images. Tags come out in English (`INFERENCE_LANG` default).
+- Signups are off (`DISABLE_SIGNUPS`). To add a user, flip the flag in the server copy, `docker compose up -d web`, sign up, then redeploy the asset.
+- Start the karakeep project before Caddy reloads. Caddy can resolve `karakeep-web-1` only while that container runs; Hindsight on 443 is unaffected either way.
+- Upgrade: bump the `karakeep` tag and the matching `karakeep-chrome` tag (the upstream compose uses `release`; take the version tag behind its digest), then deploy as for Hindsight.
 
 ## Backups
 
