@@ -114,6 +114,9 @@
     "unlazy": {
       "source": "leonxlnx/unlazy"
     },
+    "untangle-codebase": {
+      "source": "caldoai/skills"
+    },
     "unslop": {
       "source": "cursor/plugins"
     },
