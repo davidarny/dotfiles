@@ -93,6 +93,15 @@
     "research": {
       "source": "mattpocock/skills"
     },
+    "senior-architect": {
+      "source": "davila7/claude-code-templates"
+    },
+    "senior-backend": {
+      "source": "davila7/claude-code-templates"
+    },
+    "senior-frontend": {
+      "source": "davila7/claude-code-templates"
+    },
     "show-me": {
       "source": "humanlayer/skills"
     },
