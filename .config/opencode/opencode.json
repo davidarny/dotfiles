@@ -205,6 +205,21 @@
         "ALLOW_WRITE": "false"
       },
       "enabled": true
+    },
+    "rocketchat": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--with",
+        "mcp<2",
+        "rocketchat-mcp@0.1.0"
+      ],
+      "environment": {
+        "ROCKETCHAT_SERVER_URL": "https://rocketchat.itdept.team",
+        "ROCKETCHAT_USER_ID": "{env:ROCKETCHAT_USER_ID}",
+        "ROCKETCHAT_AUTH_TOKEN": "{env:ROCKETCHAT_AUTH_TOKEN}"
+      },
+      "enabled": true
     }
   },
   "provider": {

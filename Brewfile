@@ -48,6 +48,8 @@ brew "imagemagick"
 brew "jira-cli"
 # Handy way to save and run project-specific commands
 brew "just"
+# Modern load testing tool, using Go and JavaScript
+brew "k6"
 # CLI tool for self-hostable bookmark-everything app karakeep
 brew "karakeep"
 # Lazier way to manage everything docker

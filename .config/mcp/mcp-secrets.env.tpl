@@ -12,6 +12,8 @@ export ELASTICSEARCH_PASSWORD='op://Dats.Team/Kibana/password'
 export TESTRAIL_API_KEY='op://Dats.Team/TestRail/API key'
 export SUPERSET_USERNAME='op://Dats.Team/Superset/username'
 export SUPERSET_PASSWORD='op://Dats.Team/Superset/confirm_password'
+export ROCKETCHAT_USER_ID='op://Dats.Team/Rocket/user ID'
+export ROCKETCHAT_AUTH_TOKEN='op://Dats.Team/Rocket/MCP token'
 # MinIO keys keep their own names so AWS tools never pick them up by default;
 # mcp/servers.toml maps them to AWS_* for the *-minio servers only.
 export SITESPEED_MINIO_ACCESS_KEY_ID='op://Dats.Team/MiniIO/accessKey'

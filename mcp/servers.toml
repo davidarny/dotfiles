@@ -137,6 +137,16 @@ AWS_SECRET_ACCESS_KEY = "${HEAPDUMPS_MINIO_SECRET_ACCESS_KEY}"
 S3_BUCKET = "mostbet-front-ssr-heapdumps-prod"
 ALLOW_WRITE = "false"
 
+[rocketchat]
+# Community server (millerchou fork); 0.1.0 still imports FastMCP, so mcp stays below 2.
+command = "uvx"
+args = ["--with", "mcp<2", "rocketchat-mcp@0.1.0"]
+
+[rocketchat.env]
+ROCKETCHAT_SERVER_URL = "https://rocketchat.itdept.team"
+ROCKETCHAT_USER_ID = "${ROCKETCHAT_USER_ID}"
+ROCKETCHAT_AUTH_TOKEN = "${ROCKETCHAT_AUTH_TOKEN}"
+
 [openai-developer-docs]
 agents = ["codex"]
 url = "https://developers.openai.com/mcp"

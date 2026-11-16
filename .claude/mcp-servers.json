@@ -182,5 +182,19 @@
       "S3_BUCKET": "mostbet-front-ssr-heapdumps-prod",
       "ALLOW_WRITE": "false"
     }
+  },
+  "rocketchat": {
+    "type": "stdio",
+    "command": "uvx",
+    "args": [
+      "--with",
+      "mcp<2",
+      "rocketchat-mcp@0.1.0"
+    ],
+    "env": {
+      "ROCKETCHAT_SERVER_URL": "https://rocketchat.itdept.team",
+      "ROCKETCHAT_USER_ID": "${ROCKETCHAT_USER_ID}",
+      "ROCKETCHAT_AUTH_TOKEN": "${ROCKETCHAT_AUTH_TOKEN}"
+    }
   }
 }
