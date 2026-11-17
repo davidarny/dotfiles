@@ -19,6 +19,10 @@
 #                  Mode, Pi tool search). Codex defers every server regardless.
 #                  Each such tool costs context in every session, so set it
 #                  only on servers the global instructions route to first.
+#   parallel_calls true lets Codex run the server's tool calls at the same
+#                  time; it runs them one after another otherwise. Set it only
+#                  when every tool of the server tolerates concurrent calls.
+#                  The other agents have no such setting.
 #
 # Pin package versions as name@1.2.3 (bunx and uvx both accept it) so a new
 # release never reaches the agents unreviewed. `just mcp-outdated` lists newer
@@ -28,6 +32,7 @@
 command = "codegraph"
 args = ["serve", "--mcp"]
 always_load = true
+parallel_calls = true
 
 [fff]
 # Pi uses the @ff-labs/pi-fff extension instead.
@@ -35,6 +40,7 @@ agents = ["claude", "codex", "opencode"]
 command = "/opt/homebrew/bin/fff-mcp"
 env = { FFF_MCP_IDLE_TIMEOUT_SECS = "0" }
 always_load = true
+parallel_calls = true
 
 [context7]
 command = "bunx"
@@ -45,6 +51,7 @@ env = { CONTEXT7_API_KEY = "${CONTEXT7_API_KEY}" }
 url = "https://mcp.exa.ai/mcp"
 headers = { x-api-key = "${EXA_API_KEY}" }
 always_load = true
+parallel_calls = true
 
 [hindsight]
 # Self-hosted on ai-memory; see the ai-memory skill.

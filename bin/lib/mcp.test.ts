@@ -24,6 +24,7 @@ test("field types that Codex would refuse to load fail here", () => {
   expect(() => parseServers('[a]\ncommand = "x"\nargs = "serve"\n')).toThrow("args must be a list of strings");
   expect(() => parseServers('[a]\ncommand = "x"\nenabled = "false"\n')).toThrow("enabled must be true or false");
   expect(() => parseServers('[a]\ncommand = "x"\nalways_load = "yes"\n')).toThrow("always_load must be true or false");
+  expect(() => parseServers('[a]\ncommand = "x"\nparallel_calls = 1\n')).toThrow("parallel_calls must be true or false");
   expect(() => parseServers('[a]\ncommand = "x"\nagents = []\n')).toThrow("agents must be a non-empty list");
 });
 

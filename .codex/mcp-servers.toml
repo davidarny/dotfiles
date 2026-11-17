@@ -1,9 +1,11 @@
 [mcp_servers.codegraph]
 command = "codegraph"
 args = ["serve", "--mcp"]
+supports_parallel_tool_calls = true
 
 [mcp_servers.fff]
 command = "/opt/homebrew/bin/fff-mcp"
+supports_parallel_tool_calls = true
 
 [mcp_servers.fff.env]
 FFF_MCP_IDLE_TIMEOUT_SECS = "0"
@@ -16,6 +18,7 @@ env_vars = ["CONTEXT7_API_KEY"]
 [mcp_servers.exa]
 url = "https://mcp.exa.ai/mcp"
 env_http_headers = { x-api-key = "EXA_API_KEY" }
+supports_parallel_tool_calls = true
 
 [mcp_servers.hindsight]
 url = "https://194.247.187.96/mcp/personal/"

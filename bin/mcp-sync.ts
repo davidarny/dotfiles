@@ -15,6 +15,10 @@
  * exposure for Pi. Codex defers every MCP tool behind its tool search and has
  * no setting to exempt a server.
  *
+ * `parallel_calls` becomes Codex's `supports_parallel_tool_calls`: Codex runs a
+ * server's tool calls one after another unless the server is marked safe. The
+ * other agents have no such setting.
+ *
  * Usage: `bun mcp-sync.ts [--check]`; `--check` writes nothing and fails when a
  * generated file is out of date.
  */
@@ -167,6 +171,7 @@ function renderCodexServer(name: string, server: Server): string {
     ["startup_timeout_sec", server.timeout],
     ["tool_timeout_sec", server.timeout],
     ["enabled", server.enabled === false ? false : undefined],
+    ["supports_parallel_tool_calls", server.parallel_calls ? true : undefined],
   ];
   const table = `mcp_servers.${tomlKey(name)}`;
   const lines = [`[${table}]`];

@@ -80,6 +80,18 @@ test("always_load keeps a server's tools in front of the model where the agent c
   expect(renderCodex(servers)).not.toContain("always");
 });
 
+test("parallel_calls marks a server's tools as safe to run together in Codex only", () => {
+  const servers: Servers = { index: { command: "index", parallel_calls: true }, rest: { url: "https://example.com/mcp" } };
+
+  const codex = Bun.TOML.parse(renderCodex(servers)) as Record<string, any>;
+  expect(codex.mcp_servers.index.supports_parallel_tool_calls).toBe(true);
+  expect(codex.mcp_servers.rest).not.toHaveProperty("supports_parallel_tool_calls");
+
+  for (const rendered of [renderClaude(servers), renderOpencode(servers, "{}"), renderPi(servers)]) {
+    expect(rendered).not.toContain("parallel");
+  }
+});
+
 test("OpenCode uses {env:VAR} and keeps the rest of its config", () => {
   const config = JSON.parse(renderOpencode(SERVERS, JSON.stringify({ $schema: "s", provider: { p: {} } })));
 
