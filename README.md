@@ -25,7 +25,7 @@ just doctor
 
 Run `just bootstrap` from a plain terminal with Claude, Codex, and Pi closed, because it restores their settings. It installs the Brewfile and the mise runtimes, links the dotfiles, resolves secrets from 1Password, installs skills, Bun packages, and yazi plugins, restores agent settings, sets file associations, and applies the macOS settings. When a step needs you, it stops with a hint. Do what it says and run it again. Repeated runs install what is missing and upgrade nothing; `just upgrade` does upgrades. tmux installs its plugins the first time it starts. If writing the Safari or Accessibility settings fails, give the terminal Full Disk Access in System Settings, Privacy & Security, and run `just macos`.
 
-`just doctor` checks the result without changing anything. Restart the terminal and the agent apps afterwards so they pick up the secrets.
+`just doctor` checks the result without changing anything. Restart the terminal and the agent apps afterwards so they pick up the secrets. In Codex, run `/hooks` once and trust the memory recall hook; Codex skips a hook until then.
 
 If `just link` stops because stow adopted files from `$HOME` (a `~/.zprofile` from the Homebrew installer, for example), it saves copies of them under `~/.cache/dotfiles/adopted/` first. Inspect them with `git diff` and restore the repository version with `git checkout -- <file>`. It also refuses to link files git does not track, such as a stray secrets file in the repo.
 
