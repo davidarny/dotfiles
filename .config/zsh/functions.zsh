@@ -73,6 +73,19 @@ function eza() {
   fi
 }
 
+# Start yazi and stay in the directory it was showing when it quits (q); Q
+# quits without the cd. This is the wrapper from yazi's quick start.
+if command -v yazi >/dev/null 2>&1; then
+  function yz() {
+    local tmp cwd
+    tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [[ -n $cwd && $cwd != $PWD && -d $cwd ]] && builtin cd -- "$cwd"
+    command rm -f -- "$tmp"
+  }
+fi
+
 # Pad text to a column width and assign it to <var>
 # Values wider than the column keep their full length (they shift the row, never get cut)
 # Usage: _dotfiles_pad <var> <width> <text> [l]   # l = right-align, default left-align

@@ -43,6 +43,7 @@ fi
 
 # Tool completions not shipped into fpath by their package manager
 _eval_cached lazygit completion zsh
+_eval_cached hunk completion zsh
 _eval_cached lazyssh completion zsh
 _eval_cached ngrok completion
 
