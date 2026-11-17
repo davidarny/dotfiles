@@ -13,7 +13,7 @@ import { HOME, tilde } from "./lib/paths";
 import { dumpSettings, restoreSettings, type SettingsFile } from "./lib/settings";
 
 /** Keys that stay on the machine. */
-const LOCAL_KEYS = ["defaultProvider", "defaultModel", "defaultThinkingLevel", "lastChangelogVersion"];
+const LOCAL_KEYS = ["defaultProvider", "defaultModel", "defaultThinkingLevel", "lastChangelogVersion", "deviceId"];
 
 /**
  * Runs `dump` or `restore`.
