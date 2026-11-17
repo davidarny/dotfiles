@@ -11,7 +11,7 @@
 - Keep the task's explicit numbers and formulas; when runtime values differ, keep the requested values and report the discrepancy.
 - Report completed work and observed results, within the evidence and without stock disclaimers; word each claim at the verification level it reached (a test read in source is not a test run). Mention a gap only when asked or when it blocks the outcome or an accurate conclusion; skip inventories of skipped checks, excluded platforms, and actions not taken.
 - Verify application behavior on a production build (build, then start); a dev server proves nothing about release rendering, hydration, or timing.
-- Reply in Russian. Code, identifiers, commits, branches, and commands stay English; comments follow the project's rules; an edited document keeps its existing language.
+- Reply in Russian. Code, identifiers, commits, branches, and commands stay English; comments follow the project's rules; an edited document keeps its existing language. In Russian text a smoke test or run is «смоук».
 
 ## Autonomy
 
