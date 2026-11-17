@@ -54,12 +54,30 @@ test("Claude keeps ${VAR} references and converts the timeout to milliseconds", 
   expect(remote).toMatchObject({ type: "http", headers: { Authorization: "Bearer ${BEARER}" } });
 });
 
-test("Pi keeps ${VAR} references and the timeout in seconds, and exposes every tool directly", () => {
+test("Pi keeps ${VAR} references and the timeout in seconds", () => {
   const { local, remote } = JSON.parse(renderPi(SERVERS)).mcpServers;
 
-  expect(local).toMatchObject({ command: "bunx", timeout: 120, exposure: "direct" });
+  expect(local).toMatchObject({ command: "bunx", timeout: 120 });
   expect(local.env.TOKEN).toBe("${TOKEN}");
-  expect(remote).toMatchObject({ headers: { "x-api-key": "${API_KEY}" }, exposure: "direct" });
+  expect(remote).toMatchObject({ headers: { "x-api-key": "${API_KEY}" } });
+});
+
+test("always_load keeps a server's tools in front of the model where the agent can", () => {
+  const servers: Servers = { core: { command: "core", always_load: true }, rest: { url: "https://example.com/mcp" } };
+
+  const claude = JSON.parse(renderClaude(servers));
+  expect(claude.core.alwaysLoad).toBe(true);
+  expect(claude.rest).not.toHaveProperty("alwaysLoad");
+
+  const opencode = JSON.parse(renderOpencode(servers, "{}")).mcp;
+  expect(opencode.core.codemode).toBe(false);
+  expect(opencode.rest).not.toHaveProperty("codemode");
+
+  const pi = JSON.parse(renderPi(servers)).mcpServers;
+  expect(pi.core.exposure).toBe("direct");
+  expect(pi.rest.exposure).toBe("deferred");
+
+  expect(renderCodex(servers)).not.toContain("always");
 });
 
 test("OpenCode uses {env:VAR} and keeps the rest of its config", () => {

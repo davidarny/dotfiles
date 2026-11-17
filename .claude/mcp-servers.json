@@ -5,14 +5,16 @@
     "args": [
       "serve",
       "--mcp"
-    ]
+    ],
+    "alwaysLoad": true
   },
   "fff": {
     "type": "stdio",
     "command": "/opt/homebrew/bin/fff-mcp",
     "env": {
       "FFF_MCP_IDLE_TIMEOUT_SECS": "0"
-    }
+    },
+    "alwaysLoad": true
   },
   "context7": {
     "type": "stdio",
@@ -30,14 +32,16 @@
     "url": "https://mcp.exa.ai/mcp",
     "headers": {
       "x-api-key": "${EXA_API_KEY}"
-    }
+    },
+    "alwaysLoad": true
   },
   "hindsight": {
     "type": "http",
     "url": "https://194.247.187.96/mcp/personal/",
     "headers": {
       "Authorization": "Bearer ${HINDSIGHT_MCP_TOKEN}"
-    }
+    },
+    "alwaysLoad": true
   },
   "atlassian-jira-dc": {
     "type": "stdio",

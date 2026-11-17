@@ -17,7 +17,7 @@
       "env": {
         "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "exa": {
       "url": "https://mcp.exa.ai/mcp",
@@ -44,7 +44,7 @@
         "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
       },
       "timeout": 120,
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "atlassian-confluence-dc": {
       "command": "bunx",
@@ -57,7 +57,7 @@
         "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}"
       },
       "timeout": 120,
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "grafana": {
       "command": "/bin/sh",
@@ -70,7 +70,7 @@
         "GRAFANA_API_KEY": "${GRAFANA_API_KEY}"
       },
       "timeout": 120,
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "sentry": {
       "command": "bunx",
@@ -83,7 +83,7 @@
         "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
       },
       "timeout": 120,
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "elasticsearch-main": {
       "command": "uvx",
@@ -99,7 +99,7 @@
         "DISABLE_HIGH_RISK_OPERATIONS": "true",
         "VERIFY_CERTS": "false"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "mostbet-elasticsearch": {
       "command": "uvx",
@@ -115,7 +115,7 @@
         "DISABLE_HIGH_RISK_OPERATIONS": "true",
         "VERIFY_CERTS": "false"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "testrail": {
       "command": "uvx",
@@ -127,7 +127,7 @@
         "TESTRAIL_USERNAME": "readonly@8bitov.com",
         "TESTRAIL_API_KEY": "${TESTRAIL_API_KEY}"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "superset": {
       "command": "uvx",
@@ -144,7 +144,7 @@
         "SUPERSET_PASSWORD": "${SUPERSET_PASSWORD}"
       },
       "timeout": 120,
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "sitespeed-minio": {
       "command": "bunx",
@@ -159,7 +159,7 @@
         "AWS_SECRET_ACCESS_KEY": "${SITESPEED_MINIO_SECRET_ACCESS_KEY}",
         "ALLOW_WRITE": "false"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "heapdumps-minio": {
       "command": "bunx",
@@ -175,7 +175,7 @@
         "S3_BUCKET": "mostbet-front-ssr-heapdumps-prod",
         "ALLOW_WRITE": "false"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     },
     "rocketchat": {
       "command": "uvx",
@@ -189,7 +189,7 @@
         "ROCKETCHAT_USER_ID": "${ROCKETCHAT_USER_ID}",
         "ROCKETCHAT_AUTH_TOKEN": "${ROCKETCHAT_AUTH_TOKEN}"
       },
-      "exposure": "direct"
+      "exposure": "deferred"
     }
   }
 }

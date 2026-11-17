@@ -10,7 +10,8 @@
         "serve",
         "--mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "codemode": false
     },
     "fff": {
       "type": "local",
@@ -20,7 +21,8 @@
       "environment": {
         "FFF_MCP_IDLE_TIMEOUT_SECS": "0"
       },
-      "enabled": true
+      "enabled": true,
+      "codemode": false
     },
     "context7": {
       "type": "local",
@@ -41,7 +43,8 @@
         "x-api-key": "{env:EXA_API_KEY}"
       },
       "oauth": false,
-      "enabled": true
+      "enabled": true,
+      "codemode": false
     },
     "hindsight": {
       "type": "remote",
@@ -50,7 +53,8 @@
         "Authorization": "Bearer {env:HINDSIGHT_MCP_TOKEN}"
       },
       "oauth": false,
-      "enabled": true
+      "enabled": true,
+      "codemode": false
     },
     "atlassian-jira-dc": {
       "type": "local",

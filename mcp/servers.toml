@@ -14,6 +14,11 @@
 #                  each request
 #   enabled        false keeps the entry but does not start it
 #   agents         agents that get the server; all four when omitted
+#   always_load    true keeps the server's tools in front of the model; the
+#                  rest load on demand (Claude Code tool search, OpenCode Code
+#                  Mode, Pi tool search). Codex defers every server regardless.
+#                  Each such tool costs context in every session, so set it
+#                  only on servers the global instructions route to first.
 #
 # Pin package versions as name@1.2.3 (bunx and uvx both accept it) so a new
 # release never reaches the agents unreviewed. `just mcp-outdated` lists newer
@@ -22,12 +27,14 @@
 [codegraph]
 command = "codegraph"
 args = ["serve", "--mcp"]
+always_load = true
 
 [fff]
 # Pi uses the @ff-labs/pi-fff extension instead.
 agents = ["claude", "codex", "opencode"]
 command = "/opt/homebrew/bin/fff-mcp"
 env = { FFF_MCP_IDLE_TIMEOUT_SECS = "0" }
+always_load = true
 
 [context7]
 command = "bunx"
@@ -37,11 +44,13 @@ env = { CONTEXT7_API_KEY = "${CONTEXT7_API_KEY}" }
 [exa]
 url = "https://mcp.exa.ai/mcp"
 headers = { x-api-key = "${EXA_API_KEY}" }
+always_load = true
 
 [hindsight]
 # Self-hosted on ai-memory; see the ai-memory skill.
 url = "https://194.247.187.96/mcp/personal/"
 headers = { Authorization = "Bearer ${HINDSIGHT_MCP_TOKEN}" }
+always_load = true
 
 [atlassian-jira-dc]
 command = "bunx"

@@ -22,6 +22,8 @@ export interface Server {
   /** Startup and tool timeout in seconds. */
   timeout?: number;
   enabled?: boolean;
+  /** Keep the server's tools in front of the model instead of behind tool search. */
+  always_load?: boolean;
 }
 
 /** Server name to server, in source order. */
@@ -31,7 +33,7 @@ export type Servers = Record<string, Server>;
 export const SERVERS_PATH = join(REPO, "mcp/servers.toml");
 
 /** Fields a server may have, so a misspelled key fails instead of being ignored. */
-const FIELDS = new Set(["agents", "command", "args", "url", "env", "headers", "timeout", "enabled"]);
+const FIELDS = new Set(["agents", "command", "args", "url", "env", "headers", "timeout", "enabled", "always_load"]);
 
 /** Fields that only a local (`command`) server may have. */
 const LOCAL_FIELDS = ["args", "env"];
@@ -100,12 +102,13 @@ function serverProblems(server: Record<string, unknown>): string[] {
     check(server[field] === undefined, `${field} does not apply to a ${isRemote ? "url" : "command"} server`);
   }
 
-  const { args, env, headers, timeout, enabled, agents } = server;
+  const { args, env, headers, timeout, enabled, agents, always_load: alwaysLoad } = server;
   check(args === undefined || isStringList(args), "args must be a list of strings");
   check(env === undefined || isStringTable(env), "env values must be strings");
   check(headers === undefined || isStringTable(headers), "headers values must be strings");
   check(timeout === undefined || (typeof timeout === "number" && timeout > 0), "timeout must be a positive number of seconds");
   check(enabled === undefined || typeof enabled === "boolean", "enabled must be true or false");
+  check(alwaysLoad === undefined || typeof alwaysLoad === "boolean", "always_load must be true or false");
   const validAgents = Array.isArray(agents) && agents.length > 0 && agents.every((agent) => ALL_AGENTS.includes(agent));
   check(agents === undefined || validAgents, `agents must be a non-empty list of ${ALL_AGENTS.join(", ")}`);
 

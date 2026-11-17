@@ -10,6 +10,11 @@
  * Secrets stay references: `${VAR}` becomes `{env:VAR}` for OpenCode and
  * `env_vars` / header env references for Codex.
  *
+ * `always_load` keeps a server's tools in front of the model where the agent
+ * can: `alwaysLoad` for Claude Code, `codemode: false` for OpenCode, `direct`
+ * exposure for Pi. Codex defers every MCP tool behind its tool search and has
+ * no setting to exempt a server.
+ *
  * Usage: `bun mcp-sync.ts [--check]`; `--check` writes nothing and fails when a
  * generated file is out of date.
  */
@@ -79,24 +84,22 @@ function timeoutMs({ timeout }: Server): number | undefined {
 }
 
 /**
- * Renders the Claude Code `mcpServers` snapshot.
+ * Renders the Claude Code `mcpServers` snapshot. Claude Code defers every
+ * server's tools behind tool search except those with `alwaysLoad`.
  *
  * @param servers - All servers.
  */
 export function renderClaude(servers: Servers): string {
   const config = Object.fromEntries(
-    serversFor(servers, "claude").map(([name, server]) => [
-      name,
-      server.url
-        ? { type: "http", url: server.url, headers: mapValues(server.headers), timeout: timeoutMs(server) }
-        : {
-            type: "stdio",
-            command: server.command,
-            args: server.args,
-            env: mapValues(server.env),
-            timeout: timeoutMs(server),
-          },
-    ]),
+    serversFor(servers, "claude").map(([name, server]) => {
+      const common = { timeout: timeoutMs(server), alwaysLoad: server.always_load ? true : undefined };
+      return [
+        name,
+        server.url
+          ? { type: "http", url: server.url, headers: mapValues(server.headers), ...common }
+          : { type: "stdio", command: server.command, args: server.args, env: mapValues(server.env), ...common },
+      ];
+    }),
   );
   return formatJson(config);
 }
@@ -190,7 +193,8 @@ export function renderCodex(servers: Servers): string {
 
 /**
  * Renders OpenCode's config with the `mcp` block replaced and every other key
- * kept.
+ * kept. OpenCode reaches a server's tools through Code Mode unless `codemode`
+ * is `false`, which declares them to the model.
  *
  * @param servers - All servers.
  * @param current - Current `opencode.json` content.
@@ -200,7 +204,7 @@ export function renderOpencode(servers: Servers, current: string): string {
   const mcp = Object.fromEntries(
     serversFor(servers, "opencode").map(([name, server]) => {
       // serversFor already left out disabled servers.
-      const common = { enabled: true, timeout: timeoutMs(server) };
+      const common = { enabled: true, timeout: timeoutMs(server), codemode: server.always_load ? false : undefined };
       if (!server.url) {
         const command = [server.command, ...(server.args ?? [])];
         return [name, { type: "local", command, environment: mapValues(server.env, toEnv), ...common }];
@@ -214,16 +218,17 @@ export function renderOpencode(servers: Servers, current: string): string {
 }
 
 /**
- * Renders Pi's MCP config. Every tool gets `direct` exposure, so the model
- * sees it like a built-in tool, as in the other agents, instead of reaching it
- * through codemode.
+ * Renders Pi's MCP config. An `always_load` server gets `direct` exposure, so
+ * the model sees its tools like built-in ones; the rest get `deferred`, which
+ * Pi's tool search loads on demand and the model then calls directly, as in
+ * Claude Code, instead of reaching them through codemode.
  *
  * @param servers - All servers.
  */
 export function renderPi(servers: Servers): string {
   const mcpServers = Object.fromEntries(
     serversFor(servers, "pi").map(([name, server]) => {
-      const common = { timeout: server.timeout, exposure: "direct" };
+      const common = { timeout: server.timeout, exposure: server.always_load ? "direct" : "deferred" };
       return [
         name,
         server.url
