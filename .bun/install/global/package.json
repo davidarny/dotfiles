@@ -3,6 +3,6 @@
     "bun"
   ],
   "dependencies": {
-    "@colbymchenry/codegraph": "^1.6.2"
+    "@colbymchenry/codegraph": "^1.6.3"
   }
 }
