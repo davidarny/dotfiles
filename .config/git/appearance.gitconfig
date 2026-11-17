@@ -3,6 +3,15 @@
   pushNonFastForward = false
   statusHints = false
 
+[branch]
+  sort = -committerdate
+
+[tag]
+  sort = version:refname
+
+[column]
+  ui = auto
+
 [blame]
   coloring = highlightRecent
   date = relative

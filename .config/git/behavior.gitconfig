@@ -9,7 +9,14 @@
 
 [rebase]
   autoStash = true
+  autoSquash = true
   updateRefs = true
+
+[commit]
+  verbose = true
+
+[help]
+  autocorrect = prompt
 
 [merge]
   conflictstyle = zdiff3
