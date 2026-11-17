@@ -41,7 +41,8 @@ _alias_if_exists lazydocker 'lzd=lazydocker'
 _alias_if_exists tmux 'tm=tmux'
 
 # bun
-_alias_if_exists bun 'buni=bun install --no-save && bun pm trust --all && rm -f bun.lock'
+# command rm: the lockfile is this alias's own by-product, not for the trash (see agent.zsh).
+_alias_if_exists bun 'buni=bun install --no-save && bun pm trust --all && command rm -f bun.lock'
 
 # dotfiles tasks from any directory, e.g. `dot upgrade`, `dot doctor`
 _alias_if_exists just "dot=just --justfile ${${(%):-%x}:A:h:h:h}/justfile"

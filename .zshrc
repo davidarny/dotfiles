@@ -10,3 +10,4 @@ source ~/.config/zsh/aliases.zsh
 source ~/.config/zsh/functions.zsh
 source ~/.config/zsh/tools.zsh
 source ~/.config/zsh/keybindings.zsh
+source ~/.config/zsh/agent.zsh

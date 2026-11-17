@@ -5,6 +5,8 @@
 # it here gives every agent the same shell as the user's terminal. The file is
 # named zsh so OpenCode treats it as zsh; its terminal pane gets a login zsh.
 if [[ $1 == -c ]]; then
+  # Marks the command as typed by an agent for the guard in agent.zsh.
+  export DOTFILES_AGENT_SHELL=1
   source ~/.zshrc >/dev/null 2>&1
   eval "$2"
 else
