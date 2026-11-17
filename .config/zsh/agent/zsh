@@ -1,14 +1,23 @@
 #!/bin/zsh -l
 # The shell OpenCode and Pi run agent commands in (opencode.json "shell", Pi
-# "shellPath"). Both run a plain `<shell> -c <command>`, which skips ~/.zshrc;
-# Claude Code loads it into a snapshot, and .zshenv loads it for Codex. Loading
-# it here gives every agent the same shell as the user's terminal. The file is
-# named zsh so OpenCode treats it as zsh; its terminal pane gets a login zsh.
-if [[ $1 == -c ]]; then
+# "shellPath"). Both run `<shell> [options] -c <command>`, which skips
+# ~/.zshrc; Claude Code loads it into a snapshot, and .zshenv loads it for
+# Codex. Loading it here gives every agent the same shell as the user's
+# terminal. The file is named zsh so OpenCode treats it as zsh; its terminal
+# pane gets a login zsh.
+integer command_flag=${argv[(i)-c]} index
+if (( command_flag < $# )); then
   # Marks the command as typed by an agent for the guard in agent.zsh.
   export DOTFILES_AGENT_SHELL=1
   source ~/.zshrc >/dev/null 2>&1
-  eval "$2"
+  # Shell options the agent sets before -c, e.g. OpenCode's `+o nomatch`.
+  for (( index = 1; index < command_flag; index++ )); do
+    case ${argv[index]} in
+      -o) setopt -- ${argv[index+1]} 2>/dev/null ;;
+      +o) unsetopt -- ${argv[index+1]} 2>/dev/null ;;
+    esac
+  done
+  eval "${argv[command_flag+1]}"
 else
   exec /bin/zsh "$@"
 fi

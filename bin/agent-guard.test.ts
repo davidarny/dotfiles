@@ -12,6 +12,9 @@ import { REPO } from "./lib/paths";
 /** The module under test. */
 const MODULE = join(REPO, ".config/zsh/agent.zsh");
 
+/** The shell OpenCode and Pi run commands in. */
+const WRAPPER = join(REPO, ".config/zsh/agent/zsh");
+
 /** Tools the guard wraps; each gets a stub on `PATH`. */
 const TOOLS = ["rm", "rg", "grep", "sed", "perl", "ssh"];
 
@@ -41,6 +44,8 @@ beforeAll(async () => {
   await mkdir(join(root, "stubs"));
   await Bun.write(join(work, "sub/a.txt"), "needle\n");
   await Bun.write(join(work, "f.txt"), "x\n");
+  // The wrapper loads ~/.zshrc; with HOME set to the fixture, that is the guard alone.
+  await Bun.write(join(root, ".zshrc"), `source ${MODULE}\n`);
   for (const tool of TOOLS) {
     const stub = join(root, "stubs", tool);
     await Bun.write(stub, `#!/bin/sh\necho "STUB ${tool} $*"\n`);
@@ -179,6 +184,20 @@ test("only a command an agent typed is guarded", () => {
   expectRuns("rm -rf sub", CLAUDE, ["-f", "-i"]);
   expectRuns("cleanup() { rm -rf sub }; cleanup");
   expectRuns("search() { grep -rn needle . }; search");
+});
+
+test("the agent shell wrapper guards a command however the agent passes it", () => {
+  const env = { PATH: "/usr/bin:/bin", HOME: root };
+
+  // Pi passes `-c <command>`; OpenCode puts shell options first.
+  for (const options of [[], ["+o", "nomatch"]]) {
+    const result = Bun.spawnSync({ cmd: [WRAPPER, ...options, "-c", "grep -rn needle ."], cwd: work, env, stdin: "ignore" });
+    expect({ options, code: result.exitCode, stdout: result.stdout.toString() }).toEqual({ options, code: 1, stdout: "" });
+    expect(result.stderr.toString()).toStartWith("agent guard: ");
+  }
+
+  const nomatch = Bun.spawnSync({ cmd: [WRAPPER, "+o", "nomatch", "-c", "print -r -- $options[nomatch]"], cwd: work, env });
+  expect(nomatch.stdout.toString()).toBe("off\n");
 });
 
 test("an alias becomes the function's default flags", () => {
