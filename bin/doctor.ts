@@ -12,6 +12,7 @@ import { existsSync } from "node:fs";
 import { readdir, readlink, realpath } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { isSymlink } from "./lib/fs";
+import { healthProblems, hindsightApi, listAll, type MentalModel, type Operation } from "./lib/hindsight";
 import { canonicalJson, readJson } from "./lib/json";
 import { fail, ok, runMain, step, summary } from "./lib/log";
 import { DIRECTORY_LINKS, fromPortable, HOME, REPO, tilde } from "./lib/paths";
@@ -30,6 +31,9 @@ const SKILL_LINK = /skills\/([a-z0-9-]+)\/SKILL\.md/g;
 
 /** How many drifted macOS settings the report lists before summarizing the rest. */
 const MACOS_DRIFT_SHOWN = 5;
+
+/** Total time for reading the Hindsight server's state. */
+const HINDSIGHT_TIMEOUT_MS = 5000;
 
 /** A named check and the problems it found; no problems means it passed. */
 interface CheckResult {
@@ -269,6 +273,27 @@ async function checkMcpCommands(): Promise<CheckResult> {
 }
 
 /**
+ * The Hindsight memory server answers, no operation failed lately, and no
+ * mental model is stuck on a failed refresh. A read that does not finish is a
+ * problem too, so a slow or unreachable server never reads as healthy.
+ */
+async function checkHindsight(): Promise<CheckResult> {
+  const label = "Hindsight memory healthy";
+  try {
+    const api = await hindsightApi();
+    const signal = AbortSignal.timeout(HINDSIGHT_TIMEOUT_MS);
+    const [failed, models] = await Promise.all([
+      listAll<Operation>(api, "/operations?status=failed", "operations", signal),
+      listAll<MentalModel>(api, "/mental-models?detail=metadata", "items", signal),
+    ]);
+    return { label, problems: healthProblems(failed, models, new Date()) };
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    return { label, problems: [`the check did not complete: ${reason} → see the ai-memory skill`] };
+  }
+}
+
+/**
  * Every skill that the global instructions (`AGENTS.md` and its
  * `references/`) link, the manifest lists, or the repo authors has a
  * `SKILL.md` in the canonical directory and in all harnesses.
@@ -413,6 +438,7 @@ const CHECKS = [
   checkBunPackages,
   checkMcpRestored,
   checkMcpCommands,
+  checkHindsight,
   checkSkills,
   checkSshAgent,
   checkGhAuth,

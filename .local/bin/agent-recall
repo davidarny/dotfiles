@@ -1,0 +1,20 @@
+#!/bin/zsh -f
+# Runs bin/agent-recall.ts, the prompt hook that recalls Hindsight memories, for
+# every agent: the Claude Code and Codex hook commands, the OpenCode plugin, and
+# the Pi extension all call this file with the hook's JSON on stdin.
+#
+# -f skips the rc files: a hook runs on every prompt, and under Codex .zshenv
+# would load all of .zshrc. A harness started from the Dock has neither the mise
+# shims nor ~/.local/bin on PATH, so the path is set here and callers use
+# "$HOME/.local/bin/agent-recall".
+path=(~/.local/share/mise/shims ~/.bun/bin $path)
+command -v bun >/dev/null 2>&1 || exit 0
+
+if [[ -z ${HINDSIGHT_MCP_TOKEN-} && -r ~/.config/mcp/mcp-secrets.env ]]; then
+  source ~/.config/mcp/mcp-secrets.env
+fi
+
+# Bun reads .env and bunfig.toml from the working directory, which would be the
+# project the agent works in; the hook's JSON carries that directory instead.
+cd "${0:A:h:h:h}/bin" || exit 0
+exec bun --no-env-file agent-recall.ts

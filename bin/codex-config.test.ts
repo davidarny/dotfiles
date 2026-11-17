@@ -144,6 +144,26 @@ test("a single-quoted Codex app server survives restore", async () => {
   expect(await Bun.file(configPath).text()).toContain("node_repl");
 });
 
+test("hook declarations are portable; the record of trusted hooks stays on the machine", async () => {
+  const declaration = '[[hooks.UserPromptSubmit]]\n\n[[hooks.UserPromptSubmit.hooks]]\ntype = "command"\ncommand = "recall"\n';
+  const layouts = ['[hooks.state."user:recall"]\ntrusted_hash = "abc"\n', '[hooks]\nstate = { "user:recall" = { trusted_hash = "abc" } }\n'];
+
+  for (const state of layouts) {
+    await Bun.write(configPath, `${state}\n${declaration}`);
+    await dump(configPath, dir);
+    const settings = await Bun.file(join(dir, "settings.toml")).text();
+    expect(settings).toContain("[[hooks.UserPromptSubmit.hooks]]");
+    expect(settings).not.toContain("trusted_hash");
+
+    // A restore from a snapshot taken before the user trusted the hook keeps the trust.
+    await Bun.write(join(dir, "mcp-servers.toml"), "");
+    expect(await restore(configPath, dir)).toEqual([]);
+    const config = Bun.TOML.parse(await Bun.file(configPath).text()) as Record<string, any>;
+    expect(config.hooks.UserPromptSubmit[0].hooks[0].command).toBe("recall");
+    expect(config.hooks.state["user:recall"].trusted_hash).toBe("abc");
+  }
+});
+
 test("dump refuses a missing live config instead of blanking the snapshot", async () => {
   expect(dump(join(dir, "missing.toml"), dir)).rejects.toThrow("does not exist");
 });
