@@ -34,6 +34,13 @@ Retain extraction, consolidation, reflect and mental-model refreshes call OpenRo
 - Spend: `GET https://openrouter.ai/api/v1/key` with the key gives cumulative `usage` and `usage_daily` in dollars.
 - Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`); frequent refreshes drive LLM spend.
 - A model whose last refresh failed is skipped by consolidation until a refresh succeeds: refresh it by hand (`POST /v1/default/banks/personal/mental-models/{id}/refresh`).
+- Reflect and refreshes need `HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS`: unset, the provider's default output limit cuts Qwen off and the operation fails with `OutputTooLongError ... scope=reflect_tool_call`.
+
+## MCP tools and REST
+
+`HINDSIGHT_API_MCP_ENABLED_TOOLS` in the compose asset lists the tools the MCP endpoint registers, for every bank: the ones agents use day to day, since each tool's schema costs context in every agent session. A bank's own `mcp_enabled_tools` config only rejects calls and still lists every tool.
+
+Everything else goes through REST on the same origin with the same bearer token as MCP (`HINDSIGHT_MCP_TOKEN` in the shell), under `/v1/default/banks/{bank}`: `GET` and `PATCH /config`, `GET /mental-models`, `POST /mental-models/{id}/refresh`, `GET /operations?status=failed`, `POST /operations/{id}/retry`. `GET /openapi.json` at the root lists the rest. `just doctor` reads the failed operations of the last 48 hours and the mental models stuck on a failed refresh.
 
 ## Operate
 

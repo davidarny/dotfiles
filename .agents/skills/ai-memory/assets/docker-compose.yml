@@ -44,6 +44,15 @@ services:
       HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
       # Mental models refresh after consolidation; cap it to once an hour per model.
       HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS: "3600"
+      # Reflect and mental model refreshes: without an explicit output limit the provider's
+      # default cuts Qwen's answer off (OutputTooLongError), and a refresh with retries
+      # needs more than the default five minutes.
+      HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS: "32000"
+      HINDSIGHT_API_REFLECT_WALL_TIMEOUT: "900"
+      # The tools the MCP endpoint registers, for every bank: what agents use day to day.
+      # Each tool's schema costs context in every agent session; banks, mental models,
+      # documents, and operations are managed through the REST API.
+      HINDSIGHT_API_MCP_ENABLED_TOOLS: recall,retain,sync_retain,reflect,list_memories,get_memory,update_memory,invalidate_memory,list_tags,get_operation
       # The local CPU reranker took 40+ s per recall on this VPS; Cohere v3.5 matches
       # its quality in Hindsight's reranker benchmark.
       HINDSIGHT_API_RERANKER_PROVIDER: openrouter
