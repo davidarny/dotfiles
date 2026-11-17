@@ -59,8 +59,11 @@ const MAX_TOKENS = 800;
 /** Memories shown per prompt. */
 const MEMORY_LIMIT = 10;
 
-/** Prompts with fewer words ("ok", "go on") have nothing to search by. */
-const MIN_WORDS = 3;
+/** A one-word prompt ("ok", "continue") has nothing to search by. */
+const MIN_WORDS = 2;
+
+/** An agent's slash command, e.g. `/context` or `/skill:name args`; an absolute path has more slashes. */
+const SLASH_COMMAND = /^\/[\w:-]+(\s|$)/;
 
 /** Where the ids already shown in each session are kept. */
 const SEEN_DIR = join(Bun.env.XDG_CACHE_HOME || join(HOME, ".cache"), "dotfiles/agent-recall");
@@ -75,11 +78,11 @@ const SEEN_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
  * @param prompt - The user's message.
  * @param cwd - The session's working directory.
  * @returns The query, or `undefined` for a prompt not worth a recall: a slash
- *   command or one too short to search by.
+ *   command or a single word.
  */
 export function buildQuery(prompt: string, cwd: string): string | undefined {
   const text = prompt.trim();
-  if (text.startsWith("/") || text.split(/\s+/).length < MIN_WORDS) return undefined;
+  if (SLASH_COMMAND.test(text) || text.split(/\s+/).length < MIN_WORDS) return undefined;
   const project = cwd ? `Project: ${basename(cwd)}\n` : "";
   return `${project}${text.slice(0, QUERY_LIMIT).replaceAll(HOME, "~")}`;
 }

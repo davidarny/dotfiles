@@ -1,9 +1,12 @@
 /**
- * Pi's side of the prompt recall hook. Before a run starts it asks
+ * Pi's side of the prompt recall hook. When the user sends a message it asks
  * `~/.local/bin/agent-recall` (`bin/agent-recall.ts` in the dotfiles) for
- * Hindsight memories about the user's message and adds them as a hidden
- * message. The same script serves Claude Code, Codex, and OpenCode, so no
- * logic lives here.
+ * Hindsight memories about it and appends them to the message. The same script
+ * serves Claude Code, Codex, and OpenCode, so no logic lives here.
+ *
+ * It listens to `input`, which fires for every message, including one sent
+ * while the agent is working; `before_agent_start` fires only when a run
+ * starts.
  */
 import { spawn } from "node:child_process";
 import { homedir } from "node:os";
@@ -35,10 +38,11 @@ function recall(input: string): Promise<string> {
 }
 
 export default function (pi: ExtensionAPI): void {
-  pi.on("before_agent_start", async (event, ctx) => {
-    if (event.messageType !== "user") return;
+  pi.on("input", async (event, ctx) => {
+    // A message another extension injected is not the user's.
+    if (event.source === "extension") return { action: "continue" };
     const sessionId = ctx.sessionManager.getSessionId();
-    const block = await recall(JSON.stringify({ prompt: event.prompt, cwd: ctx.cwd, session_id: sessionId }));
-    if (block) return { message: { customType: "hindsight-memories", content: block, display: false } };
+    const block = await recall(JSON.stringify({ prompt: event.text, cwd: ctx.cwd, session_id: sessionId }));
+    return block ? { action: "transform", text: `${event.text}\n\n${block}` } : { action: "continue" };
   });
 }

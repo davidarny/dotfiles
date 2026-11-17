@@ -31,10 +31,15 @@ test("the query carries only the start of a long prompt", () => {
   expect(query).toHaveLength("Project: repo\n".length + 600);
 });
 
-test("slash commands and prompts too short to search by are skipped", () => {
+test("slash commands and one-word prompts are skipped", () => {
   expect(buildQuery("/context", "/work/repo")).toBeUndefined();
+  expect(buildQuery("/skill:review the last change", "/work/repo")).toBeUndefined();
   expect(buildQuery("  ok  ", "/work/repo")).toBeUndefined();
-  expect(buildQuery("go on", "/work/repo")).toBeUndefined();
+});
+
+test("a short question and a prompt that starts with a path are searched", () => {
+  expect(buildQuery("Статус релиза?", "")).toBe("Статус релиза?");
+  expect(buildQuery("/work/repo/app.ts fails to build", "")).toBe("/work/repo/app.ts fails to build");
 });
 
 test("memories become one dated line each inside the block", () => {
