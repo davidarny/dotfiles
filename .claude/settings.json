@@ -32,5 +32,6 @@
   "useAutoModeDuringPlan": true,
   "worktree": {
     "baseRef": "fresh"
-  }
+  },
+  "preferredNotifChannel": "ghostty"
 }

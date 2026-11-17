@@ -3,13 +3,11 @@ model_auto_compact_token_limit = 900000
 approval_policy = "never"
 approvals_reviewer = "user"
 sandbox_mode = "danger-full-access"
-personality = "pragmatic"
 service_tier = "default"
 suppress_unstable_features_warning = true
 project_doc_max_bytes = 65536
 
 [features]
-multi_agent = true
 default_mode_request_user_input = true
 memories = false
 chronicle = true
@@ -23,7 +21,7 @@ multi_agent_mode_hint_text = "Proactive multi-agent delegation is active. Any ea
 enabled = true
 max_concurrent_threads_per_session = 5
 default_subagent_model = "gpt-6-luna"
-default_subagent_reasoning_effort = "max"
+default_subagent_reasoning_effort = "high"
 
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "context-remaining", "five-hour-limit", "weekly-limit", "context-window-size"]
@@ -31,6 +29,7 @@ status_line_use_colors = true
 session_picker_view = "dense"
 resume_cwd = "session"
 screen_reader_detection_done = true
+notifications = true
 
 [desktop]
 followUpQueueMode = "queue"
