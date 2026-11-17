@@ -229,19 +229,18 @@
       "enabled": true
     }
   },
-  "provider": {
+  "providers": {
     "dats.team": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Dats.AI",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "https://llm.dats.services/v1",
         "apiKey": "{env:DATS_TEAM_AI_API_KEY}"
       },
       "models": {
         "coding-agent-default": {
           "name": "coding-agent",
-          "attachment": true,
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -249,12 +248,15 @@
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32000
           }
         },
         "coding-agent-light": {
           "name": "coding-agent-light",
-          "attachment": true,
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -262,12 +264,15 @@
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32000
           }
         },
         "coding-agent-heavy": {
           "name": "coding-agent-heavy",
-          "attachment": true,
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -275,6 +280,10 @@
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32000
           }
         }
       }
