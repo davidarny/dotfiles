@@ -97,3 +97,27 @@ bindkey -M emacs '\e[4~' end-of-line
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey -M emacs '^X' edit-command-line
+
+# Ctrl-Z on an empty line brings the suspended program back (nvim, lazygit).
+# With text on the line, or inside a command continued over several lines, it
+# sets the text aside until the next command has run.
+_zle_fg_toggle() {
+  if [[ -z $BUFFER && -z $PREBUFFER ]]; then
+    BUFFER=fg
+    zle accept-line
+  else
+    zle push-input
+  fi
+}
+zle -N _zle_fg_toggle
+bindkey -M emacs '^Z' _zle_fg_toggle
+
+# Up and Down walk only the history entries that start with what is typed; on
+# an empty line they walk all of it. Terminals send the CSI or SS3 form.
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey -M emacs '\e[A' up-line-or-beginning-search
+bindkey -M emacs '\eOA' up-line-or-beginning-search
+bindkey -M emacs '\e[B' down-line-or-beginning-search
+bindkey -M emacs '\eOB' down-line-or-beginning-search

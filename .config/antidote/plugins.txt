@@ -1,2 +1,4 @@
 zsh-users/zsh-completions kind:fpath path:src
 zsh-users/zsh-autosuggestions
+# Ctrl-G then b, h, f, t, s, w, or l picks a branch, commit hash, file, tag, stash, worktree, or reflog entry with fzf.
+junegunn/fzf-git.sh path:fzf-git.sh
