@@ -1,28 +1,4 @@
 {
-  "subagents": {
-    "agentOverrides": {
-      "researcher": {
-        "model": "openai-codex/gpt-5.6-sol",
-        "thinking": "xhigh",
-        "tools": "inherit"
-      },
-      "reviewer": {
-        "model": "openai-codex/gpt-5.6-terra",
-        "thinking": "xhigh",
-        "tools": "inherit"
-      },
-      "scout": {
-        "model": "openai-codex/gpt-5.6-luna",
-        "thinking": "low",
-        "tools": "inherit"
-      },
-      "worker": {
-        "model": "openai-codex/gpt-5.6-luna",
-        "thinking": "max",
-        "tools": "inherit"
-      }
-    }
-  },
   "theme": "dark",
   "enableInstallTelemetry": false,
   "packages": [
