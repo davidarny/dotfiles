@@ -77,13 +77,6 @@ const LOCAL_KEYS = new Set([
 const LOCAL_TABLES =
   /^(marketplaces|projects|shell_environment_policy|hooks\.state|desktop\.daybreak-enabled|tui\.model_availability_nux)(\.|$)/;
 
-/**
- * The bare `[hooks]` table. Hooks are declared in `[[hooks.<event>]]` tables,
- * so the only keys here are the ones Codex writes: that same trust record,
- * when it stores it as `state` keys instead of `[hooks.state.*]` tables.
- */
-const HOOKS_TABLE = "hooks";
-
 /** MCP servers the Codex app writes itself, with app versions and home paths inside. */
 const APP_MCP_SERVERS = /^mcp_servers\.(node_repl|computer-use)(\.|$)/;
 
@@ -101,7 +94,6 @@ const HEADER = /^\s*\[\[?(.+?)\]\]?\s*(#.*)?$/;
  */
 function kind({ path, isTable }: Block): Kind {
   if (!isTable && LOCAL_KEYS.has(path)) return "local";
-  if (isTable && path === HOOKS_TABLE) return "local";
   if (APP_MCP_SERVERS.test(path) || LOCAL_TABLES.test(path)) return "local";
   return MCP_SERVERS.test(path) ? "mcp" : "settings";
 }

@@ -146,10 +146,11 @@ test("a single-quoted Codex app server survives restore", async () => {
 
 test("hook declarations are portable; the record of trusted hooks stays on the machine", async () => {
   const declaration = '[[hooks.UserPromptSubmit]]\n\n[[hooks.UserPromptSubmit.hooks]]\ntype = "command"\ncommand = "recall"\n';
-  const layouts = ['[hooks.state."user:recall"]\ntrusted_hash = "abc"\n', '[hooks]\nstate = { "user:recall" = { trusted_hash = "abc" } }\n'];
+  // Codex may write the record as a table or as a dotted top-level key.
+  const layouts = [`${declaration}\n[hooks.state."user:recall"]\ntrusted_hash = "abc"\n`, `hooks.state."user:recall".trusted_hash = "abc"\n\n${declaration}`];
 
-  for (const state of layouts) {
-    await Bun.write(configPath, `${state}\n${declaration}`);
+  for (const live of layouts) {
+    await Bun.write(configPath, live);
     await dump(configPath, dir);
     const settings = await Bun.file(join(dir, "settings.toml")).text();
     expect(settings).toContain("[[hooks.UserPromptSubmit.hooks]]");
