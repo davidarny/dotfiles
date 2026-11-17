@@ -55,7 +55,7 @@ function _agent_guard_walks_tree {
   emulate -L zsh
   setopt extendedglob
   local tool=$1 value_options=$2 arg
-  local -i options=1 skip=0 has_pattern=0
+  local -i options=1 skip=0 has_pattern=0 lists_files=0
   local -a operands
   shift 2
   for arg; do
@@ -65,15 +65,17 @@ function _agent_guard_walks_tree {
       [[ $arg == -- ]] && options=0
       # -e and -f carry the pattern, so no operand is one.
       [[ $arg == (-[ef]*|--(regexp|file)(|=*)) ]] && has_pattern=1
+      # --files lists files: no pattern, and stdin is not read.
+      [[ $arg == --files ]] && lists_files=1
       [[ $arg == ${~value_options} ]] && skip=1
     else
       operands+=("$arg")
     fi
   done
-  (( has_pattern || ${#operands} == 0 )) || shift operands
+  (( has_pattern || lists_files || ${#operands} == 0 )) || shift operands
 
   if (( ${#operands} == 0 )); then
-    [[ $tool == rg && ( -p /dev/stdin || -f /dev/stdin ) ]] && return 1
+    [[ $tool == rg && $lists_files -eq 0 && ( -p /dev/stdin || -f /dev/stdin ) ]] && return 1
     return 0
   fi
   for arg in $operands; do
@@ -82,10 +84,31 @@ function _agent_guard_walks_tree {
   return 1
 }
 
+# Succeeds when an ssh command line has rm as a word, however it is spelled
+# there: `sudo -u root rm`, `env -i rm`, `xargs -0 rm`, `"/bin/rm"`,
+# `sh -c 'rm x'`. It does not parse the remote command, so a file named rm trips
+# it too; that costs one confirmation, while a spelling it missed would delete
+# for good. `docker rm`, `git rm`, and `command -v rm` are something else.
+# Usage: _agent_guard_remote_rm [ssh args...]
+function _agent_guard_remote_rm {
+  emulate -L zsh
+  local line=${(j: :)@} previous word
+  # A quote, an operator, or any other character a path or an option cannot
+  # hold ends a word and becomes one itself, so it never joins two commands.
+  for word in ${=line//[^[:alnum:][:space:]_.\/-]/ ; }; do
+    [[ ${word:t} == rm && $previous != (docker|compose|podman|kubectl|git|image|container|volume|network|which|type|man|-v) ]] && return 0
+    previous=$word
+  done
+  return 1
+}
+
+# Each wrapper exists only where its tool does, so `command -v <tool>` keeps
+# telling the truth elsewhere in this directory.
+
 # Delete through the trash: `rf` is this machine's alias for it. `rm -- <file>`
 # stays for task-owned files under the temporary directory, which must not land
 # there (see 1password-handoff).
-function rm {
+command -v rm >/dev/null 2>&1 && function rm {
   if _agent_guard_active; then
     emulate -L zsh
     local arg temp=${${TMPDIR:-/tmp}:A}
@@ -105,40 +128,37 @@ function rm {
 }
 
 # `rf` exists only on this machine. On another host rm is the way to delete,
-# and it is permanent, so the user confirms the paths first. `docker rm`,
-# `git rm`, and the like remove other things. aliases.zsh aliases ssh, and an
-# alias wins over a function: fold the alias into the function body and drop it.
-functions[ssh]="
-  if _agent_guard_active; then
-    emulate -L zsh
-    local -a words=(\${(z)*})
-    local -i index
-    for index in {1..\${#words}}; do
-      if [[ \${words[index]:t} == rm && \${words[index-1]-} != (docker|compose|podman|kubectl|git|image|container|volume|network) ]]; then
-        _agent_guard_deny '\`rf\` exists only on this machine, and rm on another host is permanent: have the user confirm the exact paths, then rerun with \`command ssh\`'
-        return
-      fi
-    done
-  fi
-  ${aliases[ssh]:-command ssh} \"\$@\"
-"
-unalias ssh 2>/dev/null
+# and it is permanent, so the user confirms the paths first. aliases.zsh aliases
+# ssh, and an alias wins over a function: fold the alias into the function body
+# and drop it.
+if command -v ssh >/dev/null 2>&1; then
+  functions[ssh]="
+    if _agent_guard_active && _agent_guard_remote_rm \"\$@\"; then
+      _agent_guard_deny '\`rf\` exists only on this machine, and rm on another host is permanent: have the user confirm the exact paths, then rerun with \`command ssh\`'
+      return
+    fi
+    ${aliases[ssh]:-command ssh} \"\$@\"
+  "
+  unalias ssh 2>/dev/null
+fi
 
 # rg gets its default flags from an alias too.
-functions[rg]="
-  if _agent_guard_active &&
-    ! _agent_guard_has_option '(--files|--no-ignore*|-u##|--unrestricted|--version|--help|-V|-h|--type-list)' \"\$@\" &&
-    _agent_guard_walks_tree rg '(-[ABCEMTdefgjmrt]|--(regexp|file|glob|iglob|type|type-not|max-count|max-depth|context|after-context|before-context|threads|replace|sort|sortr|color|colors|encoding|max-columns|max-filesize|ignore-file))' \"\$@\"; then
-    _agent_guard_deny 'search the working tree with FFF (grep, multi_grep, find_files) or ast-grep for code shape; git grep <ref> for other refs; rg stays for paths outside the tree and --no-ignore'
-    return
-  fi
-  ${aliases[rg]:-command rg} \"\$@\"
-"
-unalias rg 2>/dev/null
+if command -v rg >/dev/null 2>&1; then
+  functions[rg]="
+    if _agent_guard_active &&
+      ! _agent_guard_has_option '(--version|--help|-V|-h|--type-list)' \"\$@\" &&
+      _agent_guard_walks_tree rg '(-[ABCEMTdefgjmrt]|--(regexp|file|glob|iglob|type|type-not|max-count|max-depth|context|after-context|before-context|threads|replace|sort|sortr|color|colors|encoding|max-columns|max-filesize|ignore-file))' \"\$@\"; then
+      _agent_guard_deny 'search the working tree with FFF (grep, multi_grep, find_files) or ast-grep for code shape; git grep <ref> for other refs; when FFF cannot cover the target, say why and run \`command rg\`'
+      return
+    fi
+    ${aliases[rg]:-command rg} \"\$@\"
+  "
+  unalias rg 2>/dev/null
+fi
 
 # Option values attached to A B C D d e f m may hold an r, so a cluster counts
 # only up to the first of them.
-function grep {
+command -v grep >/dev/null 2>&1 && function grep {
   if _agent_guard_active &&
     _agent_guard_has_option '(--recursive|--dereference-recursive|-[^-ABCDdefm]#[rR]*)' "$@" &&
     ! _agent_guard_has_option '(--version|--help)' "$@" &&
@@ -149,7 +169,7 @@ function grep {
   command grep "$@"
 }
 
-function sed {
+command -v sed >/dev/null 2>&1 && function sed {
   if _agent_guard_active && _agent_guard_has_option '(--in-place*|-[nErsuzal]#[iI]*)' "$@"; then
     _agent_guard_deny 'edit files with the native edit tool, or ast-grep -r <rewrite> -U for a codemod; `command sed -i` only for a machine-owned output'
     return
@@ -157,7 +177,7 @@ function sed {
   command sed "$@"
 }
 
-function perl {
+command -v perl >/dev/null 2>&1 && function perl {
   if _agent_guard_active && _agent_guard_has_option '-[0-9acnlpsSuUwWXtT]#i*' "$@"; then
     _agent_guard_deny 'edit files with the native edit tool, or ast-grep -r <rewrite> -U for a codemod; `command perl -i` only for a machine-owned output'
     return

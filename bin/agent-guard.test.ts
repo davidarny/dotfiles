@@ -122,10 +122,29 @@ test("rm on another host waits for the user", () => {
   expectDenied("ssh host rm -rf /opt/app");
   expectDenied("ssh host 'cd /opt && rm -f app.log'");
   expectDenied("ssh -p 2222 host 'sudo /bin/rm -r /var/tmp/x'");
+  expectDenied("ssh host 'find /var/tmp/x -name a -exec rm {} +'");
+  expectDenied("ssh host 'sudo -u deploy rm app.log'");
+  expectDenied("ssh host 'sudo -n rm app.log'");
+  expectDenied("ssh host 'sudo -nu deploy rm app.log'");
+  expectDenied("ssh host 'sudo --user deploy rm app.log'");
+  expectDenied("ssh host 'env LC_ALL=C rm app.log'");
+  expectDenied("ssh host 'LC_ALL=C rm app.log'");
+  expectDenied("ssh host 'sudo -uroot rm app.log'");
+  expectDenied("ssh host 'env -i rm app.log'");
+  expectDenied("ssh host 'xargs -0 rm --'");
+  expectDenied(`ssh host '"/bin/rm" app.log'`);
+  expectDenied("ssh -tp 2222 host 'rm app.log'");
+  expectDenied(`ssh host "sh -c 'rm app.log'"`);
+  expectDenied(`ssh -i "/tmp/o'neil" host 'rm app.log'`);
+  expectDenied("ssh host 'which git; rm app.log'");
 
+  expectRuns("ssh host 'env LC_ALL=C ls /opt'");
   expectRuns("ssh host 'docker compose ps'");
   expectRuns("ssh host 'docker rm -f web'");
+  expectRuns(`ssh host "sh -c 'docker rm -f web'"`);
+  expectRuns("ssh host 'docker run --rm alpine true'");
   expectRuns("ssh host 'ls /opt/arm; systemctl status rm-agent'");
+  expectRuns("ssh host 'command -v rm'");
   expectRuns("command ssh host rm -rf /opt/app");
 });
 
@@ -136,6 +155,10 @@ test("rg and a recursive grep leave the working tree to FFF", () => {
   expectDenied("rg -t ts needle");
   expectDenied(`rg -e ${outside}`);
   expectDenied("print x | rg needle .");
+  expectDenied("rg --no-ignore needle .");
+  expectDenied("rg --files");
+  expectDenied("rg --files sub");
+  expectDenied("print x | rg --files --max-depth 1");
   expectDenied("grep -rn needle .");
   expectDenied("grep -Rin needle sub");
   expectDenied("grep --recursive needle");
@@ -143,8 +166,7 @@ test("rg and a recursive grep leave the working tree to FFF", () => {
 
   expectRuns("rg needle sub/a.txt");
   expectRuns(`rg needle ${outside}`);
-  expectRuns("rg --no-ignore needle .");
-  expectRuns("rg --files sub");
+  expectRuns(`rg --files ${outside}`);
   expectRuns("print needle | rg needle");
   expectRuns("print f.txt | rg f.txt");
   expectRuns("rg needle < f.txt");
@@ -184,6 +206,14 @@ test("only a command an agent typed is guarded", () => {
   expectRuns("rm -rf sub", CLAUDE, ["-f", "-i"]);
   expectRuns("cleanup() { rm -rf sub }; cleanup");
   expectRuns("search() { grep -rn needle . }; search");
+});
+
+test("a tool that is not installed gets no wrapper", () => {
+  const result = Bun.spawnSync({
+    cmd: ["/bin/zsh", "-f", "-c", `source ${MODULE}; whence -w rg grep`],
+    env: { PATH: "/usr/bin:/bin" },
+  });
+  expect(result.stdout.toString()).toBe("rg: none\ngrep: function\n");
 });
 
 test("the agent shell wrapper guards a command however the agent passes it", () => {
