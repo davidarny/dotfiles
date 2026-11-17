@@ -8,8 +8,6 @@ Rules for setting up or changing Claude, Codex, OpenCode, Pi, their MCPs, skills
 
 - MCP tools load on demand, each agent by its own mechanism: Claude tool search (`ToolSearch`), Codex tool search (`ALL_TOOLS`), OpenCode Code Mode, Pi `tool_search`. Servers with `always_load = true` in `mcp/servers.toml` stay in front of the model in Claude, OpenCode, and Pi; Codex has no setting for that and defers them too.
 - The prompt hook that delivers `<hindsight-memories>` is registered per agent: Claude `hooks.UserPromptSubmit` in `settings.json`, Codex `[[hooks.UserPromptSubmit]]` in `config.toml` (it runs only after the user trusts it in `/hooks`), OpenCode `~/.config/opencode/plugins/agent-recall.ts`, Pi `~/.pi/agent/extensions/agent-recall.ts`. The dotfiles `AGENTS.md` describes how to change it.
-- Each agent tells the terminal when it has finished or waits for input: Claude `preferredNotifChannel` in `settings.json`, Codex `tui.notifications` in `config.toml`, OpenCode `attention` in `OPENCODE_CLI_CONFIG_CONTENT`, Pi `~/.pi/agent/extensions/notify.ts`. Inside tmux the notification needs `allow-passthrough on`.
-
 ## Secrets in agent configs
 
 - No plaintext keys or tokens in agent runtime configs (`opencode.json`, `mcp.json`, provider blocks): git history is hard to purge. Reference `${VAR}` in `mcp/servers.toml`; `just mcp-sync` converts it per agent.

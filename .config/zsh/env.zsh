@@ -29,10 +29,10 @@ unset op_ssh_sock
 # Disable Corepack auto-pin
 export COREPACK_ENABLE_AUTO_PIN=0
 
-# OpenCode's terminal settings. It replaces ~/.config/opencode/cli.json when it
-# saves, which a stowed link would not survive, so the settings this repo cares
-# about come from here and win over that file.
-export OPENCODE_CLI_CONFIG_CONTENT='{"theme":{"name":"luna"},"attention":{"notifications":true}}'
+# OpenCode's terminal theme. It replaces ~/.config/opencode/cli.json when it
+# saves, which a stowed link would not survive, so the theme comes from here
+# and wins over that file.
+export OPENCODE_CLI_CONFIG_CONTENT='{"theme":{"name":"luna"}}'
 
 # MCP secrets resolved from 1Password (see `just mcp-secrets`)
 if [[ -f "$XDG_CONFIG_HOME/mcp/mcp-secrets.env" ]]; then
