@@ -16,7 +16,7 @@ export const REPO = resolve(import.meta.dir, "../..");
  * are the same relative to the repo and to `$HOME`; `.stow-local-ignore`
  * excludes them from stow.
  */
-export const DIRECTORY_LINKS = [".config/karabiner", ".config/zed"];
+export const DIRECTORY_LINKS = [".config/zed"];
 
 /** The home directory with its trailing slash, as it starts paths under it. */
 const HOME_PREFIX = `${HOME}/`;

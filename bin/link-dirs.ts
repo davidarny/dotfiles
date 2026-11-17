@@ -1,7 +1,7 @@
 /**
  * Links whole repo directories into the home directory, for apps that replace
  * their config files instead of writing through the per-file symlinks stow
- * creates (Karabiner-Elements, Zed). The list is `DIRECTORY_LINKS`.
+ * creates (Zed). The list is `DIRECTORY_LINKS`.
  *
  * A home directory that holds only per-file links into the repo, as left by
  * `stow --no-folding`, or nothing at all is replaced; any other content stops

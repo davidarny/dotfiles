@@ -22,7 +22,6 @@
 
 # Apps that replace their config files get the whole directory linked
 # (DIRECTORY_LINKS in bin/lib/paths.ts; just link does it)
-/\.config\/karabiner$
 /\.config\/zed$
 
 # Generated agent snapshots (just claude-dump / codex-dump / pi-dump) — copied by restore, never stowed

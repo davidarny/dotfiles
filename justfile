@@ -65,7 +65,7 @@ link:
       git status --short --no-branch >&2
       exit 1
     fi
-    # Karabiner and Zed replace their config files, so their directories are linked whole.
+    # Zed replaces its config file, so its directory is linked whole.
     bun ./bin/link-dirs.ts
 
 # Remove dotfiles symlinks from home directory
