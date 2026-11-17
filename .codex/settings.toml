@@ -83,3 +83,12 @@ use_memories = false
 
 [apps.connector_openai_codex_document_control]
 enabled = true
+
+# Recalls Hindsight memories for each user message (bin/agent-recall.ts in the dotfiles).
+[[hooks.UserPromptSubmit]]
+
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = '"$HOME/.local/bin/agent-recall"'
+timeout = 15
+statusMessage = "Recalling memories"

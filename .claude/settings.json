@@ -1,15 +1,26 @@
 {
   "agentPushNotifEnabled": true,
   "autoMemoryEnabled": false,
+  "disableClaudeAiConnectors": true,
   "disableDeepLinkRegistration": "disable",
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true
   },
   "enableWorkflows": true,
-  "env": {
-    "ENABLE_TOOL_SEARCH": "false"
-  },
   "extraKnownMarketplaces": {},
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/agent-recall\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
