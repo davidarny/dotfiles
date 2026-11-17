@@ -34,7 +34,7 @@ Retain extraction, consolidation, reflect and mental-model refreshes call OpenRo
 - Spend: `GET https://openrouter.ai/api/v1/key` with the key gives cumulative `usage` and `usage_daily` in dollars.
 - Mental models refresh at most once an hour (`HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS`); frequent refreshes drive LLM spend.
 - A model whose last refresh failed is skipped by consolidation until a refresh succeeds: refresh it by hand (`POST /v1/default/banks/personal/mental-models/{id}/refresh`).
-- Reflect and refreshes need `HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS`: unset, the provider's default output limit cuts Qwen off and the operation fails with `OutputTooLongError ... scope=reflect_tool_call`.
+- Reflect and refreshes need `HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS` and reasoning switched off (`HINDSIGHT_API_REFLECT_LLM_EXTRA_BODY`). Without the first, the provider's default output limit cuts Qwen off; with reasoning on, its reasoning tokens alone overrun the cap Hindsight puts on each search turn. Both fail with `OutputTooLongError ... scope=reflect_tool_call`.
 
 ## MCP tools and REST
 

@@ -46,9 +46,11 @@ services:
       HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS: "3600"
       # Reflect and mental model refreshes: without an explicit output limit the provider's
       # default cuts Qwen's answer off (OutputTooLongError), and a refresh with retries
-      # needs more than the default five minutes.
+      # needs more than the default five minutes. Hindsight caps each search turn of the
+      # reflect loop on its own, and Qwen's reasoning tokens alone overran that cap.
       HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS: "32000"
       HINDSIGHT_API_REFLECT_WALL_TIMEOUT: "900"
+      HINDSIGHT_API_REFLECT_LLM_EXTRA_BODY: '{"reasoning": {"enabled": false}}'
       # The tools the MCP endpoint registers, for every bank: what agents use day to day.
       # Each tool's schema costs context in every agent session; banks, mental models,
       # documents, and operations are managed through the REST API.
