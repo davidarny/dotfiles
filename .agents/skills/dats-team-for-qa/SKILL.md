@@ -9,7 +9,9 @@ Owns tester-facing content, structure, and publication in the Jira issue descrip
 
 ## Gather the QA contract
 
-Read the Jira issue and relevant MR or change. Extract only what a tester needs:
+Read the Jira issue and relevant MR or change. A purely technical change that leaves product functionality unaffected may skip separate QA once developers have verified it themselves. In a Jira comment, explain why separate QA is unnecessary, what developers checked, and what they observed. Omit the For QA section in this case. After review the issue can proceed to release through the available Jira transition.
+
+For changes that go to QA, extract only what a tester needs:
 
 - reachable MR link, when one exists;
 - environment, route, role, feature flag, viewport, device, cache, or network preconditions that materially affect the scenario;
@@ -17,7 +19,7 @@ Read the Jira issue and relevant MR or change. Extract only what a tester needs:
 - fallback, error, or regression cases directly affected by the change;
 - a measurable acceptance threshold only when the task requires one.
 
-The tester's only tools are the deploy panel and a browser: they deploy the MR branch to a preprod stand and run every scenario there before release, without access to the code, Git, MRs, or pipelines (user, 2026-10-28). Deployment is their routine, so scenarios start on the stand with the branch already deployed (user, 2026-10-28). Write each check as a browser-observable action and outcome (what the page shows, how the UI behaves, what DevTools exposes); server-side and CI effects stay with the developer's own verification. Describe source-traced regression risk in the same browser terms. With no browser-visible effect, CI-, build-, and pipeline-only changes included, open with one sentence saying so and write the scenario as a regression comparison against a preprod stand running master.
+The tester's only tools are the deploy panel and a browser: they deploy the MR branch to a preprod stand and run every scenario there before release, without access to the code, Git, MRs, or pipelines (user, 2026-10-28). Deployment is their routine, so scenarios start on the stand with the branch already deployed (user, 2026-10-28). Write each check as a browser-observable action and outcome (what the page shows, how the UI behaves, what DevTools exposes); server-side and CI effects stay with the developer's own verification. Describe source-traced regression risk in the same browser terms. For CI or build changes with a product regression risk, describe the affected browser behavior and compare it with a preprod stand running master when useful.
 
 Leave out implementation details, full benchmark output, and generic neighboring checks. Setup, environment readiness, and expected results come from evidence; report a blocker when evidence cannot define a meaningful result. A missing account, flag, or balance prerequisite stays a prerequisite, never an assumed result.
 
