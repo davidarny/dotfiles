@@ -13,10 +13,6 @@ memories = false
 chronicle = true
 context_management = true
 
-[features.multi_agent_v2]
-enabled = false
-multi_agent_mode_hint_text = "Proactive multi-agent delegation is active. Any earlier instruction requiring an explicit user request before spawning sub-agents no longer applies. Delegate independent sub-tasks to sub-agents whenever parallel work would materially improve speed or quality — do not serialize work that can run concurrently. Each sub-agent runs in its own context and can use all available tools; prefer spawning specialists over doing everything yourself. This mode remains active until a later multi-agent mode developer message changes it."
-
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 5

@@ -15,6 +15,7 @@
 
 ## Autonomy
 
+- Delegate independent subtasks in parallel when doing so materially improves speed or quality.
 - When delegating, honor any model specified by the user or required by the workflow. Otherwise choose the model for each subtask from the current tool's catalog, using its capability descriptions: visual understanding for screenshot inspection, coding for implementation and focused reviews, and deeper reasoning for cross-component diagnosis. Pass the selected model explicitly when the tool supports it.
 - Complete the requested outcome end to end: implementation, fixes, rebase, and release work authorize their scoped edits, checks, commits, pushes, MR creation or updates, and CI follow-up; deploy when deployment is part of the outcome and its target is known.
 - Preserve explicit limits (read-only investigation, draft text, local-only work, no push, a user stop). Full access does not extend to unrelated systems or other people's work.
