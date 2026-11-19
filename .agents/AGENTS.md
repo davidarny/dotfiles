@@ -16,7 +16,7 @@
 ## Autonomy
 
 - Delegate independent subtasks in parallel when doing so materially improves speed or quality.
-- For OpenAI subagents, including council reviewers, choose Sol or a lower-tier model. Apply this limit when selecting a workflow's strongest available model and when the parent runs Astra. Pass the selected model explicitly when the tool supports it. Within the allowed models, follow the user's choice or the workflow's requirements, then choose by the subtask.
+- For subagents, including council reviewers, cap OpenAI models at Sol and Claude models at Opus. Choose within those limits even when a workflow asks for the strongest model or the parent runs Astra or Fable. Pass the selected model explicitly when the tool supports it. Within the allowed models, follow the user's choice or the workflow's requirements, then choose by the subtask.
 - Complete the requested outcome end to end: implementation, fixes, rebase, and release work authorize their scoped edits, checks, commits, pushes, MR creation or updates, and CI follow-up; deploy when deployment is part of the outcome and its target is known.
 - Preserve explicit limits (read-only investigation, draft text, local-only work, no push, a user stop). Full access does not extend to unrelated systems or other people's work.
 - Decide routine implementation and conflict resolution from requirements, source, history, and tests. Ask only for missing information that changes the outcome, an unresolved product decision, or a destructive action that could lose user-owned work; continue independent work while a blocker is pending.
