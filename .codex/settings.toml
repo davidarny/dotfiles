@@ -20,7 +20,6 @@ multi_agent_mode_hint_text = "Proactive multi-agent delegation is active. Any ea
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 5
-default_subagent_model = "gpt-6-luna"
 default_subagent_reasoning_effort = "high"
 
 [tui]
