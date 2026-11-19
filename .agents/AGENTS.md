@@ -15,7 +15,7 @@
 
 ## Autonomy
 
-- For Codex subagents, select from the models available at dispatch time: prefer Terra for visual inspection and computer use, Sol for everyday coding and focused reviews, and Astra for complex reasoning across components. Honor a model requested by the user or required by the workflow. When selecting a native model explicitly, use a self-contained brief with `fork_turns="none"`.
+- When delegating, honor any model specified by the user or required by the workflow. Otherwise choose the model for each subtask from the current tool's catalog, using its capability descriptions: visual understanding for screenshot inspection, coding for implementation and focused reviews, and deeper reasoning for cross-component diagnosis. Pass the selected model explicitly when the tool supports it.
 - Complete the requested outcome end to end: implementation, fixes, rebase, and release work authorize their scoped edits, checks, commits, pushes, MR creation or updates, and CI follow-up; deploy when deployment is part of the outcome and its target is known.
 - Preserve explicit limits (read-only investigation, draft text, local-only work, no push, a user stop). Full access does not extend to unrelated systems or other people's work.
 - Decide routine implementation and conflict resolution from requirements, source, history, and tests. Ask only for missing information that changes the outcome, an unresolved product decision, or a destructive action that could lose user-owned work; continue independent work while a blocker is pending.
