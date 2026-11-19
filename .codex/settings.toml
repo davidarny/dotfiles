@@ -14,7 +14,6 @@ context_management = true
 
 [agents]
 max_concurrent_threads_per_session = 5
-default_subagent_reasoning_effort = "high"
 
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "context-remaining", "five-hour-limit", "weekly-limit", "context-window-size"]
