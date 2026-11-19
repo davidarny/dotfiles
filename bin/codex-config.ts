@@ -257,6 +257,50 @@ function only(blocks: Block[], wanted: Kind): Block[] {
   return blocks.filter((block) => kind(block) === wanted);
 }
 
+/** Extracts the local check as a value expression without parsing unrelated settings. */
+function takeScreenReaderCheck(config: Config): string | undefined {
+  const inline = config.top.find((block) => block.path === "tui");
+  if (inline) {
+    const text = render([inline]);
+    let expanded: Config;
+    try {
+      expanded = parse(Bun.TOML.stringify(Bun.TOML.parse(text)) ?? "");
+    } catch {
+      // Restore can still replace an unreadable live setting from the snapshot.
+      return undefined;
+    }
+    if (expanded.tables.length) {
+      config.top.splice(config.top.indexOf(inline), 1);
+      config.tables.unshift(...expanded.tables);
+    }
+  }
+  const path = "tui.screen_reader_detection_done";
+  const dotted = config.top.find((block) => block.path === path);
+  let entry = dotted;
+  if (dotted) config.top.splice(config.top.indexOf(dotted), 1);
+  const tui = config.tables.find((block) => block.path === "tui");
+  if (tui) {
+    const header = tui.lines.findIndex((line) => HEADER.test(line));
+    const entries = parse(tui.lines.slice(header + 1).join("\n")).top;
+    entry ??= entries.find((block) => block.path === "screen_reader_detection_done");
+    tui.lines.splice(header + 1, Infinity, ...entries.filter((block) => block.path !== "screen_reader_detection_done").flatMap((block) => block.lines));
+  }
+  const assignment = entry?.lines.find((line) => !line.trimStart().startsWith("#") && assignmentIndex(line) >= 0);
+  const value = assignment?.slice(assignmentIndex(assignment) + 1).replace(/\r$/, "");
+  return value?.match(/^[ \t]*(true|false)[ \t]*(?:#.*)?$/)?.[1];
+}
+
+/** Replaces any snapshotted check with this machine's recorded result. */
+function restoreScreenReaderCheck(settings: Config, live: Config): void {
+  takeScreenReaderCheck(settings);
+  const value = takeScreenReaderCheck(live);
+  if (value === undefined) return;
+  const line = `screen_reader_detection_done = ${value}`;
+  const tui = settings.tables.find((block) => block.path === "tui");
+  if (tui) tui.lines.push(line);
+  else settings.top.push({ path: "tui.screen_reader_detection_done", isTable: false, lines: [`tui.${line}`] });
+}
+
 /**
  * Checks that two TOML texts hold the same data, ignoring layout and order.
  *
@@ -305,6 +349,7 @@ export async function dump(configPath: string, snapshotDir: string): Promise<voi
   }
 
   const path = `${snapshotDir}/settings.toml`;
+  takeScreenReaderCheck(live);
   await Bun.write(path, `${toPortable(renderConfig(only(live.top, "settings"), only(live.tables, "settings")))}\n`);
   ok("Dumped", tilde(path));
 }
@@ -323,6 +368,7 @@ export async function restore(configPath: string, snapshotDir: string): Promise<
   const live = await load(configPath);
   const settings = await load(`${snapshotDir}/settings.toml`);
   const servers = await load(`${snapshotDir}/mcp-servers.toml`);
+  restoreScreenReaderCheck(settings, live);
 
   const kept = new Set([...settings.top, ...settings.tables].map(({ path }) => path));
   const dropped = [...only(live.top, "settings"), ...only(live.tables, "settings")]

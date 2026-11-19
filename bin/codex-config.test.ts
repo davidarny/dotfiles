@@ -67,6 +67,30 @@ test("restore merges snapshots with machine-local entries and keeps the file pri
   expect((await stat(configPath)).mode & 0o777).toBe(0o600);
 });
 
+test("screen-reader detection stays on its machine through dump and restore", async () => {
+  await Bun.write(configPath, '[tui]\nresume_cwd = "session"\nscreen_reader_detection_done = false\n');
+  await dump(configPath, dir);
+  const snapshot = Bun.file(join(dir, "settings.toml"));
+  expect(Bun.TOML.parse(await snapshot.text())).toEqual({ tui: { resume_cwd: "session" } });
+  await Bun.write(snapshot, '[tui]\nscreen_reader_detection_done = true\n');
+  await Bun.write(configPath, ('personality = @\n' + await Bun.file(configPath).text()).replaceAll("\n", "\r\n"));
+  await restore(configPath, dir);
+  expect(Bun.TOML.parse(await Bun.file(configPath).text())).toEqual({ tui: { screen_reader_detection_done: false } });
+  await Bun.write(configPath, '[tui]\nscreen_reader_detection_done = @\n');
+  await restore(configPath, dir);
+  expect(Bun.TOML.parse(await Bun.file(configPath).text())).toEqual({ tui: {} });
+});
+
+test("inline TUI settings keep the local marker through dump and restore", async () => {
+  await Bun.write(configPath, 'tui = { screen_reader_detection_done = false, resume_cwd = "session" }');
+  await dump(configPath, dir);
+  const snapshot = Bun.file(join(dir, "settings.toml"));
+  expect(Bun.TOML.parse(await snapshot.text())).toEqual({ tui: { resume_cwd: "session" } });
+  await Bun.write(snapshot, 'tui = { resume_cwd = "session" }');
+  await restore(configPath, dir);
+  expect(Bun.TOML.parse(await Bun.file(configPath).text())).toEqual({ tui: { resume_cwd: "session", screen_reader_detection_done: false } });
+});
+
 test("restore reports live settings the snapshot removes", async () => {
   await Bun.write(join(dir, "settings.toml"), 'personality = "pragmatic"\n');
   await Bun.write(join(dir, "mcp-servers.toml"), "");
