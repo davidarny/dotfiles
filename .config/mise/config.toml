@@ -2,7 +2,7 @@
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-bun = "1.4.4"
+bun = "1.4.5"
 go = "1.27.4"
 java = "27.0.1"
 node = "26.13.1"
