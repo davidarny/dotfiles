@@ -9,7 +9,7 @@ Owns tester-facing content, structure, and publication in the Jira issue descrip
 
 ## Gather the QA contract
 
-Read the Jira issue and relevant MR or change. A purely technical change that leaves product functionality unaffected may skip separate QA once developers have verified it themselves. In a Jira comment, explain why separate QA is unnecessary, what developers checked, and what they observed. Omit the For QA section in this case. After review the issue can proceed to release through the available Jira transition.
+Read the Jira issue and relevant MR or change. A purely technical change that leaves product functionality unaffected may skip separate QA once developers have verified it themselves. QA text lives in the issue description in every case (user, 2026-11-24): for a skip, the `h3. For QA` section states why separate QA is unnecessary, what developers checked, and what they observed, and Jira comments carry no QA paragraph. After review the issue can proceed to release through the available Jira transition.
 
 For changes that go to QA, extract only what a tester needs:
 
