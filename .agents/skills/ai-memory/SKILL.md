@@ -82,6 +82,7 @@ The same server hosts Karakeep, the user's bookmark manager (Safari Reading List
 | Data | volumes `karakeep_data` (SQLite and assets) and `karakeep_meilisearch` |
 
 - AI tagging and summaries call OpenRouter at `google/gemini-3.1-flash-lite` for text and images. Tags come out in English (`INFERENCE_LANG` default).
+- AI tagging also files each bookmark into a list. Two custom tagging prompts (AI settings, 500 characters each) make the model add one `Shelf <topic>` tag, and one rule per tag (`tagAdded` → `addToList`) puts the bookmark into the matching manual list. A new list needs all three: the tag, its rule, and the option in a prompt. The rules reference the tags by id, so the `Shelf` tags stay even while unused. Prompts and rules have no CLI command; they live in the web UI and in tRPC (`prompts.*`, `rules.*` under `/api/trpc`, bearer API key).
 - Signups are off (`DISABLE_SIGNUPS`). To add a user, flip the flag in the server copy, `docker compose up -d web`, sign up, then redeploy the asset.
 - Start the karakeep project before Caddy reloads. Caddy can resolve `karakeep-web-1` only while that container runs; Hindsight on 443 is unaffected either way.
 - Upgrade: bump the `karakeep` tag and the matching `karakeep-chrome` tag (the upstream compose uses `release`; take the version tag behind its digest), then deploy as for Hindsight.
