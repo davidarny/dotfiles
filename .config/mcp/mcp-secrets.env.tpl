@@ -16,8 +16,8 @@ export ROCKETCHAT_USER_ID='op://Dats.Team/Rocket/user ID'
 export ROCKETCHAT_AUTH_TOKEN='op://Dats.Team/Rocket/MCP token'
 # MinIO keys keep their own names so AWS tools never pick them up by default;
 # mcp/servers.toml maps them to AWS_* for the *-minio servers only.
-export SITESPEED_MINIO_ACCESS_KEY_ID='op://Dats.Team/MiniIO/accessKey'
-export SITESPEED_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/MiniIO/secretKey'
+export SITESPEED_MINIO_ACCESS_KEY_ID='op://Dats.Team/ba2flaipp5yssejpnjts773whu/accessKey'
+export SITESPEED_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/ba2flaipp5yssejpnjts773whu/secretKey'
 export HEAPDUMPS_MINIO_ACCESS_KEY_ID='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/accessKey'
 export HEAPDUMPS_MINIO_SECRET_ACCESS_KEY='op://Dats.Team/ks4rmupsnk7nxwnn3ae4w6x5fy/secretKey'
 export DATS_TEAM_AI_API_KEY='op://Dats.Team/Dats AI/API key'
