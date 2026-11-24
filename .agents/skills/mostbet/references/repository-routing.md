@@ -14,7 +14,9 @@ This document records stable ownership and navigation. Changing details (version
 | `mostbet-core/` | Git repository, npm workspace monorepo | Shared `@core/*` libraries, test utilities, assets, and developer tooling. |
 | `deploy/` | Git repository | Central GitOps, build, and Kubernetes deployment configuration. |
 | `deploy-panel/` | Git repository | SSO web panel that triggers GitLab deploy pipelines for stands. |
+| `datshub/` | Git repository (GitLab `datsteam/datshub`) | Stand-occupancy dashboard at `hub.dats.tech`; a separate Next.js product. |
 | `performance-synthetic-monitoring-tests/` | Git repository | Sitespeed and Catchpoint synthetic test production and fleet management. |
+| `performance-load-tests/` | Git repository (GitLab `datsteam/performance/performance-load-tests`) | k6 load scenarios against the isolated SSR pod `web-stresstests`. |
 | `performance-scripts/` | Git repository (GitLab `datsteam/performance/performance-scripts`) | Performance budget collection, reporting, Grafana dashboards, and alerts. |
 | `sitespeed-lcp-export/` | Git repository | Sitespeed LCP and Catchpoint WPT export to Google Sheets. |
 
@@ -29,7 +31,9 @@ The Git repositories are independent. `mostbet-core` owns its own npm workspaces
 | `mostbet-core` | Shared package source, build/test tooling, exports and release contracts | `@core/*` dependencies, UI library, icons/tokens, markers, test fixtures/CLI, shared lint configuration |
 | `deploy` | GitLab CI, image build, Helm/Kubernetes, ingress, Vault integration, runtime environment | CI/CD, images, deployment jobs, environments, resources, probes, metrics scrape, ingress, injected API/OTEL config |
 | `deploy-panel` | Panel actions, SSO role mapping, GitLab trigger calls | A stand/variant missing from the panel, action access for a team role, panel UI/API behavior |
+| `datshub` | Dashboard source, Prisma schema and migrations, Authentik OIDC login, SSE | Who occupies which stand and usage, project roles and access matrix, the dashboard's UI/API |
 | `performance-synthetic-monitoring-tests` | Sitespeed/WPT producer and measurement fleet | Synthetic scenarios, URL lists, metrics production, browser/network profiles, custom plugins, Ansible VM deployment |
+| `performance-load-tests` | k6 scenarios, load profiles, stress-machine run and CI scripts | SSR capacity limit, incident traffic replay, recovery and heap-setting runs on `web-stresstests` |
 | `performance-scripts` | Budget calculation and Grafana resources | Thresholds, PromQL, RUM/synthetic comparison, reports, dashboards, alert rules |
 | `sitespeed-lcp-export` | Monthly performance exports | Google Sheets layout/writes, Sitespeed LCP export, Catchpoint submit/collect/aggregate flows |
 
@@ -207,6 +211,63 @@ Stack: Rust with axum, tokio and reqwest; static jQuery/Bootstrap UI in `front/`
 ### Agent route
 
 The deployed panel sits behind Authentik SSO and an IP whitelist; agents deploy through tag rules, and the panel stays the user's manual step. For SSR stands the tag route is the `DEPLOY_TAG_STAND` rule in `deploy/mostbet-next` (see `mostbet-page-performance` for stand reservation and tag format). Production and `preprod0` are panel-only, and production is the teamlead's action. When a deployment must go through the panel, give the user the project, action title, `ref` and variant to select.
+
+---
+
+## `datshub`
+
+Dashboard of test-stand occupancy for any Dats.Team project: a project holds stand groups, a stand holds usages (`frontend`, `backend`), members occupy and release a usage, everyone sees who holds what in real time. Served at `https://hub.dats.tech` from K8S namespace `datshub` (two pods, external Postgres). It records occupancy only: it deploys nothing and has no link to `deploy-panel` actions.
+
+Stack: Next.js App Router, React with React Compiler, Redux Toolkit, Prisma with Postgres, Authentik OIDC through `openid-client` with an own JWT session cookie, zod, CSS Modules, SSE over Postgres `LISTEN/NOTIFY`, pino; Vitest, Playwright; npm with a strictly pinned Node (`.nvmrc`, `engines`, `Dockerfile` change together).
+
+`AGENTS.md` (Russian) is the authority for structure, endpoints, UI tokens, logging and form rules, and the project asks to record important changes there; `DEPLOY.md` holds the runtime requirements for OPS. Read both before editing.
+
+### Important paths
+
+- `src/app/api/`, `src/app/oauth/callback/` — route handlers, each wrapped in `withRequestContext`.
+- `src/lib/` — server-only modules: auth, Prisma singleton, SSE bus and transports, rate limit, logger.
+- `src/configs/` — roles, actions and the access matrix; a new operation extends the matrix for every role.
+- `src/constants/project-events.ts` — SSE event names shared by server and client.
+- `src/schemas/`, `src/types.ts` — zod request schemas and the types inferred from them.
+- `prisma/schema.prisma`, `prisma/migrations/` — schema changes ship only as committed migrations, applied at pod start by `npm run start`.
+- `e2e/`, `playwright.config.ts` — Playwright against a production build on its own `e2e` schema.
+- `.gitlab-ci.yml` — includes `datshub/.gitlab-ci.yml` from `deploy`.
+
+### Validation
+
+`npm run typecheck`, `npm run lint`, `npm run lint:styles`, `npm test`, `npx playwright test`; `npm run bundle:report` after a build. DB tests and e2e need Postgres (`docker compose up -d`, `TEST_DATABASE_URL`). `npm run dev:login` creates a local session without Authentik.
+
+### Routing cautions
+
+- `.env.remote-dev` and `.env.remote-prod` point at the issued shared databases: a Prisma command under them changes real data, so run one only when the task asks for that database.
+- Helm values, ingress (SSE needs `proxy_buffering off` and a long read timeout) and secrets live in `deploy/datshub`; the app repository states the requirements in `DEPLOY.md`.
+- The Next.js version is newer than common knowledge: its `AGENTS.md` block points to `node_modules/next/dist/docs/` for current APIs.
+
+---
+
+## `performance-load-tests`
+
+k6 scenarios that load one isolated Mostbet SSR pod, `web-stresstests` (`https://web-stresstests.mst9.tech`, cluster `mostbet-prod`), from two stress machines. Scenarios replay incident traffic (casino wave, registration step), find the pod's limit with a staircase, add mixed background, test recovery, client aborts and heap settings.
+
+Stack: k6 scripts in JavaScript (the k6 version on the machines is the API authority), Bash run/sync/CI scripts, GitLab CI with pipeline inputs. No package manager.
+
+`AGENTS.md` holds safety, conventions, CI access and the verification steps; `README.md` (Russian) is the operator guide with every scenario's parameters. Read both before changing a scenario.
+
+### Important paths
+
+- `scenarios/0N-*.js` — one file per scenario: entry URLs, expected final pages, defaults.
+- `lib/config.js`, `lib/metrics.js`, `lib/profiles.js`, `lib/client.js` — env parsing with the `BASE_URL` guard, tags and threshold selectors, smoke/full profiles, the visitor.
+- `bin/run.sh`, `bin/sync.sh`, `bin/check.sh`, `bin/ci-run.sh`, `bin/scenario-env.sh` — run on a machine, copy the repository there, build check, CI run, the env-name allowlist.
+- `.gitlab-ci.yml` — own pipeline (no `deploy` include): web/API runs only, one `run` job, always the full profile.
+- `results/` — run directories with `report.html`, `meta.txt` and raw measurements.
+
+### Routing cautions
+
+- The pod renders against production APIs, so every run loads production backends. Scenarios default to the smoke profile; `FULL_LOAD=1` and any CI pipeline are full load and start only on the user's request for that run.
+- The stand answers only the two stress machines (403 elsewhere): run through `bin/run.sh` on a machine or through CI. `bin/check.sh` is the only local check.
+- The stand's code changes only through the deploy panel's "Deploy stresstests" action (`RELEASE=stresstests`, rule `DEPLOY_PANEL_STRESS` in `deploy/mostbet-next`); pod resources and `NODE_OPTIONS` change through an OPS MR to `values-web-stresstests.yaml` there.
+- Checks assert the redirect chain and final page of each entry URL, so a `mostbet-next` routing change can fail them without a scenario edit.
+- Pod-side evidence (response times, heap, restarts) lives in the SSR logs and metrics, not in this repository; its stress machines and SSH key are separate from the Sitespeed fleet.
 
 ---
 

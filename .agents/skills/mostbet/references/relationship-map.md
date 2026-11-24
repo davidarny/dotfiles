@@ -50,6 +50,19 @@ deploy-panel actions (SSO user)
     | GitLab trigger/pipeline API, form values as CI variables
     v
 mostbet_next, mostbet-front, core pipelines defined in deploy
+
+performance-load-tests (k6 on two stress machines)
+    | HTTP load, asserted redirect chains
+    v
+web-stresstests pod (mostbet-next image, values in deploy/mostbet-next)
+    | SSR against production APIs
+    v
+production backends
+
+datshub source
+    | explicit CI include
+    v
+deploy/datshub
 ```
 
 ## Verified edges
@@ -105,6 +118,20 @@ Potential `operational/config` and external API contracts, established per task.
 - Evidence: `deploy-panel/configuration/actions.yml`, `configuration/roles.yml`; `deploy/mostbet-next/.gitlab-ci.yml` (`DEPLOY_PANEL`, `DEPLOY_PANEL_PROD`, `RELEASE` cases); `deploy/mostbet/mostbet-front/.gitlab-ci.yml` (`SERVER_GROUP`, `DEPLOY_ENVIRONMENT`); `deploy/mostbet/core/.gitlab-ci.yml` (`IS_DEPLOY_PANEL`, `ENVIRONMENT_STAND`).
 - Impact: renaming a variable, adding or removing a stand, or changing a trigger rule on one side silently breaks or hides the panel action; change both sides together. A role change affects which teams see an action.
 - Hosting: `deploy/deploy-panel/deploy-panel-rs` builds and deploys the panel itself (ingress, Authentik auth, Vault env).
+
+### `performance-load-tests -> mostbet-next runtime`
+
+`operational/config`: the scenarios request the `web-stresstests` pod, a single-replica copy of the production SSR release, and assert each entry URL's redirect chain and final page. Not a CI include or package dependency.
+
+- Evidence: `performance-load-tests/scenarios/`, `lib/config.js` (the `BASE_URL` guard), `README.md`; `deploy/mostbet-next/.gitlab-ci.yml` (`DEPLOY_PANEL_STRESS`, `env:stresstests`, `build:stresstests:web`, `deploy:stresstests:web`); `deploy/mostbet-next/web/prod/mostbet-prod/mostbet-front-ssr/values-web-stresstests.yaml`; the current redirect logic in `mostbet-next/src/proxy.ts`.
+- Impact: a redirect or locale-routing change in `mostbet-next` changes requests per click and can fail scenario checks; pod resources, `NODE_OPTIONS` or the stand's deploy rule change what a run measures. The pod uses production env, so load reaches production backends.
+
+### `datshub -> deploy`
+
+`explicit` CI include (`deploy/datshub/.gitlab-ci.yml`) with Helm values beside it; no edge to the Mostbet frontends, `deploy-panel`, or the performance repositories.
+
+- Evidence: `datshub/.gitlab-ci.yml`, `datshub/Dockerfile`, `datshub/DEPLOY.md`, `deploy/datshub/`.
+- Impact: Node version (set in the app's `Dockerfile`), runtime env and secrets, ingress settings for the SSE route, Postgres connectivity.
 
 ### `deploy -> synthetic targets`
 
@@ -231,7 +258,8 @@ No verified direct integration exists for:
 - `sitespeed-lcp-export <-> deploy`;
 - sibling repositories through Git submodules;
 - sibling repositories through npm, Bun, pip, Composer, or Go workspace links (the core published-package edge above is separate from local workspace linkage);
-- CI include/trigger relationships among the three performance repositories;
+- CI include/trigger relationships among the performance repositories;
+- `performance-load-tests` and the Sitespeed telemetry, budgets, or exports (its results stay in job artifacts and on the machines);
 - a shared generated API contract or telemetry-schema package.
 
 When evidence still shows no edge, say so instead of creating a speculative coordination task.

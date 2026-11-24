@@ -1,6 +1,6 @@
 ---
 name: mostbet
-description: Route Mostbet/Dats.Team work across Next.js SSR (mostbet-next), legacy mostbet-spa, mostbet-core shared packages, deployment (GitOps and the deploy panel), and performance repositories when ownership or cross-project impact is unclear.
+description: Route Mostbet/Dats.Team work across Next.js SSR (mostbet-next), legacy mostbet-spa, mostbet-core shared packages, deployment (GitOps and the deploy panel), the datshub stand dashboard, and performance repositories (synthetic, budgets, k6 load tests) when ownership or cross-project impact is unclear.
 ---
 
 # Mostbet Workspace
@@ -13,7 +13,8 @@ Choose the primary repository by the source or contract that must change. Read [
 
 - `mostbet-next` is Next.js SSR; `mostbet-spa` is the legacy browser application with its own Yarn, Webpack, routing, localization and test contracts (see its routing section). Similar features or URLs do not imply shared source or a need to change both.
 - `@core/*` implementation, dependency, packaging, or peer/engine changes start in `mostbet-core` (see its routing section); trace actual consumers before planning their updates. A request covering core and the application permits a coordinated library-and-consumer solution; a restrictive peer range is a compatibility constraint to investigate, not a reason to stop at the consumer.
-- Repository agent notes hold gotchas and cross-repo contracts: `AGENTS.md` in `deploy`, `deploy-panel`, `performance-synthetic-monitoring-tests` and `sitespeed-lcp-export`; `AGENTS.local.md` in `mostbet-core` and `mostbet-next`. Read the one in the chosen repository.
+- `performance-load-tests` (k6) puts real load on production backends through the `web-stresstests` pod: a full profile or its CI pipeline starts only on the user's request for that run. `datshub` is a separate Next.js product (stand-occupancy dashboard), not part of the Mostbet frontend.
+- Repository agent notes hold gotchas and cross-repo contracts: `AGENTS.md` in `datshub`, `deploy`, `deploy-panel`, `performance-load-tests`, `performance-synthetic-monitoring-tests` and `sitespeed-lcp-export`; `AGENTS.local.md` in `mostbet-core` and `mostbet-next`. Read the one in the chosen repository.
 
 Implementation includes the relevant checks and fixing failures the change caused; delivery follows the shared autonomy policy.
 
@@ -53,6 +54,8 @@ A small review correction runs the affected checks and required repository gates
 - Legacy SPA build, base path, CDN or deployment changes: `mostbet-spa` and the CI file referenced by its own `.gitlab-ci.yml`, not the SSR pipeline. Cross-application auth, cookie or route changes need both implementations only when a shared external contract is established.
 - Deploy host or environment changes: synthetic test targets.
 - Stand list, deploy variable or trigger-rule changes: `deploy-panel` actions and the target pipeline in `deploy` together. Agents cannot use the SSO panel; its deployment route is in the `deploy-panel` routing section.
+- `mostbet-next` redirect chains or final pages for the casino and registration entry URLs: the k6 scenarios in `performance-load-tests` assert them. `web-stresstests` pod resources, `NODE_OPTIONS`, or its deploy rule: `deploy/mostbet-next` and the load-test README together.
+- `datshub` image, environment, ingress, or Postgres changes: `datshub` and `deploy/datshub`.
 - Sitespeed metric names, labels, page groups, test names, profiles, or units: the producer plus both consumers (`performance-scripts` and `sitespeed-lcp-export`).
 - Catchpoint WebPageTest API, matrix, device, location, network, header, or rate-limit changes: compare the independent implementations in `performance-synthetic-monitoring-tests` and `sitespeed-lcp-export`.
 - Grafana datasource or Prometheus-compatible proxy changes: both performance consumers; there is no shared package.
