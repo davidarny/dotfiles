@@ -6,7 +6,7 @@ name: karakeep
 
 services:
   web:
-    image: ghcr.io/karakeep-app/karakeep:0.34.1
+    image: ghcr.io/karakeep-app/karakeep:0.35.0
     restart: unless-stopped
     env_file: [.env]
     environment:
@@ -28,7 +28,7 @@ services:
     networks: [internal, hindsight_web]
 
   chrome:
-    image: ghcr.io/karakeep-app/karakeep-chrome:157.0.8103.38-r1
+    image: ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r1
     restart: unless-stopped
     init: true
     command:
