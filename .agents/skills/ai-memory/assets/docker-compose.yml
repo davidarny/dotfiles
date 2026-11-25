@@ -65,16 +65,31 @@ services:
       - "127.0.0.1:8888:8888"
     networks: [internal, web]
 
+  # Web UI for banks, memories, entities, operations and mental models. It talks to the
+  # API with the API key, and its login form asks for that same key: the UI grants
+  # nothing the key does not already grant.
+  control-plane:
+    image: ghcr.io/vectorize-io/hindsight-control-plane:1.3.0
+    restart: unless-stopped
+    depends_on: [hindsight]
+    environment:
+      HINDSIGHT_CP_DATAPLANE_API_URL: http://hindsight:8888
+      HINDSIGHT_CP_DATAPLANE_API_KEY: ${HINDSIGHT_API_KEY}
+      HINDSIGHT_CP_ACCESS_KEY: ${HINDSIGHT_API_KEY}
+    networks: [web]
+
   caddy:
     image: caddy:2
     restart: unless-stopped
-    depends_on: [hindsight]
+    depends_on: [hindsight, control-plane]
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
       - "8443:8443"
       - "8443:8443/udp"
+      - "9443:9443"
+      - "9443:9443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

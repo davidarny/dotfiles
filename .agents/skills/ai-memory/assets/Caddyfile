@@ -15,6 +15,16 @@
 	}
 }
 
+# Hindsight Control Plane (web UI); reuses the IP certificate above
+194.247.187.96:9443 {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	reverse_proxy control-plane:9999
+}
+
 # Karakeep from the karakeep compose project; reuses the IP certificate above
 194.247.187.96:8443 {
 	tls {

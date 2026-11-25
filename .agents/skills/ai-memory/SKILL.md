@@ -20,8 +20,9 @@ Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.tom
 | Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Personal/Hindsight Self-hosted/password`), `OPENROUTER_API_KEY` (= `op://Hobby/OpenRouter/API key`) and `HINDSIGHT_DB_PASSWORD` (server only) |
 | Data | Docker volumes `hindsight_pg_data` (Postgres 18 + pgvector) and `hindsight_caddy_data` (certificates) |
 | Public endpoint | `https://194.247.187.96`; MCP for the bank `personal` at `/mcp/personal/`. Caddy renews the six-day Let's Encrypt IP certificate (`shortlived` profile) itself. No hostname: TLS with an `*.sslip.io` SNI was dropped on the user's network path even through VPN |
+| Control Plane (web UI) | `https://194.247.187.96:9443`, service `control-plane`: banks, memories, entities, operations, mental models. Its login form takes `HINDSIGHT_API_KEY`, the key it also uses against the API |
 
-Only Caddy publishes ports (80, 443, and 8443 for Karakeep; Docker's forward chain admits them, so `hostfw` needs no rule). Hindsight listens on `127.0.0.1:8888` and answers 401 without `Authorization: Bearer $HINDSIGHT_API_KEY`. Embeddings run locally on the CPU; a bank re-embeds on import.
+Only Caddy publishes ports (80, 443, 9443 for the Control Plane, and 8443 for Karakeep; Docker's forward chain admits them, so `hostfw` needs no rule). Hindsight listens on `127.0.0.1:8888` and answers 401 without `Authorization: Bearer $HINDSIGHT_API_KEY`. Embeddings run locally on the CPU; a bank re-embeds on import.
 
 ## Reranker
 
@@ -48,7 +49,7 @@ Compose commands run from `/opt/hindsight`:
 
 - Status and logs: `docker compose ps`, `docker compose logs --tail=100 hindsight`.
 - Config change: edit the asset in this skill, copy it to `/opt/hindsight/`, `docker compose up -d`, commit the asset.
-- Upgrade: bump the `hindsight-api` tag in the asset and deploy the same way; migrations run on startup.
+- Upgrade: bump the `hindsight-api` and `hindsight-control-plane` tags together in the asset and deploy the same way; migrations run on startup.
 - A restart drops every MCP session: each agent gets one `session expired` error and reconnects on its next call.
 - Verify after any change: `curl -s -o /dev/null -w '%{http_code}' https://194.247.187.96/health` gives 200, the same POST to `/mcp/personal/` without a key gives 401, and an MCP recall from an agent returns memories.
 
