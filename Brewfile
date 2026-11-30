@@ -52,6 +52,8 @@ brew "just"
 brew "k6"
 # CLI tool for self-hostable bookmark-everything app karakeep
 brew "karakeep"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
 # Lazier way to manage everything docker
 brew "lazydocker"
 # Simple terminal UI for git commands
