@@ -1,5 +1,5 @@
 [[mgr.prepend_keymap]]
 on = "T"
-run = 'shell --block -- d=%h; [ -d "$d" ] || d=$PWD; cd "$d" && exec "$SHELL"'
+run = "plugin shell-here"
 desc = "Open shell in hovered directory"
 for = "unix"

@@ -74,12 +74,17 @@ function eza() {
 }
 
 # Start yazi and stay in the directory it was showing when it quits (q); Q
-# quits without the cd. This is the wrapper from yazi's quick start.
+# quits without the cd. This is the wrapper from yazi's quick start. Yazi runs
+# inside its own invisible tmux, which gives it a popup for the shell (T).
 if command -v yazi >/dev/null 2>&1; then
   function yz() {
     local tmp cwd
     tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
-    command yazi "$@" --cwd-file="$tmp"
+    if [[ -z $TMUX ]] && command -v tmux >/dev/null 2>&1; then
+      command tmux -L yazi -f ~/.config/yazi/tmux.conf new-session -- yazi "$@" --cwd-file="$tmp"
+    else
+      command yazi "$@" --cwd-file="$tmp"
+    fi
     IFS= read -r -d '' cwd < "$tmp"
     [[ -n $cwd && $cwd != $PWD && -d $cwd ]] && builtin cd -- "$cwd"
     command rm -f -- "$tmp"
