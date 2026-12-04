@@ -48,6 +48,7 @@
 
 - Edit source, configuration, instructions, skills, and prose with the agent's native editing tool (Codex `apply_patch`; Claude, OpenCode, Pi `edit` or `write`), one reviewable diff at a time. Programmatic writes (scripts, `sed -i`, `perl -pi`, redirection, heredocs) are for binary artifacts, machine-owned outputs, or a structural codemod across many files: state the reason first, keep it scoped, inspect the result.
 - Durable records (password-manager notes and fields, code and config comments, READMEs) hold only what stays true for the record's lifetime: what the thing is and what it is for. Volatile details (addresses, dates, current status, consumers and where they read it, variable names) stay in the sources that track them (user, 2026-11-24).
+- Delete files and directories with `trash <path>` when the machine running the command has it (`command -v trash`); otherwise `rm`. Secret files and task-owned files under the temporary directory go through `rm`.
 - Agent shells run zsh: an unquoted `$var` stays one argument (split with `${=var}` or `set --`), and `echo` expands backslash escapes (print data with `printf '%s\n'` or `jq`).
 - Clipboard: agent shells may lack a locale, and `pbcopy` then stores non-ASCII text as MacRoman mojibake. Copy with `LC_ALL=en_US.UTF-8 pbcopy < <file>` and verify through `NSPasteboard` (for example `osascript -l JavaScript`); a `pbpaste` readback under the same locale hides the corruption.
 
