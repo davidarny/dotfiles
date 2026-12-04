@@ -7,8 +7,6 @@
 # pane gets a login zsh.
 integer command_flag=${argv[(i)-c]} index
 if (( command_flag < $# )); then
-  # Marks the command as typed by an agent for the guard in agent.zsh.
-  export DOTFILES_AGENT_SHELL=1
   source ~/.zshrc >/dev/null 2>&1
   # Shell options the agent sets before -c, e.g. OpenCode's `+o nomatch`.
   for (( index = 1; index < command_flag; index++ )); do

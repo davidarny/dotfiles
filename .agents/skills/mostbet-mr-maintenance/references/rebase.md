@@ -7,7 +7,7 @@ Only for an authorized local rebase in `mostbet-next`.
 - Branch name is the exact Jira key; temporary worktree at `<repo-parent>/<repo-name>-<JIRA_KEY>`, outside the repository tree.
 - Reuse a matching worktree only when clean. Preserve dirty worktrees, report affected paths, continue independent MRs.
 - Do not read, copy, or replace `.env.local`.
-- Task-owned cleanup: `rf <path>`, then `git worktree prune`; never `rm -rf`.
+- Task-owned cleanup: delete the exact path, then `git worktree prune`.
 
 ## Steps
 
