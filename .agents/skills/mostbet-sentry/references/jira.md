@@ -27,7 +27,7 @@ h3. Что нужно сделать
 # <steps; a research task ends with deciding and filing the fix>
 ```
 
-Append `*Найдено в рамках исследования:* [<triage key>]` only when a triage task exists.
+Append `Найдено при разборе ошибок в [<triage key>].` only when a triage task exists.
 
 ## Link
 

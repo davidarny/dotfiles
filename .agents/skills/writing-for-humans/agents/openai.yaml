@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing for humans"
+  short_description: "Write text a person reads so it gets the point across on the first read"
+  default_prompt: "Use $writing-for-humans to write or edit this text for its reader."

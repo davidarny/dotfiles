@@ -5,7 +5,7 @@ description: Use to draft, publish, or edit a Dats.Team Jira comment carrying re
 
 # Dats.Team Jira comments
 
-Owns the comment's evidence, authorization, and publication. Follow the workspace Atlassian routing and apply `$jira-communication`, `$jira-syntax`, and `$humanizer`; their tool and markup rules stay there.
+Owns the comment's evidence, authorization, and publication. Follow the workspace Atlassian routing and apply `$jira-communication`, `$jira-syntax`, and `$writing-for-humans`; their tool, markup, and language rules stay there.
 
 ## Mode
 
@@ -27,7 +27,7 @@ Investigation, reporting, finishing a task, creating an MR, or showing a draft d
 
 ## Body
 
-Lead with the outcome in natural Russian, then the observations or decisions the reader needs. Report completed work per the global communication rules, not skipped checks or scope exclusions. Technical bookkeeping stays in the evidence record; links are descriptive. Name pods, builds, and other runtime instances by what distinguishes them for the reader (capture time, release, role, observed behavior); generated names and hashes stay in the evidence record.
+Write the body by `$writing-for-humans`: the outcome first, then the observations or decisions the reader needs. Report completed work per the global communication rules, not skipped checks or scope exclusions. Technical bookkeeping stays in the evidence record; links are descriptive. Name pods, builds, and other runtime instances by what distinguishes them for the reader (capture time, release, role, observed behavior); generated names and hashes stay in the evidence record.
 
 Content sets length and structure: a detailed investigation may use `h3. TL;DR`, a short result needs no summary heading, and a `For QA` handoff never gets one. Use `$show-me` when a comparison, sequence, or check/result view helps, in Jira wiki markup with columns chosen for the actual information; a supported list or table replaces an unsupported diagram or local HTML link.
 
@@ -35,6 +35,6 @@ Keep published text self-contained. Link only reachable Jira issues, MRs, reposi
 
 ## Validate and publish
 
-After the factual draft, apply `$humanizer` in embedded mode and `$unslop`, then the global communication rules. Apply `$jira-syntax` and its validator as a separate gate. Apply the latest requested wording and scope; an edit to one comment does not rewrite earlier issue history.
+After the factual draft, finish the `$writing-for-humans` steps, ending with its reread checks on the final body, then apply the global communication rules. Apply `$jira-syntax` and its validator as a separate gate. Apply the latest requested wording and scope; an edit to one comment does not rewrite earlier issue history.
 
 `Draft` returns the final Jira-formatted body. `Publish` or `Edit` performs exactly one authorized comment operation, verifies the issue key, comment ID, author, and returned body, and reads back only when the write response is insufficient. On an ambiguous write, verify Jira before retrying; never add a second comment merely to supply a missing summary. Remove task-created validation files with `$dats-team-cleanup`.

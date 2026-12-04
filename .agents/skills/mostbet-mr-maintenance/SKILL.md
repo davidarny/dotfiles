@@ -45,4 +45,4 @@ bash ~/.agents/skills/mostbet-mr-maintenance/scripts/mostbet-mr-batch.sh push --
 
 After verification, apply `dats-team-cleanup`: remove only task-created clean worktrees whose work is safely retained; preserve pre-existing worktrees unless deletion was explicitly requested.
 
-Report with `$unslop`: outcome per requested MR, useful completed checks, and any blocker. Translate helper status codes into their concrete meaning, use descriptive MR links, keep raw statuses and hashes in working records; `$show-me` when a batch scans better as a comparison. A mode is complete only once its requested remote or local state is verified.
+Report the outcome per requested MR, useful completed checks, and any blocker. Translate helper status codes into their concrete meaning, use descriptive MR links, keep raw statuses and hashes in working records; `$show-me` when a batch scans better as a comparison. A mode is complete only once its requested remote or local state is verified.

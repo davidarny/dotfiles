@@ -1,6 +1,6 @@
 # Mostbet Review Comment Format
 
-Apply `$unslop` to every human-facing review text. The structure below is for defect comments only.
+Write every human-facing review text by `$writing-for-humans`. The structure below is for defect comments only.
 
 ## Outcome notes
 
@@ -115,7 +115,7 @@ The author reads once, between other tasks.
 - Plain verbs: `проверяет` over `утверждает состояние`, `делает` over `осуществляет`, `нужен` over `используется потребителем`.
 - State the point directly, without contrasting it with something nobody claimed: `Замер идёт в раннере` beats `Замер идёт не в браузере, а в раннере`.
 - Punctuation: periods, commas, colons.
-- `$humanizer` when a draft runs long or reads like a specification.
+- Reread the final text with the `$writing-for-humans` checks.
 
 Compare:
 

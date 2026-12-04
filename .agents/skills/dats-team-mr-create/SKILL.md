@@ -41,7 +41,7 @@ The body starts directly with these three sections, in this order, and no other:
 Техническая или продуктовая причина и неочевидные компромиссы.
 ```
 
-A Jira link in `Кратко` only when the context supplies one. QA guidance and detailed evidence go to Jira through `$dats-team-for-qa` and `$dats-team-jira-comment`, never into the MR. Describe only checks, results, screenshots, and user actions that happened; local paths, hosts, ports, worktrees, temporary artifacts, secrets, and private tooling stay out. Apply `$humanizer` in embedded mode, then `$unslop`, keeping the three headings and supported facts. Exact technical details only where the reader needs them to understand the change; operational identifiers stay in working records. No em or en dash anywhere in the result.
+A Jira link in `Кратко` only when the context supplies one. QA guidance and detailed evidence go to Jira through `$dats-team-for-qa` and `$dats-team-jira-comment`, never into the MR. Describe only checks, results, screenshots, and user actions that happened; local paths, hosts, ports, worktrees, temporary artifacts, secrets, and private tooling stay out. Write the body by `$writing-for-humans`, keeping the three headings and supported facts. Exact technical details only where the reader needs them to understand the change; operational identifiers stay in working records.
 
 `$show-me` within these sections when a before/after comparison or small flow clarifies the change, in a view GitLab supports; a simple change stays in prose.
 

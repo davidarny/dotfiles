@@ -5,7 +5,7 @@ description: Use to write or publish a For QA handoff in a Dats.Team Jira issue 
 
 # Dats.Team For QA
 
-Owns tester-facing content, structure, and publication in the Jira issue description. Apply `$humanizer` and `$jira-syntax`. QA guidance lives in Jira only, never in a GitLab MR description or comment.
+Owns tester-facing content, structure, and publication in the Jira issue description. Apply `$writing-for-humans` and `$jira-syntax`. QA guidance lives in Jira only, never in a GitLab MR description or comment.
 
 ## Gather the QA contract
 
@@ -35,6 +35,6 @@ Start with `h3. For QA`, then the reachable MR link. Name the branch beside it o
 - `*Fallback*` for a verified fallback path;
 - `*Регрессия*` for source-traced neighboring behavior.
 
-Omit empty headings. Preserve exact routes, flags, response codes, and commands the tester needs to reproduce or judge the scenario. Apply `$unslop`, and `$show-me` when a compact scenario/outcome comparison or sequence helps, in Jira-supported markup. The handoff covers what the tester should do and observe, not the author's unperformed checks. No `h3. TL;DR` prefix.
+Omit empty headings. Preserve exact routes, flags, response codes, and commands the tester needs to reproduce or judge the scenario. Reread the For QA sections with the `$writing-for-humans` checks before publishing; use `$show-me` when a compact scenario/outcome comparison or sequence helps, in Jira-supported markup. The handoff covers what the tester should do and observe, not the author's unperformed checks. No `h3. TL;DR` prefix.
 
 Publish in the issue description, not a comment: replace the existing For QA sections, or append them at the end when absent, keeping the rest byte-identical. A request to write or publish For QA authorizes that description edit and no other field. When only a draft is requested, return the body without a Jira write.

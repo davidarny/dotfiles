@@ -1,0 +1,110 @@
+---
+name: writing-for-humans
+description: "Writing text a person reads: a reply, report, message, comment, description, or document, in any tool. Text an agent reads follows writing-for-agents."
+---
+
+# Writing for humans
+
+Nearly everything an agent writes ends up in front of a person: the reply to the user, a report, a message to a colleague, a comment, an issue or change description, a document. Write it so that reader gets the point on the first read. Text whose reader is an agent, such as a subagent brief, an instruction file, or a skill, follows `$writing-for-agents`.
+
+The Communication rules in `AGENTS.md` hold for every text below; this skill is how to meet them.
+
+## Steps
+
+1. Name the reader and what they must know or do after reading. The first sentence gives exactly that: the answer, the result, the decision, or the request.
+2. Write for that reader: their language, their terms, their register. A colleague in chat gets «ты» and a few lines; a tracker gets neutral prose.
+3. Keep only the sentences that help the reader understand the result, judge the evidence, or act.
+4. Before the text goes out, reread it as its reader with the checks below and fix each hit. Text the user wrote or approved goes out as it is.
+
+Done when the first sentence carries the point, no line trips a reread check, and no sentence needs a second read.
+
+## Reread checks
+
+The patterns found most often in texts published on the user's behalf, each with its fix:
+
+- A line that opens with a bold label followed by a colon or a dash (`*Контекст:*`, `**Итог:**`, `**Секреты** — …`) becomes a heading or a plain sentence.
+- A sentence that does not fit one breath, usually past 25 words, splits into two or three.
+- Канцелярит becomes the plain verb: «в рамках задачи» → «в задаче», «является» → a dash or a real verb, «осуществить проверку» → «проверить», «данный» → «этот», «было принято решение» → «решили», «провели анализ» → «проанализировали».
+- A spaced hyphen standing for a dash, or a dash that only joins two thoughts, gets fixed by the Russian rules below.
+- Staging goes: a contrast with a claim nobody made («не просто X, а Y»), a pointer such as «важно отметить», a closing line that repeats the text.
+
+## Plain writing
+
+- Order follows the reader's question: the point, then the facts behind it, then the details. Identifiers, paths, links, and figures come after the point; many of them go into a list.
+- Sentences vary in length; a run of equal sentences reads mechanical.
+- A number replaces an evaluation («с 6,5 до 2 минут», not «заметно быстрее»), and observed behavior replaces a label.
+- When the actor does not matter, state the result («тесты прошли»); never invent an actor.
+- Terms are written the way the team writes them (MR, стенд, под, LCP, p95); a whole foreign phrase gets translated.
+- One hedge per claim, at the level of the evidence («по логам», «скорее всего»).
+- Format follows content: a table for a comparison, a numbered list for steps, bullets for a set of like items, paragraphs for reasoning. A heading names a section. Bold, when needed, marks a phrase inside a sentence; a request or a decision is a plain sentence, such as «Где делаем фикс: в этой задаче или в отдельной?». Diagrams follow the show-me rule in `AGENTS.md`.
+- Words carry the meaning: no emoji, and words in place of arrows.
+
+## Russian
+
+- Write the verb a person would say aloud: «проверил», «настроили», «сборка упала». Канцелярит is the noun-and-auxiliary version of the same sentence; the reread checks list its common forms.
+- The dash goes where grammar needs it: between a noun subject and a noun predicate («Причина — гонка запросов»), between a condition and its result («Пришёл ответ — показываем блок»), before a summarizing word. A dash that only joins two thoughts becomes a period or a colon. The dash is «—» with spaces; a spaced hyphen in its place is a typo; a numeric range takes «–» without spaces (10–15 мс).
+- Quotes are «ёлочки»; code and identifiers keep their own quoting.
+- Parentheses hold short figures and units («(59 KB, 0 %)»); an explanation in words becomes its own sentence.
+- The dash and straight-quote rules of `$humanizer` and `$unslop` do not apply to Russian.
+
+## English
+
+The same principles hold. `$humanizer` lists the patterns specific to English prose; follow it there.
+
+## Genres
+
+- Reply to the user: the answer or result first, then what the user needs to decide or do. The reply reports outcomes; the work process stays in the working record.
+- Message to a colleague: the point or request in the first line; `AGENTS.md` sets the register.
+- Comment or review reply: the answer first («да, поправил», «нет, потому что…»), then one or two sentences of reasons.
+- Task description: why in a sentence or two, what to do as a numbered list, how to check the result.
+- Change description (MR, PR): the project's template sets the structure; this skill sets the language.
+- Long report or document: a title that names the subject, a short summary first, then sections that each open with their point.
+
+## Examples
+
+Reply to the user, before:
+
+> Я провёл анализ логов сборки и могу сообщить, что основной причиной падения пайплайна является нехватка памяти на шаге сборки Next.js, в связи с чем процесс завершается с ошибкой, при этом проблема воспроизводится только на раннерах с 4 ГБ.
+
+After:
+
+> Пайплайн падает из-за нехватки памяти: сборка Next.js завершается с OOM. Воспроизводится только на раннерах с 4 ГБ.
+
+Comment on a task, before:
+
+> В рамках задачи была проведена проверка доступности сервиса после обновления конфигурации, по результатам которой выявлено, что кеш не инвалидируется, что приводит к отображению устаревших данных пользователям.
+
+After:
+
+> После обновления конфига кеш не сбрасывается, и пользователи видят старые данные.
+
+Task description, before:
+
+> *Контекст:*
+> Перед покрытием плагина тестами (MST-000) нужно закрыть замечания, найденные при разборе проекта. Иначе тесты либо закрепят некорректное поведение, либо появятся в CI, где сейчас нет ни одной проверки кода.
+>
+> *Что нужно сделать:*
+> * *Проверки кода в CI.* Сейчас {{.gitlab-ci.yml}} содержит только OSV-скан на MR. Добавить на MR джобы {{npm run lint}}, {{npm run type-check}} и {{npm run build}} (установка зависимостей через {{npm ci}}, образ Node той же версии, что в {{.nvmrc}}).
+
+After:
+
+> Перед тестами плагина (MST-000) исправим замечания из разбора проекта. Иначе тесты закрепят ошибки или попадут в CI, где пока нет ни одной проверки кода.
+>
+> h3. Что сделать
+> # Добавить проверки на MR: {{npm run lint}}, {{npm run type-check}}, {{npm run build}}. Сейчас в {{.gitlab-ci.yml}} есть только OSV-скан. Зависимости ставить через {{npm ci}}, Node той же версии, что в {{.nvmrc}}.
+
+Message to a colleague, before:
+
+> Привет! Хотел предупредить, что в рамках работ по задаче MST-000 сегодня в 15:00 будет осуществлён деплой новой версии SSR на preprod14 — в связи с этим стенд может быть недоступен в течение примерно 10 минут, просьба учитывать это при тестировании.
+
+After:
+
+> Привет! Сегодня в 15:00 выкатываю новую версию SSR на preprod14 (MST-000). Минут 10 стенд будет недоступен, тесты на это время лучше отложить.
+
+Review reply, before:
+
+> Из четырёх мест прежнее значение обязательно только у `mobileOpen`: строку `mobile-filter-button` читает существующий unit-тест, и переименование его сломает, а у `desktopRoot` и `banners.root` потребителей нет, поскольку прежний `data-testid` удалён из компонентов в этом же MR.
+
+After:
+
+> Старое значение нужно только у `mobileOpen`: строку `mobile-filter-button` читает `mobile-filter.test.tsx`. У `desktopRoot` и `banners.root` потребителей нет, старый `data-testid` удалён в этом же MR.
