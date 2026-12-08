@@ -53,6 +53,8 @@ A failed CI job counts against the diff only after its trace is matched against 
 
 Reject unrelated pre-existing defects, broad redesign opportunities, cleanup outside the changed contract, and problems already fixed in the current head.
 
+A CI `include` pinned to the branch of a companion MR in another repository (`datsteam/ops/cicd`, `datsteam/ops/deploy`) is how the team tests the pair together before merge: treat it as deliberate, not as a finding (user, 2026-12-08).
+
 ### 3. Reachability
 
 Name the exact path to the defect: callers and call order; feature-flag combinations; authenticated/anonymous and server/client branches; viewport breakpoints and DPR, checked on both sides of each boundary; empty, partial, error, timeout, and unmount states; production configuration and defaults; mutual exclusion or invariants that make the state impossible. Reject a trigger unreachable under supported behavior.
