@@ -132,7 +132,7 @@ args = ["--with", "mcp<2", "rocketchat-mcp@0.1.0"]
 env_vars = ["ROCKETCHAT_USER_ID", "ROCKETCHAT_AUTH_TOKEN"]
 
 [mcp_servers.rocketchat.env]
-ROCKETCHAT_SERVER_URL = "https://rocketchat.itdept.team"
+ROCKETCHAT_SERVER_URL = "https://rocket.secretchat.net"
 
 [mcp_servers.openai-developer-docs]
 url = "https://developers.openai.com/mcp"

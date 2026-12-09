@@ -196,7 +196,7 @@
       "rocketchat-mcp@0.1.0"
     ],
     "env": {
-      "ROCKETCHAT_SERVER_URL": "https://rocketchat.itdept.team",
+      "ROCKETCHAT_SERVER_URL": "https://rocket.secretchat.net",
       "ROCKETCHAT_USER_ID": "${ROCKETCHAT_USER_ID}",
       "ROCKETCHAT_AUTH_TOKEN": "${ROCKETCHAT_AUTH_TOKEN}"
     }
