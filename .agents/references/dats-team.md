@@ -64,7 +64,7 @@ From the user's diagram (2026-10-14); other projects and issue types may differ.
 - Distribute logged time from the current date forward across Monday–Friday only, at most 6 hours per working day across all issues, counting existing entries, in the user's Jira timezone. Another period or limit needs an explicit instruction.
 - Book recorded active effort or the agreed realistic estimate, minus time already logged for the same work; preserve existing entries and keep estimates distinct from measured time.
 - Take each date's weekday from `date -j -f '%Y-%m-%d' <date> '+%A'`, never from memory, and query `worklogDate` over the whole candidate range before writing.
-- The Atlassian MCP has no worklog operation: write with `uv run ~/.agents/skills/jira-communication/scripts/core/jira-worklog.py add <KEY> <time> --started <date>T10:00:00 -c "..."` (move a misplaced entry with `delete <KEY> <worklogId>`) under process-scoped `JIRA_URL=https://jira.dats.tech JIRA_PERSONAL_TOKEN="$JIRA_API_TOKEN"`; `--dry-run` passes without them, a real write fails.
+- The Atlassian MCP has no worklog operation: write with `uv run ~/.agents/skills/jira-communication/scripts/core/jira-worklog.py add <KEY> <time> --started <date>T10:00:00 -c "..."` (move a misplaced entry with `delete <KEY> <worklogId>`) under process-scoped `JIRA_URL=https://jira.dats.tech JIRA_PERSONAL_TOKEN="$JIRA_API_TOKEN"`; `--dry-run` passes without them, a real write fails. Write `<time>` with a space between units (`"1h 30m"`): Jira rejects `1h30m` as an invalid duration, which `--dry-run` does not catch.
 - Read back saved worklogs and verify totals, dates, weekdays, and the daily limit. After an ambiguous write, check existing entries before retrying.
 
 ## Dats.Team projects
