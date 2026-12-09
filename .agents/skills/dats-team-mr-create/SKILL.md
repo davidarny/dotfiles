@@ -45,6 +45,8 @@ A Jira link in `Кратко` only when the context supplies one. QA guidance an
 
 `$show-me` within these sections when a before/after comparison or small flow clarifies the change, in a view GitLab supports; a simple change stays in prose.
 
+Screenshots of a visible change follow the screenshot rule of the global communication rules and go into `Что изменено` beside the item they show. Upload each through the project uploads API (`POST /projects/:id/uploads`, multipart field `file`) and embed the `markdown` value it returns.
+
 ## Review and publication
 
 In `Create` mode, verify `glab` authentication and run the duplicate check before any push:

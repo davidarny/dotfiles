@@ -15,7 +15,7 @@ From the current request and context:
 - `Publish` adds one new comment, only with explicit publication authorization.
 - `Edit` changes one existing comment, only when its target is explicitly identified or confirmed. A correction to a published report edits that comment in place rather than adding a new one.
 
-Investigation, reporting, finishing a task, creating an MR, or showing a draft does not authorize a Jira write. Comment permission excludes fields, status, assignee, links, attachments, and other issue state.
+Investigation, reporting, finishing a task, creating an MR, or showing a draft does not authorize a Jira write. Comment permission covers the screenshots the comment embeds and excludes fields, status, assignee, links, other attachments, and other issue state.
 
 ## Evidence
 
@@ -30,6 +30,8 @@ Investigation, reporting, finishing a task, creating an MR, or showing a draft d
 Write the body by `$writing-for-humans`: the outcome first, then the observations or decisions the reader needs. Report completed work per the global communication rules, not skipped checks or scope exclusions. Technical bookkeeping stays in the evidence record; links are descriptive. Name pods, builds, and other runtime instances by what distinguishes them for the reader (capture time, release, role, observed behavior); generated names and hashes stay in the evidence record.
 
 Content sets length and structure: a detailed investigation may use `h3. TL;DR`, a short result needs no summary heading, and a `For QA` handoff never gets one. Use `$show-me` when a comparison, sequence, or check/result view helps, in Jira wiki markup with columns chosen for the actual information; a supported list or table replaces an unsupported diagram or local HTML link.
+
+Screenshots follow the screenshot rule of the global communication rules. Upload each with `jira-attachment.py add <KEY> <file>` from `$jira-communication`, under the same process-scoped environment as its worklog script in [Dats.Team](../../references/dats-team.md), and embed it beside its claim as `!<name>.png|width=900!`. Name files by what they show: Jira lists them among the issue's attachments.
 
 Keep published text self-contained. Link only reachable Jira issues, MRs, repository files, dashboards, or documentation. Local paths, hosts, ports, temporary artifacts, skill internals, secrets, cookies, tokens, and raw sensitive logs stay out. For QA goes through `$dats-team-for-qa`, which owns the body and publishes into the issue description.
 

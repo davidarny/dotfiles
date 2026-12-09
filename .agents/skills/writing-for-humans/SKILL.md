@@ -27,6 +27,7 @@ The patterns found most often in texts published on the user's behalf, each with
 - Канцелярит becomes the plain verb: «в рамках задачи» → «в задаче», «является» → a dash or a real verb, «осуществить проверку» → «проверить», «данный» → «этот», «было принято решение» → «решили», «провели анализ» → «проанализировали».
 - A spaced hyphen standing for a dash, or a dash that only joins two thoughts, gets fixed by the Russian rules below.
 - Staging goes: a contrast with a claim nobody made («не просто X, а Y»), a pointer such as «важно отметить», a closing line that repeats the text.
+- A report about something the reader can see that goes out without its picture gets the screenshot, by the screenshot rule in `AGENTS.md`.
 
 ## Plain writing
 
