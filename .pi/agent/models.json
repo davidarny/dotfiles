@@ -14,7 +14,8 @@
         {
           "id": "coding-agent-light",
           "name": "coding-agent-light",
-          "input": ["text", "image"]
+          "input": ["text", "image"],
+          "contextWindow": 1000000
         },
         {
           "id": "coding-agent-heavy",
