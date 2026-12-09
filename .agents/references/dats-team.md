@@ -119,6 +119,8 @@ Projects normally live under `~/Developer/Dats.Team`.
 
 Before the final response of every completed Dats.Team task, invoke `dats-team-cleanup`; it removes only task-owned clean resources and restores only branches the task changed. With nothing to clean, finish without a cleanup disclaimer.
 
+A task is completed for this rule at the end of each round of work: its deliverables are out (MR open, issue in `Ревью`) or it waits on someone else (reviewers, another MR's merge). An open MR keeps only the branch; a later round re-creates what it needs and ends with the same cleanup (user, 2026-12-09).
+
 ## Atlassian
 
 For every Jira or Confluence URL, lookup, search, or action, use the matching MCP first (`atlassian-jira-dc`, `atlassian-confluence-dc`): extract the key or page id from the URL and call it directly without opening the page. Browser or generic fetch only after verifying the MCP is unavailable, authentication failed, or the operation is UI-only, with the reason stated first.
