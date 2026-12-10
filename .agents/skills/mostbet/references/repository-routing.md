@@ -19,6 +19,7 @@ This document records stable ownership and navigation. Changing details (version
 | `performance-load-tests/` | Git repository (GitLab `datsteam/performance/performance-load-tests`) | k6 load scenarios against the isolated SSR pod `web-stresstests`. |
 | `performance-scripts/` | Git repository (GitLab `datsteam/performance/performance-scripts`) | Performance budget collection, reporting, Grafana dashboards, and alerts. |
 | `sitespeed-lcp-export/` | Git repository | Sitespeed LCP and Catchpoint WPT export to Google Sheets. |
+| `wpt-full-load-report/` | Git repository (GitLab `datsteam/performance/wpt-full-load-report`) | Monthly visual Full Load from Catchpoint WPT filmstrips: agent procedure, tooling, and per-month evidence. |
 
 The Git repositories are independent. `mostbet-core` owns its own npm workspaces and publishes packages consumed by other repositories; a published dependency is not a local workspace link or automatic synchronization.
 
@@ -36,6 +37,7 @@ The Git repositories are independent. `mostbet-core` owns its own npm workspaces
 | `performance-load-tests` | k6 scenarios, load profiles, stress-machine run and CI scripts | SSR capacity limit, incident traffic replay, recovery and heap-setting runs on `web-stresstests` |
 | `performance-scripts` | Budget calculation and Grafana resources | Thresholds, PromQL, RUM/synthetic comparison, reports, dashboards, alert rules |
 | `sitespeed-lcp-export` | Monthly performance exports | Google Sheets layout/writes, Sitespeed LCP export, Catchpoint submit/collect/aggregate flows |
+| `wpt-full-load-report` | Monthly visual Full Load procedure, capture and Sheet tooling, run evidence | WebPageTest Full Load tab values, filmstrip frame review, the monthly WPT Visual Complete report |
 
 When a task spans domains, the primary repository is the one whose file or contract must change; downstream consumers stay secondary until evidence shows they need edits.
 
@@ -357,7 +359,7 @@ Three Python CLI flows:
 2. `wpt-export`: submit, collect, aggregate, and export Catchpoint WebPageTest results to Google Sheets.
 3. `performance-degradation-report`: read both sources back from the sheet and publish month-over-month degradations to Confluence.
 
-Monthly WebPageTest visual Full Load labels for the Performance Metrics Sheet live in `~/Developer/Personal/wpt-full-load-lab` with its own `AGENTS.md` and project skill; they stay out of this repository until the user asks for integration.
+Monthly WebPageTest visual Full Load values for the Performance Metrics Sheet come from `wpt-full-load-report`, with its own `AGENTS.md` and project skill; they stay out of this repository until the user asks for integration.
 
 Stack: Python; Click, requests, gspread, python-dotenv; setuptools/pip editable installation; Pytest; Make targets; GitLab CI scheduled/manual export jobs.
 
