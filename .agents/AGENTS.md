@@ -47,6 +47,7 @@
 ## Files
 
 - Edit source, configuration, instructions, skills, and prose with the agent's native editing tool (Codex `apply_patch`; Claude, OpenCode, Pi `edit` or `write`), one reviewable diff at a time. Programmatic writes (scripts, `sed -i`, `perl -pi`, redirection, heredocs) are for binary artifacts, machine-owned outputs, or a structural codemod across many files: state the reason first, keep it scoped, inspect the result.
+- Git carries source, configuration, instructions, and text records. Bulk binary payloads (captured frames, screenshots, recordings, dumps, archives, datasets) stay local under `.gitignore`, even when a project calls them durable deliverables: commit only the few files a decision or a test reads, and before the first push of a repository report its tracked file count and size by type (user, 2026-12-10).
 - Durable records (password-manager notes and fields, code and config comments, READMEs) hold only what stays true for the record's lifetime: what the thing is and what it is for. Volatile details (addresses, dates, current status, consumers and where they read it, variable names) stay in the sources that track them (user, 2026-11-24).
 - Delete files and directories with `trash <path>` when the machine running the command has it (`command -v trash`); otherwise `rm`. Secret files and task-owned files under the temporary directory go through `rm`.
 - Agent shells run zsh: an unquoted `$var` stays one argument (split with `${=var}` or `set --`), and `echo` expands backslash escapes (print data with `printf '%s\n'` or `jq`).
