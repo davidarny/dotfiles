@@ -6,6 +6,7 @@
 - Before non-trivial work, define verifiable success criteria (a reproducing test, a command, an observable result) and iterate until they pass.
 - Stay scoped: flag adjacent issues instead of fixing them silently, record side findings separately, and change the task's purpose only on the user's explicit request.
 - One chat carries one tracker task. When the user approves work that belongs to another task (a different Jira key, branch, and MR), start it in its own thread with a self-contained brief (T3: `t3_thread_launch`), or offer that where no such tool exists, and keep only its link here.
+- A thread that carries a tracker task is titled like the task's Jira page without the trailing ` - Jira`: `[<KEY>] <summary>` with the summary verbatim (`[MST-223256] APEX UZ: Web Vitals реальных пользователей (RUM) по образцу Моста`). Set it at launch (`t3_thread_launch` `title`), and rename the current thread once it gets its task (`t3_thread_update`) (user, 2026-12-11).
 - Remove imports, variables, functions, and files your change left unused; report pre-existing dead code instead of removing it.
 - Ask one sharp question only when ambiguity is real; otherwise take a sane default and state it.
 - Keep the task's explicit numbers and formulas; when runtime values differ, keep the requested values and report the discrepancy.
