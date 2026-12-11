@@ -1,0 +1,51 @@
+#!/usr/bin/env zsh
+# Forward new incoming Rocket.Chat direct messages to the T3 webhook of the thread that owns the conversation.
+# Watch list: one "<roomId><TAB><username><TAB><webhookUrl>" line per conversation in $state/watch.tsv.
+set -uo pipefail
+path=(/opt/homebrew/bin $path) # launchd starts without Homebrew on PATH; jq lives there
+
+env_file="${XDG_CONFIG_HOME:-$HOME/.config}/mcp/mcp-secrets.env"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/rocketchat-dm-watch"
+watch="$state/watch.tsv"
+server="${ROCKETCHAT_SERVER_URL:-https://rocket.secretchat.net}"
+interval="${ROCKETCHAT_DM_WATCH_INTERVAL:-10}"
+
+if [[ ! -f "$env_file" ]]; then
+  echo "rocketchat-dm-watch: $env_file is missing; run just mcp-secrets" >&2
+  exit 1
+fi
+source "$env_file"
+mkdir -p "$state" && chmod 700 "$state"
+
+history() {
+  curl --silent --show-error --fail --max-time 15 --get \
+    -H @<(printf 'X-Auth-Token: %s\nX-User-Id: %s\n' "$ROCKETCHAT_AUTH_TOKEN" "$ROCKETCHAT_USER_ID") \
+    --data-urlencode "roomId=$1" --data-urlencode "oldest=$2" --data-urlencode "count=50" \
+    "$server/api/v1/im.history"
+}
+
+check_room() {
+  local room="$1" user="$2" hook="$3" since_file="$state/$1.since" since reply newest payload
+  [[ -f "$since_file" ]] || date -u '+%Y-%m-%dT%H:%M:%S.000Z' >"$since_file"
+  since="$(<"$since_file")"
+  reply="$(history "$room" "$since")" || return 0
+  newest="$(jq -r '[.messages[].ts] | max // empty' <<<"$reply")"
+  [[ -n "$newest" ]] || return 0
+  # Oldest first; own and system messages only move the cursor.
+  for payload in ${(f)"$(jq -c --arg me "$ROCKETCHAT_USER_ID" --arg room "$room" --arg user "$user" \
+    '.messages | sort_by(.ts)[] | select(.u._id != $me and .t == null)
+     | {id: ._id, roomId: $room, username: $user, ts, text: .msg}' <<<"$reply")"}; do
+    curl --silent --show-error --fail --max-time 15 -o /dev/null \
+      -H 'Content-Type: application/json' --data "$payload" "$hook" || return 0
+  done
+  print -r -- "$newest" >"$since_file"
+}
+
+while true; do
+  if [[ -f "$watch" ]]; then
+    while IFS=$'\t' read -r room user hook; do
+      [[ -n "$room" && "$room" != \#* && -n "$hook" ]] && check_room "$room" "$user" "$hook"
+    done <"$watch"
+  fi
+  sleep "$interval"
+done
