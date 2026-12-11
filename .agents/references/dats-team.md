@@ -61,6 +61,7 @@ From the user's diagram (2026-10-14); other projects and issue types may differ.
 
 ## Time tracking
 
+- Log the agent's active effort on a task when its work ends (the move to `Ревью`, `Закрыта`, or `Отмена`), in the same turn and without a separate request (user, 2026-12-11).
 - Distribute logged time from the current date forward across Monday–Friday only, at most 6 hours per working day across all issues, counting existing entries, in the user's Jira timezone. Another period or limit needs an explicit instruction.
 - Book recorded active effort or the agreed realistic estimate, minus time already logged for the same work; preserve existing entries and keep estimates distinct from measured time.
 - Take each date's weekday from `date -j -f '%Y-%m-%d' <date> '+%A'`, never from memory, and query `worklogDate` over the whole candidate range before writing.
