@@ -107,7 +107,7 @@ bun-sync:
 skills-sync:
     @bun ./bin/skills-sync.ts .agents/skills.json
 
-# Verify shell config, Brewfile dependencies, generated MCP configs, bin/ scripts, and whitespace
+# Verify shell config, Brewfile dependencies, generated MCP configs, scripts, and whitespace
 [group('check')]
 check:
     @just _check-shell
@@ -116,6 +116,7 @@ check:
     @bun install --cwd bin/typecheck --frozen-lockfile --silent
     @bin/typecheck/node_modules/.bin/tsc -p bin/typecheck
     @bun test ./bin
+    @python3 -B .agents/skills/cross-review/scripts/test_reviewers.py
     @git diff --check
     @echo "✓ Checks passed"
 

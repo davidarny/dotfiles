@@ -5,7 +5,7 @@ description: Use to prepare, create, or correct a Dats.Team GitLab merge request
 
 # Dats.Team MR creation
 
-For MR preparation, description correction, or publication from a repository under `~/Developer/Dats.Team` on `gitlab.dats.tech`. Read the nearest repository instructions and, when present, `.claude/commands/create-mr.md`; follow `$glab-mr` for GitLab operations.
+For MR preparation, description correction, or publication from a repository under `~/Developer/Dats.Team` on `gitlab.dats.tech`. Read the nearest repository instructions and its MR creation guide wherever the project keeps it, including `.claude/commands/create-mr.md` when present. Follow `glab-mr` for GitLab operations.
 
 ## Scope and mode
 

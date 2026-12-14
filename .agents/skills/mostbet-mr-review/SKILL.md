@@ -12,7 +12,7 @@ Keep candidate findings private, try to disprove them before publication, and fi
 - **Full MR review:** complete Jira and artifact dossier, then finding discovery across the whole diff.
 - **Targeted discussion follow-up:** the same bar applied only to the requested discussions at the current MR head, with only the requirements, history, source, callers, and artifacts needed to judge those claims. Read every requested discussion and reply, including fixed, superseded, and rejected claims. Unrelated findings stay outside the ledger and action scope; never expand into a full review.
 - **Comment rewrite:** restate the user's own existing comments in this format. Replace each note's body in place with `PUT /projects/:id/merge_requests/:iid/notes/:note_id`, one note per thread; a reply under the original leaves the old wording standing. A comment the user wrote is a claim to prove, not evidence.
-- **Read-only reviewer pass:** another agent's brief (a sol-loop reviewer) on a base-to-working-tree diff. Apply sections 1–4 to the brief's base, intent, and Jira key, run the review passes solo, and answer in the brief's format and severity scale; skip the Sol perspective, delegation, comment format, publication, fixes, approvals, and MR-only steps (MR IID, head SHA, discussions, freshness).
+- **Delegated reviewer pass:** apply sections 1–4 to the snapshot, intent and Jira context in the parent's brief. Run the relevant passes yourself. Reproduce suspected defects and use isolated experiments where needed. Return evidence and suggested fixes in the requested format and severity scale. Leave MR actions, drafting, publication and changes to the submitted branch to the parent.
 
 Sections 2–6 describe the full review; a follow-up applies each step to the selected claims only, and a rewrite validates each restated claim the same way.
 
@@ -27,24 +27,26 @@ Classify each claim independently. Challenging comments calls for counterevidenc
 - Publish only `valid` new findings. In requested replies, explain rejected claims with counterevidence and inconclusive claims with the missing evidence.
 - Comments in Russian; paths, identifiers, code, and commands in English.
 - Audit a scope constraint the user states ("tests only, selectors on components are allowed") against every file outside its primary area and give the verdict in the report even when the diff honors it.
-- Publication authority per the shared Dats.Team rules: a review request includes publishing validated inline findings within scope and reporting direct links; honor explicit draft, local-only, read-only, or report-only limits; review alone authorizes no branch edits, approvals, or merging.
+- Follow the shared Dats.Team publication rules and any explicit limits on changes or publication. The parent publishes validated inline findings within scope and reports direct links. Review alone authorizes no branch edits, approvals or merging.
 
-## Delegate at the reviewer's level
+## Independent review
 
-Delegate a full review or an independent judgment pass only to a subagent with the same model and reasoning effort as the parent (set both explicitly when the tool permits) or a verified comparable level; otherwise run the pass in the parent. Lower-capability subagents get bounded mechanical work with checkable output (listing changed files, extracting issue fields, collecting CI results); verify it before use. Requirement interpretation, classification, discussion resolution, approval, and publication stay with the parent or a comparable reviewer.
+For code review, run [cross-review](../cross-review/SKILL.md) with the [Dats.Team review rules](../dats-team-review/SKILL.md) once on the pinned scope after collecting the task context. Reuse an existing round for that snapshot. The parent verifies every candidate and owns classification, discussion resolution, approval and publication. Verify mechanical work such as file lists, issue fields and CI results before use.
+
+For another author's MR the parent coordinates the review. Give the reviewers the full source tracing in section 2 and finding discovery in section 3, including every changed hunk and both review perspectives. The parent goes from the dossier to the validation gate for returned candidates, without a separate discovery pass. Keep targeted follow-ups scoped to the requested claims.
 
 ## 1. Pin the review target
 
 A remote-only brief («только удалённо», «только через glab api») limits local work, not publication: it replaces steps 1–2 with API reads. Pin base and head from the MR `versions` endpoint, read each file at the head SHA through `repository/files/<path>/raw?ref=<sha>` (instruction files included), and take test evidence from existing CI jobs. Under HTTP 429, request known files, a narrow `tree?path=`, or `search?scope=blobs`, wait 30–60 s, and repeat the same request. Word runtime, rendering, and design claims there as source-level.
 
-1. Resolve the MR IID, project, source and target branches, base SHA, and head SHA. Fetch current refs and record the immutable comparison:
+1. Resolve the MR IID, author, project, source and target branches, base SHA, and head SHA. Fetch current refs and record the immutable comparison:
 
    ```bash
    git diff <merge-base>...<head-sha>
    git log <merge-base>..<head-sha> --oneline
    ```
 
-2. Reuse a suitable checkout read-only. If another agent is editing it, read the pinned diff and source through immutable Git blobs, revalidate each finding against the latest head before publication, and run checks only when the checkout matches that head and stays stable; use an isolated clean worktree when checks need isolation and the user's limits permit it, otherwise wait. Preserve the other agent's checkout and changes.
+2. Use a stable checkout matching the reviewed head. If another agent is editing it, inspect the pinned diff and source through immutable Git blobs. Run checks in an isolated copy when needed and permitted. Preserve the other agent's checkout and changes. Revalidate each finding against the latest head before publication.
 3. From the repository root through each changed file's directory, read the applicable instruction files and referenced guides by the current agent's discovery precedence, without combining mutually exclusive fallback files. Build the project-rule checklist before judging correctness.
 4. If a required guide cannot be read or a conflict cannot be resolved by precedence and task context, stop only the affected area and report the exact issue. If the head SHA changes, discard stale anchors and revalidate the checklist and every surviving finding.
 

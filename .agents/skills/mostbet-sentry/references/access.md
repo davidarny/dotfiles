@@ -2,7 +2,7 @@
 
 ## MCP
 
-The `sentry` server (`mcp/servers.toml` in dotfiles) is registered for Claude and Codex only. Pass `organizationSlug: sentry` and `regionUrl: https://sentry2.dats.tech` on every call, and the project slug `mostbet-next` where a tool takes one.
+Check the current session for `sentry` using the shared MCP availability rules. Pass `organizationSlug: sentry` and `regionUrl: https://sentry2.dats.tech` on every call, and the project slug `mostbet-next` where a tool takes one.
 
 | Need | Call |
 |---|---|

@@ -23,7 +23,7 @@ Investigation, reporting, finishing a task, creating an MR, or showing a draft d
 2. Check the latest comments for an identical result before posting. Inspect linked tasks, MRs, dashboards, or repository evidence when they support the claim.
 3. Complete safe in-scope checks before drafting. State verified facts as facts, mark material hypotheses and unknowns, and match wording to the decision state (proposal, local implementation, published MR, deployed, or verified after deployment).
 4. Verify Jira link type and direction from the current issue's side before describing a dependency.
-5. Before publishing measurements, have one read-only Sol (started as in `$sol-loop` step 2) recheck every number and its method: the brief carries the draft and, per number, the command, its raw output, units, and cache and filter state. Fix or drop what it disproves. Skip when the user asked to work without subagents.
+5. Before publishing measurements, run one [Dats.Team review](../dats-team-review/SKILL.md) of the numbers and methods, unless the user ruled out subagents. Give each reviewer the draft and, for each number, the command, output stripped of sensitive data, units, cache state and filters. Collect the required verdicts, verify objections and correct or drop disproved claims.
 
 ## Body
 

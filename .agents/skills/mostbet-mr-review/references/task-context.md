@@ -43,7 +43,7 @@ Pipeline evidence that affects a finding: `$glab-ci`; a specific job's log or ar
 
 ### Repository
 
-Applicable `AGENTS.md`, `CLAUDE.md`, `code-style/`, and ownership docs; spec files, ADRs, schemas, API contracts; existing implementation, callers, callees, equivalent flows; tests, snapshots, fixtures, mocks, Storybook stories, e2e scenarios; feature flags, defaults, environment configuration, manifests, deployment contracts; history or blame only when it explains an otherwise unclear invariant.
+Read the applicable repository and subtree instructions, `code-style/`, ownership docs, specs, ADRs, schemas and API contracts. Inspect the implementation, callers, callees, equivalent flows, tests, snapshots, fixtures, mocks, Storybook stories and e2e scenarios. Check flags, defaults, environment configuration, manifests and deployment contracts. Use history or blame only to explain an otherwise unclear invariant.
 
 ### Committed fixtures and recordings
 

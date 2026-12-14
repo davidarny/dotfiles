@@ -18,9 +18,6 @@
     "codebase-design": {
       "source": "mattpocock/skills"
     },
-    "council": {
-      "source": "t3dotgg/tstack"
-    },
     "diagnosing-bugs": {
       "source": "mattpocock/skills"
     },
@@ -107,9 +104,6 @@
     },
     "skill-doctor": {
       "source": "warpdotdev/common-skills"
-    },
-    "sol-loop": {
-      "source": "t3dotgg/tstack"
     },
     "thermo-nuclear-code-quality-review": {
       "source": "cursor/plugins"

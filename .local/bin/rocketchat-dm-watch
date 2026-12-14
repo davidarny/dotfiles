@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# Forward new incoming Rocket.Chat direct messages to the T3 webhook of the thread that owns the conversation.
+# Forward incoming Rocket.Chat direct messages to the owning task's webhook.
 # People split one thought into several messages, so a burst goes out as one request once its author has been quiet.
 # Watch list: one "<roomId><TAB><username><TAB><webhookUrl>" line per conversation in $state/watch.tsv.
 set -uo pipefail
