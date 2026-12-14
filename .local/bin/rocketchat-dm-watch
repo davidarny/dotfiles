@@ -1,5 +1,6 @@
 #!/usr/bin/env zsh
 # Forward new incoming Rocket.Chat direct messages to the T3 webhook of the thread that owns the conversation.
+# People split one thought into several messages, so a burst goes out as one request once its author has been quiet.
 # Watch list: one "<roomId><TAB><username><TAB><webhookUrl>" line per conversation in $state/watch.tsv.
 set -uo pipefail
 path=(/opt/homebrew/bin $path) # launchd starts without Homebrew on PATH; jq lives there
@@ -9,6 +10,7 @@ state="${XDG_STATE_HOME:-$HOME/.local/state}/rocketchat-dm-watch"
 watch="$state/watch.tsv"
 server="${ROCKETCHAT_SERVER_URL:-https://rocket.secretchat.net}"
 interval="${ROCKETCHAT_DM_WATCH_INTERVAL:-10}"
+quiet="${ROCKETCHAT_DM_WATCH_QUIET:-120}" # seconds since the colleague's last message
 
 if [[ ! -f "$env_file" ]]; then
   echo "rocketchat-dm-watch: $env_file is missing; run just mcp-secrets" >&2
@@ -20,7 +22,7 @@ mkdir -p "$state" && chmod 700 "$state"
 history() {
   curl --silent --show-error --fail --max-time 15 --get \
     -H @<(printf 'X-Auth-Token: %s\nX-User-Id: %s\n' "$ROCKETCHAT_AUTH_TOKEN" "$ROCKETCHAT_USER_ID") \
-    --data-urlencode "roomId=$1" --data-urlencode "oldest=$2" --data-urlencode "count=50" \
+    --data-urlencode "roomId=$1" --data-urlencode "oldest=$2" --data-urlencode "count=200" \
     "$server/api/v1/im.history"
 }
 
@@ -31,13 +33,16 @@ check_room() {
   reply="$(history "$room" "$since")" || return 0
   newest="$(jq -r '[.messages[].ts] | max // empty' <<<"$reply")"
   [[ -n "$newest" ]] || return 0
-  # Oldest first; own and system messages only move the cursor.
-  for payload in ${(f)"$(jq -c --arg me "$ROCKETCHAT_USER_ID" --arg room "$room" --arg user "$user" \
-    '.messages | sort_by(.ts)[] | select(.u._id != $me and .t == null)
-     | {id: ._id, roomId: $room, username: $user, ts, text: .msg}' <<<"$reply")"}; do
+  # Own and system messages only move the cursor. The payload is the last message's, with the burst's texts joined.
+  payload="$(jq -c --arg me "$ROCKETCHAT_USER_ID" --arg room "$room" --arg user "$user" \
+    '[.messages[] | select(.u._id != $me and .t == null)] | sort_by(.ts) | select(length > 0)
+     | {id: last._id, roomId: $room, username: $user, ts: last.ts, text: (map(.msg) | join("\n"))}' <<<"$reply")"
+  if [[ -n "$payload" ]]; then
+    jq -e --argjson quiet "$quiet" 'now - (.ts | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) >= $quiet' \
+      <<<"$payload" >/dev/null || return 0
     curl --silent --show-error --fail --max-time 15 -o /dev/null \
       -H 'Content-Type: application/json' --data "$payload" "$hook" || return 0
-  done
+  fi
   print -r -- "$newest" >"$since_file"
 }
 
