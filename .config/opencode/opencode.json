@@ -19,6 +19,9 @@
     "fff": {
       "type": "local",
       "command": [
+        "/bin/sh",
+        "-c",
+        "exec \"$HOME/.local/bin/fff-worktrees\" \"$0\"",
         "/opt/homebrew/bin/fff-mcp"
       ],
       "environment": {

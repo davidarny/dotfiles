@@ -37,7 +37,8 @@ parallel_calls = true
 [fff]
 # Pi uses the @ff-labs/pi-fff extension instead.
 agents = ["claude", "codex", "opencode"]
-command = "/opt/homebrew/bin/fff-mcp"
+command = "/bin/sh"
+args = ["-c", 'exec "$HOME/.local/bin/fff-worktrees" "$0"', "/opt/homebrew/bin/fff-mcp"]
 env = { FFF_MCP_IDLE_TIMEOUT_SECS = "0" }
 always_load = true
 parallel_calls = true

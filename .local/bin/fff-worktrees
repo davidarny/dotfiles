@@ -1,0 +1,7 @@
+#!/bin/zsh -f
+# Start Bun outside the searched project so its mise and bunfig settings cannot affect MCP.
+project=$PWD
+cd "${0:A:h:h:h}/bin" || exit 1
+path=(~/.local/share/mise/shims ~/.bun/bin $path)
+command -v bun >/dev/null 2>&1 && command -v "$1" >/dev/null 2>&1 || exit 1
+exec bun --no-env-file fff-mcp.ts "$1" "$project"

@@ -39,7 +39,7 @@ The repo is private, and secrets still stay out of it because git history outliv
 The justfile orchestrates; logic lives in TypeScript scripts run by Bun, with no dependencies.
 
 - Use Bun APIs (`$`, `Bun.file`, `Bun.write`, `Bun.which`, `Bun.TOML`, `Bun.argv`, `Bun.env`); use `node:fs` only where Bun has no equivalent: symlinks, directories, permissions (`Bun.write` cannot set a file mode), and FIFOs.
-- Each script has a `main()` started through `runMain`, which prints a thrown error as one `✗` line. Two scripts report errors on stderr instead, because their stdout is data: `dotenv-export.ts` feeds the zsh `dotenv` function, and `agent-recall.ts` feeds the model.
+- Each script has a `main()` started through `runMain`, which prints a thrown error as one `✗` line. Scripts whose stdout carries data report errors on stderr instead: `dotenv-export.ts` feeds the zsh `dotenv` function, `agent-recall.ts` feeds the model, and `fff-mcp.ts` speaks JSON-RPC.
 - Print through `bin/lib/log.ts`, which uses the terminal's ANSI theme colors.
 - Share helpers through `bin/lib/`. Module constants are UPPER_CASE, and every function and interface has TSDoc.
 - Name every type: declare object shapes as interfaces and tuple or function shapes as type aliases, each with TSDoc, and refer to them by name. No inline `{ ... }`, `[...]`, or `(...) => ...` type literals in annotations, generics, or assertions.

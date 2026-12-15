@@ -10,7 +10,12 @@
   },
   "fff": {
     "type": "stdio",
-    "command": "/opt/homebrew/bin/fff-mcp",
+    "command": "/bin/sh",
+    "args": [
+      "-c",
+      "exec \"$HOME/.local/bin/fff-worktrees\" \"$0\"",
+      "/opt/homebrew/bin/fff-mcp"
+    ],
     "env": {
       "FFF_MCP_IDLE_TIMEOUT_SECS": "0"
     },
