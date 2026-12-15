@@ -65,22 +65,6 @@ No `node_modules` symlink: in the modern layout tools find the main checkout's d
 
 When selecting Jest tests manually, put the path before `--testPathIgnorePatterns` and confirm with `--listTests` before a long run.
 
-## Set up CodeGraph
-
-Each worktree is its own CodeGraph project (shared code-navigation rule). Before the first request:
-
-```bash
-git rev-parse --show-toplevel
-codegraph status <worktree-root>
-```
-
-On a stale, borrowed, or different-worktree warning, run from the worktree, verify, and retry with the verified root as `projectPath`:
-
-```bash
-codegraph init -i
-codegraph status <worktree-root>
-```
-
 ## Commit from a task worktree
 
 Before the first commit, verify the branch and that Husky is installed:
