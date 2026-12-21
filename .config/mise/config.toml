@@ -2,10 +2,10 @@
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-bun = "1.4.5"
-go = "1.27.4"
+bun = "1.5.0"
+go = "1.27.5"
 java = "27.0.1"
-node = "26.14.0"
+node = "26.15.1"
 rust = "1.100.1"
 yarn = "latest"
 zig = "0.17.1"
