@@ -31,7 +31,7 @@ Write the body by `$writing-for-humans`: the outcome first, then the observation
 
 Content sets length and structure: a detailed investigation may use `h3. TL;DR`, a short result needs no summary heading, and a `For QA` handoff never gets one. Use `$show-me` when a comparison, sequence, or check/result view helps, in Jira wiki markup with columns chosen for the actual information; a supported list or table replaces an unsupported diagram or local HTML link.
 
-Screenshots follow the screenshot rule of the global communication rules. Upload each with `jira-attachment.py add <KEY> <file>` from `$jira-communication`, under the same process-scoped environment as its worklog script in [Dats.Team](../../references/dats-team.md), and embed it beside its claim as `!<name>.png|width=900!`. Name files by what they show: Jira lists them among the issue's attachments.
+Screenshots follow the screenshot rule of the global communication rules. Upload each with `jira-attachment.py add <KEY> <file>` from `$jira-communication`, under the same process-scoped environment as its worklog script in [Dats.Team Jira](../../references/dats-team-jira.md#time-tracking), and embed it beside its claim as `!<name>.png|width=900!`. Name files by what they show: Jira lists them among the issue's attachments.
 
 Keep published text self-contained. Link only reachable Jira issues, MRs, repository files, dashboards, or documentation. Local paths, hosts, ports, temporary artifacts, skill internals, secrets, cookies, tokens, and raw sensitive logs stay out. For QA goes through `$dats-team-for-qa`, which owns the body and publishes into the issue description.
 

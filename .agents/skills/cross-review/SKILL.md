@@ -31,12 +31,16 @@ A blocker breaks the intended case. A should identifies a real in-scope defect o
 ## Resolve and recheck
 
 - Verify each finding independently and merge duplicates, keeping reviewer attribution. Record fixes, declined items and counterevidence by ID. Favor a smaller change and recheck scope if fixes grow the diff materially.
-- For a request to review existing code, return validated findings through the project's reporting workflow and stop. Review alone grants no permission to change the submitted branch. For authorized implementation work, make the smallest correction, rerun the affected checks and repeat the compliance audit.
+- For a request to review existing code, return validated findings through the project's reporting workflow and stop. Review alone grants no permission to change the submitted branch. For authorized implementation work, make the smallest correction, rerun the affected checks and check the correction against the project rules.
 - Recheck changed behavior or an open blocker or should. Send the original brief, changes since review, and evidence for each resolution or disagreement. A returning reviewer checks the delta and open IDs. A replacement reviews the full current change. Ask for each old ID to be resolved or explained.
 - Budget three rounds total. Allow up to five for security, authentication, permissions, data loss, concurrency or an explicit request. Nits and purely editorial fixes need no new round.
 
 ## Finish
 
-Require APPROVE on the current behavior from every selected primary reviewer, with at least one such reviewer and no verified blocker or should outstanding from any source. Missing required verdicts, a stalled dispute or an exhausted budget leave the change unapproved. Hold the push, show the evidence on each side and state the decision or access needed. Continue independent work.
+Require APPROVE on the current behavior from every selected primary reviewer, with at least one such reviewer and no verified blocker or should outstanding from any source.
+
+A finding the parent disproved with evidence (a test, a run, the source or the requirement) goes back to its reviewer once with that evidence. If the reviewer repeats it without new evidence, record it as disproved: it stops holding the push, and a CHANGES verdict that rests only on such findings counts as approval (user, 2026-12-22). Show the user the evidence on each side in the report. A finding declined on judgment, without disproof, stays open.
+
+Missing required verdicts, any other stalled dispute or an exhausted budget with open findings leave the change unapproved. Hold the push, show the evidence on each side and state the decision or access needed. Continue independent work.
 
 After approval, publish only as authorized. Report the reviewers and rounds, what changed, significant declined findings, change in scope and publication result.

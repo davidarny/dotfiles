@@ -15,7 +15,7 @@ A branch built only to be deployed or measured, never reviewed, takes `<KEY>-mea
 
 Inspect the task base first:
 
-- `<repo-root>/.worktrees/<KEY>` only when that revision contains `scripts/setup-worktree.sh` and `.husky/post-checkout`, and its Jest and ESLint configs ignore in-repository worktree directories. MR !3919 adds setup and hook fixes; MR !3915 adds the Jest and ESLint exclusions. Their contents exist only once they are in the selected base.
+- `<repo-root>/.worktrees/<KEY>` only when that revision contains `scripts/setup-worktree.sh` and `.husky/post-checkout`, and its Jest and ESLint configs ignore in-repository worktree directories.
 - Otherwise the direct sibling `<repo-parent>/<repo-name>-<KEY>`, which keeps legacy Jest, ESLint, and pre-commit discovery out of the additional checkout.
 
 Create a new branch from the requested task base, normally `origin/master`, or attach the existing task branch, after inspecting `git worktree list`, the local branch, and its remote ref. Never overwrite or reuse another task's worktree.
