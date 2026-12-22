@@ -46,11 +46,10 @@ The patterns found most often in texts published on the user's behalf, each with
 - The dash goes where grammar needs it: between a noun subject and a noun predicate («Причина — гонка запросов»), between a condition and its result («Пришёл ответ — показываем блок»), before a summarizing word. A dash that only joins two thoughts becomes a period or a colon. The dash is «—» with spaces; a spaced hyphen in its place is a typo; a numeric range takes «–» without spaces (10–15 мс).
 - Quotes are «ёлочки»; code and identifiers keep their own quoting.
 - Parentheses hold short figures and units («(59 KB, 0 %)»); an explanation in words becomes its own sentence.
-- The dash and straight-quote rules of `$humanizer` and `$unslop` do not apply to Russian.
 
 ## English
 
-The same principles hold. `$humanizer` lists the patterns specific to English prose; follow it there.
+The same principles and reread checks hold. Also cut a trailing "-ing" phrase that adds no fact ("ensuring…", "highlighting…"), swap stock words such as "leverage", "seamless", and "crucial" for plain ones, and use straight quotes.
 
 ## Genres
 

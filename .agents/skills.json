@@ -54,9 +54,6 @@
     "hallmark": {
       "source": "nutlope/hallmark"
     },
-    "humanizer": {
-      "source": "blader/humanizer"
-    },
     "i-have-adhd": {
       "source": "ayghri/i-have-adhd"
     },
@@ -119,9 +116,6 @@
     },
     "untangle-codebase": {
       "source": "caldoai/skills"
-    },
-    "unslop": {
-      "source": "cursor/plugins"
     },
     "wait-what": {
       "source": "mattpocock/skills"
