@@ -26,7 +26,7 @@ Use the running agent's configuration sources, discovery rules and tool schemas.
 
 ## Shared skills
 
-- Remote skills are upstream-managed. Keep their contents and metadata intact. Customize only locally authored skills in their canonical `~/.agents/skills/<skill-name>/` directory. Put overrides for remote skills in shared instructions or local skills. Built-in and plugin-managed skills keep their vendor locations and updates.
+- Remote skills are upstream-managed. Keep their contents and metadata intact, with one exception: the model may start every installed skill on its own (user, 2026-12-22), so the dotfiles scripts turn off `disable-model-invocation` and allow implicit invocation in `agents/openai.yaml`. Keep both open. Install and update global skills through the `skills` shell function, since `npx skills` skips that step. Customize only locally authored skills in their canonical `~/.agents/skills/<skill-name>/` directory. Put overrides for remote skills in shared instructions or local skills. Built-in and plugin-managed skills keep their vendor locations and updates.
 - Removing an MCP server, tool, or skill removes every reference to it: the `mcp/servers.toml` entry, local skills and their `agents/openai.yaml`, shared instruction files, and generated harness configs and links; then run `just mcp-sync`, `just skills-sync`, and `just doctor`.
 - Create every skill in `~/.agents/skills/<skill-name>/` with `SKILL.md` and supporting files as the single source of truth; edit existing skills there.
 - `just skills-sync` links every skill into all four harnesses, and `just doctor` checks the links. Resolve a conflicting destination it reports instead of replacing it; keep no harness-specific copies.

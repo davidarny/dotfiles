@@ -16,7 +16,14 @@ import { healthProblems, hindsightApi, listAll, type MentalModel, type Operation
 import { canonicalJson, readJson } from "./lib/json";
 import { fail, ok, runMain, step, summary } from "./lib/log";
 import { DIRECTORY_LINKS, fromPortable, HOME, REPO, tilde } from "./lib/paths";
-import { CANONICAL_SKILLS_DIR, HARNESS_SKILL_DIRS, listLocalSkills, readSkills } from "./lib/skills";
+import {
+  CANONICAL_SKILLS_DIR,
+  HARNESS_SKILL_DIRS,
+  installedSkillDirs,
+  invocationProblem,
+  listLocalSkills,
+  readSkills,
+} from "./lib/skills";
 import { readToml } from "./lib/toml";
 import { findDrift, readSettings } from "./macos-defaults";
 
@@ -296,7 +303,8 @@ async function checkHindsight(): Promise<CheckResult> {
 /**
  * Every skill that the global instructions (`AGENTS.md` and its
  * `references/`) link, the manifest lists, or the repo authors has a
- * `SKILL.md` in the canonical directory and in all harnesses.
+ * `SKILL.md` in the canonical directory and in all harnesses, and the model may
+ * start every installed or authored skill on its own.
  */
 async function checkSkills(): Promise<CheckResult> {
   const referenced: string[] = [];
@@ -315,6 +323,10 @@ async function checkSkills(): Promise<CheckResult> {
         problems.push(`~/${dir}/${skill} is missing → run just skills-sync`);
       }
     }
+  }
+  for (const dir of [...(await installedSkillDirs()), ...local.map((skill) => join(REPO, ".agents/skills", skill))]) {
+    const problem = await invocationProblem(dir);
+    if (problem) problems.push(`${tilde(dir)}/${problem}`);
   }
 
   return { label: `${skills.length} skills in all harnesses`, problems };

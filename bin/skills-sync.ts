@@ -7,6 +7,7 @@
  *   upgrades them.
  * - Locally authored skills in the repo are linked into `~/.agents/skills`.
  * - Every skill gets a symlink in all four harness skill directories.
+ * - Every installed skill is opened to the model (see `skills-open.ts`).
  *
  * Usage: `bun skills-sync.ts <manifest>` (normally `.agents/skills.json`).
  */
@@ -16,7 +17,14 @@ import { dirname, join, resolve } from "node:path";
 import { isSymlink, link } from "./lib/fs";
 import { counted, fail, ok, runMain, step, summary } from "./lib/log";
 import { HOME, tilde } from "./lib/paths";
-import { CANONICAL_SKILLS_DIR, HARNESS_SKILL_DIRS, listLocalSkills, readSkills, type Skills } from "./lib/skills";
+import {
+  CANONICAL_SKILLS_DIR,
+  HARNESS_SKILL_DIRS,
+  listLocalSkills,
+  openInstalledSkills,
+  readSkills,
+  type Skills,
+} from "./lib/skills";
 
 /** Agents passed to `skills add --agent`. */
 const AGENTS = ["claude-code", "codex", "opencode", "pi"];
@@ -180,6 +188,7 @@ async function main(manifestPath: string | undefined): Promise<void> {
   const { installed: alreadyInstalled, missing } = await partitionInstalled(external);
   if (alreadyInstalled.length) ok(`${alreadyInstalled.length} already installed`, "update them with skills update");
   const { installed: newlyInstalled, failures } = await installMissing(missing);
+  for (const dir of await openInstalledSkills()) ok("Opened to the model", tilde(dir));
 
   step(`Local skills (${local.length})`);
   let linkFailures = 0;

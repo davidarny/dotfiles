@@ -17,20 +17,32 @@ function brew() {
   return $brew_status
 }
 
-# Auto-sync the global skills manifest after add/remove/update
+# After any skills command, sync the global manifest and open the installed skills
+# to the model. A failed command counts too: it can change some skills before it
+# stops. Both scripts do nothing when nothing changed, and they print to stderr so
+# that output such as `skills list --json` stays clean.
 function skills() {
-  local lock="$HOME/.agents/.skill-lock.json" before=''
+  local tool
+  # whence -p looks only at PATH; command -v would find this function.
+  for tool in skills bun; do
+    whence -p "$tool" >/dev/null || {
+      print -u2 "skills: $tool is not installed"
+      return 127
+    }
+  done
+
+  local lock="$HOME/.agents/.skill-lock.json" root=$(_dotfiles_root) before=''
+  local -i skills_status=0 sync_status=0
   [[ -f "$lock" ]] && before=$(<"$lock")
 
-  command skills "$@"
-  local skills_status=$?
+  command skills "$@" || skills_status=$?
 
-  if (( skills_status == 0 )) && [[ "$1" =~ ^(add|a|remove|rm|update|upgrade)$ ]]; then
-    local root=$(_dotfiles_root)
-    print -r -- "$before" | command bun "$root/bin/skills-dump.ts" "$lock" "$root/.agents/skills.json"
+  if [[ -f "$lock" ]]; then
+    print -r -- "$before" | command bun "$root/bin/skills-dump.ts" "$lock" "$root/.agents/skills.json" >&2 || sync_status=$?
   fi
+  command bun "$root/bin/skills-open.ts" >&2 || sync_status=$?
 
-  return $skills_status
+  return $(( skills_status ? skills_status : sync_status ))
 }
 
 # Parse dotenv data with Bun; never evaluate it as shell code.

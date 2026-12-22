@@ -165,7 +165,7 @@ upgrade-uv:
 # Upgrade external skills from their source repositories
 [group('upgrade')]
 upgrade-skills:
-    skills update --global --yes
+    skills update --global --yes; code=$?; bun ./bin/skills-open.ts && exit $code
 
 # Upgrade Pi packages and extensions
 [group('upgrade')]
