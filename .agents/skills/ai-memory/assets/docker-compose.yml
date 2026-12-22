@@ -1,6 +1,7 @@
 # Self-hosted Hindsight memory for coding agents on ai-memory.
 # Secrets live in .env next to this file (mode 600): HINDSIGHT_DB_PASSWORD, HINDSIGHT_API_KEY,
-# OPENROUTER_API_KEY.
+# ANTHROPIC_API_KEY.
+# The fallback LLM runs on the ChatGPT subscription through the Codex login in /root/.codex.
 name: hindsight
 
 services:
@@ -28,14 +29,13 @@ services:
         condition: service_healthy
     environment:
       HINDSIGHT_API_DATABASE_URL: postgresql://hindsight:${HINDSIGHT_DB_PASSWORD}@db:5432/hindsight
-      # Qwen3.6 35B-A3B matched gpt-5.6-luna in Hindsight's LLM benchmark (48.8 vs 50.0)
-      # at a fraction of the price; Gemini 3.1 Flash-Lite covers OpenRouter provider outages.
-      HINDSIGHT_API_LLM_PROVIDER: openrouter
-      HINDSIGHT_API_LLM_MODEL: qwen/qwen3.6-35b-a3b
-      HINDSIGHT_API_LLM_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
-      HINDSIGHT_API_LLM_1_PROVIDER: openrouter
-      HINDSIGHT_API_LLM_1_MODEL: google/gemini-3.1-flash-lite
-      HINDSIGHT_API_LLM_1_API_KEY: ${OPENROUTER_API_KEY}
+      # Haiku is paid by the monthly API credits of the Claude plan; Codex covers the
+      # rest of the month once they run out.
+      HINDSIGHT_API_LLM_PROVIDER: anthropic
+      HINDSIGHT_API_LLM_MODEL: claude-haiku-5-5
+      HINDSIGHT_API_LLM_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
+      HINDSIGHT_API_LLM_1_PROVIDER: openai-codex
+      HINDSIGHT_API_LLM_1_MODEL: gpt-6-luna
       HINDSIGHT_API_LLM_STRATEGY: '{"mode": "failover"}'
       HINDSIGHT_API_LLM_MAX_CONCURRENT: "4"
       # Models drift into other languages on English input.
@@ -44,26 +44,43 @@ services:
       HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_KEY:?set HINDSIGHT_API_KEY in .env}
       # Mental models refresh after consolidation; cap it to once an hour per model.
       HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS: "3600"
-      # Reflect and mental model refreshes: without an explicit output limit the provider's
-      # default cuts Qwen's answer off (OutputTooLongError), and a refresh with retries
-      # needs more than the default five minutes. Hindsight caps each search turn of the
-      # reflect loop on its own, and Qwen's reasoning tokens alone overran that cap.
+      # Reflect and mental model refreshes: an explicit output limit keeps the provider's
+      # default from cutting long answers off, and a refresh with retries needs more than
+      # the default five minutes.
       HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS: "32000"
       HINDSIGHT_API_REFLECT_WALL_TIMEOUT: "900"
-      HINDSIGHT_API_REFLECT_LLM_EXTRA_BODY: '{"reasoning": {"enabled": false}}'
       # The tools the MCP endpoint registers, for every bank: what agents use day to day.
       # Each tool's schema costs context in every agent session; banks, mental models,
       # documents, and operations are managed through the REST API.
       HINDSIGHT_API_MCP_ENABLED_TOOLS: recall,retain,sync_retain,reflect,list_memories,get_memory,update_memory,invalidate_memory,list_tags,get_operation
-      # The local CPU reranker took 40+ s per recall on this VPS; Cohere v3.5 matches
-      # its quality in Hindsight's reranker benchmark.
-      HINDSIGHT_API_RERANKER_PROVIDER: openrouter
-      HINDSIGHT_API_RERANKER_OPENROUTER_MODEL: cohere/rerank-v3.5
-      HINDSIGHT_API_RERANKER_OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in .env}
+      # Haiku reranks through the `reranker` service: local models are too slow on this
+      # VPS. No retries and a short timeout keep a recall within the prompt hook's
+      # 8 seconds; a failure falls back to the fused search order (rrf).
+      HINDSIGHT_API_RERANKER_PROVIDER: cohere
+      HINDSIGHT_API_RERANKER_COHERE_BASE_URL: http://reranker:8000/rerank
+      HINDSIGHT_API_RERANKER_COHERE_MODEL: claude-haiku-5-5
+      HINDSIGHT_API_RERANKER_COHERE_API_KEY: unused
+      HINDSIGHT_API_RERANKER_COHERE_TIMEOUT: "5"
+      HINDSIGHT_API_RERANKER_MAX_RETRIES: "0"
+      HINDSIGHT_API_RERANKER_1_PROVIDER: rrf
       HINDSIGHT_API_WORKER_ID: ai-memory
+    volumes:
+      # Must be owned by UID 1000: Hindsight rewrites auth.json when it refreshes the token.
+      - /root/.codex:/home/hindsight/.codex
     ports:
       - "127.0.0.1:8888:8888"
     networks: [internal, web]
+
+  reranker:
+    image: python:3.14-alpine
+    restart: unless-stopped
+    init: true
+    command: [python, /app/reranker.py]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    volumes:
+      - ./reranker.py:/app/reranker.py:ro
+    networks: [internal]
 
   # Web UI for banks, memories, entities, operations and mental models. It talks to the
   # API with the API key, and its login form asks for that same key: the UI grants
