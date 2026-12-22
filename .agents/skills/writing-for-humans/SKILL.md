@@ -20,10 +20,12 @@ Done when the first sentence carries the point, no line trips a reread check, an
 
 ## Reread checks
 
-The patterns found most often in texts published on the user's behalf, each with its fix:
+Patterns to catch, each with its fix:
 
 - A line that opens with a bold label followed by a colon or a dash (`*Контекст:*`, `**Итог:**`, `**Секреты** — …`) becomes a heading or a plain sentence.
 - A sentence that does not fit one breath, usually past 25 words, splits into two or three.
+- A shortened sentence keeps the source's certainty, conditions, and scope: «мог упасть» stays «мог упасть», «только на раннерах с 4 ГБ» stays.
+- One thing under several names («стенд», «окружение», «сервер») keeps one name through the whole text.
 - Канцелярит becomes the plain verb: «в рамках задачи» → «в задаче», «является» → a dash or a real verb, «осуществить проверку» → «проверить», «данный» → «этот», «было принято решение» → «решили», «провели анализ» → «проанализировали».
 - A spaced hyphen standing for a dash, or a dash that only joins two thoughts, gets fixed by the Russian rules below.
 - Staging goes: a contrast with a claim nobody made («не просто X, а Y»), a pointer such as «важно отметить», a closing line that repeats the text.
