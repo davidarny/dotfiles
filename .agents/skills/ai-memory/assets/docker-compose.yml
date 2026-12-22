@@ -63,6 +63,9 @@ services:
       HINDSIGHT_API_RERANKER_COHERE_TIMEOUT: "5"
       HINDSIGHT_API_RERANKER_MAX_RETRIES: "0"
       HINDSIGHT_API_RERANKER_1_PROVIDER: rrf
+      # Live sessions are unused here, and in 1.4.0 their retention sweep crashes the
+      # maintenance loop (hindsightai/hindsight#7781).
+      HINDSIGHT_API_ENABLE_SESSIONS: "false"
       HINDSIGHT_API_WORKER_ID: ai-memory
     volumes:
       # Must be owned by UID 1000: Hindsight rewrites auth.json when it refreshes the token.
