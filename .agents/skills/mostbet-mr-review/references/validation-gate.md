@@ -49,7 +49,7 @@ The behavior must be introduced, changed, or newly exposed by the reviewed diff,
 
 For QA reports from a mobile WebView, verify the deployed revision and compare the exact reported URL through base and head. Trace the resulting URL through the tested mobile build's navigation and deep-link handlers using accessible repository sources; a missing local checkout is only a discovery gap. Attribute each reported symptom separately, and finish the producer-to-consumer check or name the actual external blocker before answering whether the MR caused it.
 
-A failed CI job counts against the diff only after its trace is matched against the known CI flakes (`mostbet` skill, `references/e2e-local.md`) and compared with the same job at the base; an expired artifact or a known flake bounds the evidence rather than proving a defect.
+A failed CI job counts against the diff only after its trace is compared with the same job at the base and in recent pipelines of unrelated MRs; an expired artifact or a failure that also occurs there bounds the evidence rather than proving a defect.
 
 Reject unrelated pre-existing defects, broad redesign opportunities, cleanup outside the changed contract, and problems already fixed in the current head.
 
