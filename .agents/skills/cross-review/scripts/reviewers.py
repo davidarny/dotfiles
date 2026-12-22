@@ -8,7 +8,8 @@ import subprocess
 
 
 # The provider here is the CodexBar usage source, independent of the agent host.
-TARGETS = {"codex": ("astra", "sol"), "claude": ("fable", "opus")}
+# Each pair is (preferred, fallback); None means the provider has no fallback.
+TARGETS = {"codex": ("astra", "sol"), "claude": ("opus", None)}
 
 
 def read_usage(provider, account=None):
@@ -73,7 +74,7 @@ def choose(available, usage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    models = [model for pair in TARGETS.values() for model in pair]
+    models = [model for pair in TARGETS.values() for model in pair if model]
     parser.add_argument("available", nargs="*", help=f"Available xhigh families: {', '.join(models)}")
     parser.add_argument("--claude-account", help="Claude token account label in CodexBar")
     args = parser.parse_args()
@@ -83,7 +84,7 @@ def main():
     usage = {}
     if "astra" in args.available:
         usage["codex"] = read_usage("codex")
-    if "fable" in args.available:
+    if "opus" in args.available:
         usage["claude"] = read_usage("claude", args.claude_account)
     print(json.dumps(choose(args.available, usage)))
 

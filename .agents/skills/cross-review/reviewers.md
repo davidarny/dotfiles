@@ -6,8 +6,8 @@ Use this procedure for each round of cross-review, council and independent proje
 
 Include both OpenAI and Claude wherever possible, regardless of the model in the chat. A Codex-only environment runs a separate OpenAI reviewer, even on the same model. A Claude-only environment runs a separate Claude reviewer. The parent never reviews in place of a delegate.
 
-1. Apply the target project's review rules to this round. Inspect the host's authorized delegation routes. Search the full model catalog if the default list is partial. For each of Astra, Sol, Fable and Opus, resolve the latest standard release that supports **extra high** reasoning (`xhigh`). Compare numeric versions and deduplicate accounts, aliases and gateways.
-2. From this file's directory run `python3 scripts/reviewers.py astra sol fable opus`, passing **only** the available families. For example, use `python3 scripts/reviewers.py astra sol` for Codex alone. Use CodexBar's active Codex account. For Claude, use the active account or select a configured token account with `--claude-account <label>`.
+1. Apply the target project's review rules to this round. Inspect the host's authorized delegation routes. Search the full model catalog if the default list is partial. For each of Astra, Sol and Opus, resolve the latest standard release that supports **extra high** reasoning (`xhigh`). Compare numeric versions and deduplicate accounts, aliases and gateways.
+2. From this file's directory run `python3 scripts/reviewers.py astra sol opus`, passing **only** the available families. For example, use `python3 scripts/reviewers.py astra sol` for Codex alone. Use CodexBar's active Codex account. For Claude, use the active account or select a configured token account with `--claude-account <label>`.
 3. Launch every model in `primary` at `xhigh`. Set the resolved ID and the host's documented option for that exact effort. Verify the effective model and effort. A route that silently lowers effort cannot satisfy the request.
 
 The helper reads `codexbar usage` independently for each available preferred model. `remainingPercent` shows the smallest remaining share across applicable shared and model-specific windows. Keep raw account data private.
@@ -15,9 +15,9 @@ The helper reads `codexbar usage` independently for each available preferred mod
 | Vendor | At least 10% left or unknown | Below 10% or preferred model unavailable |
 | --- | --- | --- |
 | OpenAI | Astra | Sol |
-| Anthropic | Fable | Opus |
+| Anthropic | Opus | Opus if below 10%; no fallback |
 
-Treat a missing CLI, unverified account or unusable reading as unknown. If only one model is available for a vendor, try it even with a low remaining quota. If a provider rejects the preferred model for quota, try its fallback once. Keep the other review running. Exclude a vendor only when all its eligible routes are confirmed unavailable, for example due to exhausted quota or missing access. Report the reason and keep its unresolved findings open. An empty primary list leaves the review incomplete.
+Treat a missing CLI, unverified account or unusable reading as unknown. If only one model is available for a vendor, try it even with a low remaining quota. If a provider rejects the preferred model for quota, try its fallback once, if it has one. Keep the other review running. Exclude a vendor only when all its eligible routes are confirmed unavailable, for example due to exhausted quota or missing access. Report the reason and keep its unresolved findings open. An empty primary list leaves the review incomplete.
 
 ## Run the round
 

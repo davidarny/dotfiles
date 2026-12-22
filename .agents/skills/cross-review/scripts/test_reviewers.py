@@ -8,7 +8,7 @@ from unittest.mock import patch
 from reviewers import choose, read_usage
 
 
-ALL_MODELS = ["astra", "sol", "fable", "opus"]
+ALL_MODELS = ["astra", "sol", "opus"]
 
 
 class ReviewerTests(unittest.TestCase):
@@ -20,10 +20,8 @@ class ReviewerTests(unittest.TestCase):
 
     def test_selects_both_families_independently(self):
         for codex, claude, expected in [
-            (90, 90, ["astra", "fable"]),
-            (90, 91, ["astra", "opus"]),
-            (91, 90, ["sol", "fable"]),
-            (91, 91, ["sol", "opus"]),
+            (90, 100, ["astra", "opus"]),
+            (91, 90, ["sol", "opus"]),
         ]:
             usage = {
                 "codex": {"secondary": {"usedPercent": codex}},
@@ -31,12 +29,12 @@ class ReviewerTests(unittest.TestCase):
             }
             result = choose(ALL_MODELS, usage)
             self.assertEqual(result["primary"], expected)
+            self.assertEqual(result["remainingPercent"], {"astra": 100 - codex, "opus": 100 - claude})
             self.assertEqual(result["effort"], "xhigh")
 
     def test_only_available_models_run_once(self):
         for available, expected in [
             (["astra", "sol"], ["astra"]),
-            (["fable", "opus"], ["fable"]),
             (["sol", "opus"], ["sol", "opus"]),
             (["astra", "astra"], ["astra"]),
             ([], []),
@@ -52,43 +50,43 @@ class ReviewerTests(unittest.TestCase):
 
     def test_low_quota_without_an_alternative_still_gets_a_review(self):
         usage = {"secondary": {"usedPercent": 96}}
-        for provider, model in [("codex", "astra"), ("claude", "fable")]:
+        for provider, model in [("codex", "astra"), ("claude", "opus")]:
             with self.subTest(model=model):
                 result = choose([model], {provider: usage})
                 self.assertEqual(result["primary"], [model])
 
-    def test_fable_only_tighter_than_shared_limit(self):
+    def test_astra_only_tighter_than_shared_limit(self):
         usage = {
             "secondary": {"usedPercent": 57},
             "extraRateWindows": [
-                {"id": "claude-weekly-scoped-fable", "window": {"usedPercent": 96}},
+                {"id": "codex-weekly-scoped-astra", "window": {"usedPercent": 96}},
             ],
         }
-        result = choose(ALL_MODELS, {"claude": usage})
-        self.assertEqual(result["primary"], ["astra", "opus"])
-        self.assertEqual(result["remainingPercent"]["fable"], 4)
+        result = choose(ALL_MODELS, {"codex": usage})
+        self.assertEqual(result["primary"], ["sol", "opus"])
+        self.assertEqual(result["remainingPercent"]["astra"], 4)
 
     def test_unrelated_windows_do_not_force_fallback(self):
         usage = {
             "primary": {"usedPercent": 90},
             "tertiary": {"usedPercent": 100},
             "extraRateWindows": [
-                {"title": "Opus only", "window": {"usedPercent": 100}},
+                {"title": "Sol only", "window": {"usedPercent": 100}},
                 {"id": "code-review", "window": {"usedPercent": 99}},
                 {"id": "other", "window": {"usedPercent": 99}},
             ],
         }
-        result = choose(["fable", "opus"], {"claude": usage})
-        self.assertEqual(result["primary"], ["fable"])
+        result = choose(["astra", "sol"], {"codex": usage})
+        self.assertEqual(result["primary"], ["astra"])
 
     def test_usage_above_quota_has_no_remaining_capacity(self):
         usage = {
             "secondary": {"usedPercent": 57},
-            "extraRateWindows": [{"title": "Fable only", "window": {"usedPercent": 101}}],
+            "extraRateWindows": [{"title": "Astra only", "window": {"usedPercent": 101}}],
         }
-        result = choose(["fable", "opus"], {"claude": usage})
-        self.assertEqual(result["primary"], ["opus"])
-        self.assertEqual(result["remainingPercent"], {"fable": 0})
+        result = choose(["astra", "sol"], {"codex": usage})
+        self.assertEqual(result["primary"], ["sol"])
+        self.assertEqual(result["remainingPercent"], {"astra": 0})
 
     def test_tightest_applicable_limit_wins(self):
         for shared, astra in [(91, 20), (20, 91)]:
@@ -99,12 +97,12 @@ class ReviewerTests(unittest.TestCase):
                 ],
             }
             result = choose(ALL_MODELS, {"codex": usage})
-            self.assertEqual(result["primary"], ["sol", "fable"])
+            self.assertEqual(result["primary"], ["sol", "opus"])
 
     def test_unknown_quota_keeps_preferred_model(self):
         result = choose(ALL_MODELS, {"codex": {"primary": {"usedPercent": None}}})
-        self.assertEqual(result["remainingPercent"], {"astra": None, "fable": None})
-        self.assertEqual(result["primary"], ["astra", "fable"])
+        self.assertEqual(result["remainingPercent"], {"astra": None, "opus": None})
+        self.assertEqual(result["primary"], ["astra", "opus"])
 
     @patch("reviewers.subprocess.run")
     def test_cli_target_and_account(self, run):
