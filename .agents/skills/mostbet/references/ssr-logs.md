@@ -20,11 +20,3 @@ For reading `mostbet-next` server logs through the Elasticsearch MCP. The field 
 
 - `in_http` carries request headers; `req.headers.rsc` marks client navigations. Masking from MST-215090 strips query strings, cookies, authorization, and non-allowlisted headers, so records written before and after its release differ: confirm a field exists in records across the whole window before filtering on it.
 - Exclude the synthetic fleet by `req.headers.x-real-ip` from `performance-synthetic-monitoring-tests/machines.csv`, plus the `disable_popups=true` cookie where cookies remain: the fleet makes a large share of full loads on the routes it monitors.
-
-## Known quirks
-
-Fixes in review are named; check whether they merged. Delete a quirk's line once its fix is in production and the indices written before it have aged out.
-
-- `missing_translation_keys` records with an object `tags` land as `_jsonparsefailure` (MR !4383); load-error records use `translationTags`.
-- The locale field is spelled `lunetics_locae` (no fix).
-- `revalidateCacheKeysByUserToken` logs `userToken` unmasked (MR !4381).
