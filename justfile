@@ -220,6 +220,26 @@ macos-check:
 macos-diff:
     @bun ./bin/macos-defaults.ts diff
 
+# Install the root daemon that sets the time zone by public IP; rerun after editing its files
+[group('macos')]
+timezone-on:
+    @just _timezone-stop
+    sudo mkdir -p /Library/PrivilegedHelperTools
+    sudo install -o root -g wheel -m 755 macos/timezone-by-ip.sh /Library/PrivilegedHelperTools/local.dotfiles.timezone-by-ip
+    sudo install -o root -g wheel -m 644 macos/local.dotfiles.timezone-by-ip.plist /Library/LaunchDaemons/
+    sudo launchctl bootstrap system /Library/LaunchDaemons/local.dotfiles.timezone-by-ip.plist
+
+# Remove the time zone daemon; the last zone it set stays
+[group('macos')]
+timezone-off:
+    @just _timezone-stop
+    sudo rm -f /Library/PrivilegedHelperTools/local.dotfiles.timezone-by-ip /Library/LaunchDaemons/local.dotfiles.timezone-by-ip.plist /var/log/local.dotfiles.timezone-by-ip.log
+
+# Unload the time zone daemon if it is loaded, waiting until it is gone
+[private]
+_timezone-stop:
+    if launchctl print system/local.dotfiles.timezone-by-ip >/dev/null 2>&1; then sudo launchctl bootout --wait system/local.dotfiles.timezone-by-ip; fi
+
 # Resolve 1Password secret references into the sourced MCP env file
 [group('mcp')]
 mcp-secrets:

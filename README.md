@@ -38,6 +38,8 @@ Edit files in `~/.dotfiles`. Most files in `$HOME` are symlinks, so edits in eit
 - macOS settings live in `macos/defaults.toml` as `defaults` keys; `just macos` applies them and `just doctor` reports drift. macOS ignores symlinked preference files, so they are written key by key. To find the key behind a control, run `just macos-diff`, change the setting in System Settings, run `just macos-diff` again, and paste the printed lines into the file.
 - Skills written here live in `.agents/skills/<name>/`. Skills from other repositories are listed in `.agents/skills.json`. `just skills-sync` installs and links both.
 
+`just timezone-on` installs a root daemon that sets the system time zone by public IP every five minutes, which suits a VPN on the router. First turn off the automatic time zone in System Settings, General, Date & Time, or the two will compete. `just timezone-off` removes the daemon and keeps the last zone; turn the automatic time zone back on to go by location again. The log is `/var/log/local.dotfiles.timezone-by-ip.log`.
+
 The `brew` and `skills` shell functions update the Brewfile and `.agents/skills.json` after every install or removal.
 
 To add a new config file, put it at the same path it has under `$HOME` and run `just link`.
