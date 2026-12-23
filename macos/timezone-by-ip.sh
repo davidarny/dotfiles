@@ -13,8 +13,10 @@ zone=$(/usr/bin/curl -q -fsS --proto '=https' --max-time 10 https://ipinfo.io/ti
 previous=$(current_zone)
 [ "$zone" != "$previous" ] || exit 0
 
-# systemsetup's exit code is unreliable; the check below decides.
-/usr/sbin/systemsetup -settimezone "$zone" >/dev/null || true
+# systemsetup's exit code and error output are unreliable; the check below decides.
+/usr/sbin/systemsetup -settimezone "$zone" >/dev/null 2>&1 || true
+# /etc/localtime can be missing for a moment while the zone changes.
+/bin/sleep 1
 if [ "$(current_zone)" != "$zone" ]; then
   echo "$(/bin/date) Could not set $zone; still $(current_zone)" >&2
   exit 1
