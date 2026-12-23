@@ -15,7 +15,6 @@
 # Appearance, Desktop & Dock, Language & Region, Keyboard, Trackpad, Finder, Sound
 [user.NSGlobalDomain]
 AppleInterfaceStyle = "Dark"
-AppleAccentColor = 4
 AppleAquaColorVariant = 1
 AppleIconAppearanceTheme = "RegularDark"
 NSGlassTintAmount = 1
@@ -330,7 +329,7 @@ ShowSeconds = true
 [currentHost."com.apple.controlcenter"]
 ShowSuggestions = false
 Spotlight = 8
-UserSwitcher = 18
+UserSwitcher = 24
 
 # Spotlight: clipboard history, search categories, and the menu bar icon
 [user."com.apple.Spotlight"]
