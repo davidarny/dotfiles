@@ -17,7 +17,7 @@ Check the current session for `sentry` using the shared MCP availability rules. 
 
 `search_events` answers 404 on this instance; aggregations come from Discover over HTTP.
 
-`add_issue_note` needs a token with Issue & Event: Write. On 403, rerun the Dats.Team network preflight and verify token scope before asking the user to update `op://Dats.Team/Sentry/API token`, run `just mcp-secrets` in dotfiles, and reconnect the MCP. `Authorization Expired` from the MCP while direct API access works with the configured token: HTTP fallback and MCP reconnect, not token rotation. Only the web UI needs a browser login.
+`add_issue_note` needs a token with Issue & Event: Write. On 403, rerun the Dats.Team network preflight and verify token scope before asking the user to update `op://Dats.Team/Sentry API/credential`, run `just mcp-secrets` in dotfiles, and reconnect the MCP. `Authorization Expired` from the MCP while direct API access works with the configured token: HTTP fallback and MCP reconnect, not token rotation. Only the web UI needs a browser login.
 
 ## HTTP API
 
