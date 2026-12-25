@@ -2,8 +2,8 @@
 # References are safe for git; the resolved file is gitignored and never leaves this machine.
 export HINDSIGHT_MCP_TOKEN='op://Agents/Hindsight Self-hosted/password'
 export CONTEXT7_API_KEY='op://Agents/Context7/credential'
-export EXA_API_KEY='op://Hobby/Exa/API key'
-export BROWSER_USE_API_KEY='op://Hobby/Browser Use/API key'
+export EXA_API_KEY='op://Hobby/Exa API/credential'
+export BROWSER_USE_API_KEY='op://Hobby/Browser Use API/credential'
 export CONFLUENCE_API_TOKEN='op://Dats.Team/Confluence API/credential'
 export JIRA_API_TOKEN='op://Dats.Team/Jira API/credential'
 export GRAFANA_API_KEY='op://Dats.Team/Grafana API/credential'
