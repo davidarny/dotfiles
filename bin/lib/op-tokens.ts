@@ -21,6 +21,9 @@ export function keychainService(vault: string): string {
   return `op-service-account:${vault}`;
 }
 
+/** Exit status of `security` for an entry that does not exist (errSecItemNotFound). */
+const NOT_FOUND = 44;
+
 /**
  * Whether the login keychain holds the vault's token; does not read the token.
  *
@@ -30,5 +33,8 @@ export async function hasToken(vault: string): Promise<boolean> {
   const found = await $`/usr/bin/security find-generic-password -a ${Bun.env.USER} -s ${keychainService(vault)} ${KEYCHAIN}`
     .quiet()
     .nothrow();
+  if (found.exitCode !== 0 && found.exitCode !== NOT_FOUND) {
+    throw new Error(`${vault}: cannot read the login keychain: ${found.stderr.toString().trim()}`);
+  }
   return found.exitCode === 0;
 }

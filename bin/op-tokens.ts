@@ -18,8 +18,8 @@ const TOKEN_PATTERN = /^ops_[A-Za-z0-9_=-]+$/;
  * @param reference - `op://` reference of the token.
  */
 async function save(vault: string, reference: string): Promise<void> {
-  // A token already in the environment could be the revoked one this run replaces.
-  const { OP_SERVICE_ACCOUNT_TOKEN: _, ...env } = Bun.env;
+  // Without these op signs in through the app; a token in the environment could be the revoked one this run replaces.
+  const { OP_SERVICE_ACCOUNT_TOKEN: _token, OP_CONNECT_HOST: _host, OP_CONNECT_TOKEN: _connect, ...env } = Bun.env;
   const read = await $`op read --no-newline ${reference}`.env(env).quiet().nothrow();
   if (read.exitCode !== 0) throw new Error(`${vault}: op could not read the token: ${read.stderr.toString().trim()}`);
   const token = read.stdout.toString();

@@ -1,7 +1,6 @@
 /**
- * Tests `.local/bin/op-agent` with a fake `op` on `PATH`. The script calls the
- * real `/usr/bin/security`, so only the paths that end before it, or without a
- * token, run here; the `run` rewriting is tested with that call replaced.
+ * Tests `.local/bin/op-agent` with a fake `op` and a fake `security`; the copy
+ * under test has the `/usr/bin/security` path replaced.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { chmod, mkdtemp, rm } from "node:fs/promises";
@@ -26,7 +25,7 @@ beforeAll(async () => {
     // Knows one vault, as the keychain would.
     security: `#!/bin/sh\ncase "$*" in *"op-service-account:Agents "*) echo ops_fake ;; *) exit 44 ;; esac\n`,
     // Prints whether it got the token, then runs what follows -- for op run.
-    op: `#!/bin/sh\necho "op token=$OP_SERVICE_ACCOUNT_TOKEN args=$*"\n[ "$1" = run ] || exit 7\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n`,
+    op: `#!/bin/sh\necho "op token=$OP_SERVICE_ACCOUNT_TOKEN$OP_CONNECT_TOKEN args=$*"\n[ "$1" = run ] || exit 7\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n`,
   };
   for (const [name, text] of Object.entries(files)) {
     await Bun.write(join(dir, name), text);
@@ -44,7 +43,8 @@ afterAll(async () => {
  * @param args - Arguments of `op-agent`.
  */
 function opAgent(...args: string[]): Outcome {
-  const env = { PATH: `${dir}:/usr/bin:/bin`, HOME: dir, USER: "tester" };
+  // The caller may export any name, also one the script uses.
+  const env = { PATH: `${dir}:/usr/bin:/bin`, HOME: dir, USER: "tester", token: "x", vault: "x", OP_CONNECT_TOKEN: "x" };
   const result = Bun.spawnSync({ cmd: [join(dir, "op-agent"), ...args], env, stdin: "ignore" });
   return { exitCode: result.exitCode, stdout: result.stdout.toString(), stderr: result.stderr.toString() };
 }
@@ -55,10 +55,25 @@ test("op-agent gives op the vault's token and passes its arguments and exit stat
   expect(exitCode).toBe(7);
 });
 
-test("the command op run starts does not get the token", () => {
-  const { stdout } = opAgent("Agents", "run", "--no-masking", "--", "sh", "-c", 'echo "child=[$OP_SERVICE_ACCOUNT_TOKEN] $1"', "sh", "a -- b");
-  expect(stdout).toContain("op token=ops_fake args=run --no-masking -- ");
-  expect(stdout).toEndWith("child=[] a -- b\n");
+test("nothing the command of op run inherits holds the token", () => {
+  const { stdout } = opAgent("Agents", "run", "--no-masking", "--", "sh", "-c", 'echo "child $1"; env', "sh", "a -- b");
+  const child = stdout.slice(stdout.indexOf("\nchild ") + 1);
+  expect(child).toStartWith("child a -- b\n");
+  expect(child).not.toContain("ops_fake");
+});
+
+test("a word that only looks like a command never prints the environment", () => {
+  for (const word of ["FOO=bar", "--"]) {
+    const { exitCode, stdout } = opAgent("Agents", "run", "--", word);
+    expect(exitCode).not.toBe(0);
+    expect(stdout).not.toContain("PATH=");
+  }
+});
+
+test("an op flag before the command is refused, since run would go unnoticed behind it", () => {
+  const { exitCode, stdout } = opAgent("Agents", "--debug", "run", "--", "env");
+  expect(exitCode).toBe(2);
+  expect(stdout).toBe("");
 });
 
 test("op run without a command is refused, since env alone would print the secrets", () => {

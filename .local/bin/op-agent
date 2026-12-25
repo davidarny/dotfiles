@@ -3,20 +3,23 @@
 # secrets without the desktop prompt that plain op opens. just op-tokens puts
 # the tokens into the login keychain.
 #
-# Usage: op-agent <vault> <op arguments>
-#   op-agent Agents read "op://Agents/Context7/credential"
-#   KEY="op://Agents/Context7/credential" op-agent Agents run -- <command>
-if (( $# < 2 )); then
-  print -u2 "usage: op-agent <vault> <op arguments>"
+# Usage: op-agent <vault> <op command> [arguments]
+if (( $# < 2 )) || [[ $2 == -* ]]; then
+  print -u2 "usage: op-agent <vault> <op command> [arguments]; op's own flags go after its command"
   exit 2
 fi
+command -v op >/dev/null 2>&1 || { print -u2 "op-agent: op is not installed"; exit 1; }
 vault=$1
 shift
 
-token=$(/usr/bin/security find-generic-password -a "$USER" -s "op-service-account:$vault" -w ~/Library/Keychains/login.keychain-db) || {
+# op prefers a Connect server over the service account.
+unset OP_CONNECT_HOST OP_CONNECT_TOKEN
+# Straight into the variable op reads: a copy under another name could already be exported by the caller.
+OP_SERVICE_ACCOUNT_TOKEN=$(/usr/bin/security find-generic-password -a "$USER" -s "op-service-account:$vault" -w ~/Library/Keychains/login.keychain-db) || {
   print -u2 "op-agent: no token for the vault $vault → run just op-tokens in the dotfiles"
   exit 1
 }
+export OP_SERVICE_ACCOUNT_TOKEN
 
 # The command op run starts gets its secrets, not the token that reads the whole vault.
 if [[ $1 == run ]]; then
@@ -25,7 +28,7 @@ if [[ $1 == run ]]; then
     print -u2 "op-agent: put the command after --, as in op-agent $vault run -- <command>"
     exit 2
   fi
-  set -- "${@[1,separator]}" /usr/bin/env -u OP_SERVICE_ACCOUNT_TOKEN "${@[separator+1,-1]}"
+  set -- "${@[1,separator]}" /bin/sh -c 'unset OP_SERVICE_ACCOUNT_TOKEN; exec -- "$@"' op-agent "${@[separator+1,-1]}"
 fi
 
-OP_SERVICE_ACCOUNT_TOKEN=$token exec op "$@"
+exec op "$@"

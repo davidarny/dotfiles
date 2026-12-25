@@ -16,7 +16,7 @@ When a resource the task needs is closed to the account (a Superset dataset or S
 
 ## 1Password service account
 
-`op-agent Dats.Team read "op://Dats.Team/<item>/<field>"` reads the `Dats.Team` vault without a prompt. An API key is its own item, `<service> API`, with the key in `credential`. The 1Password account allows 1000 such requests a day across all agents and one read by name costs three, so a script reads a secret into memory once at its start, never inside a loop.
+Credentials for this work are in the 1Password vault `Dats.Team`, which `op-agent` reads without a prompt.
 
 ## Jira
 
