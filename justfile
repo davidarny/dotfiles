@@ -240,6 +240,16 @@ timezone-off:
     @just _timezone-stop
     sudo rm -f /Library/PrivilegedHelperTools/local.dotfiles.timezone-by-ip /Library/LaunchDaemons/local.dotfiles.timezone-by-ip.plist /var/log/local.dotfiles.timezone-by-ip.log
 
+# Allow sudo without a password for 12 hours, for agents working unattended; asks for Touch ID each time
+[group('macos')]
+sudo-on:
+    @bun ./bin/sudo-window.ts on
+
+# Close the sudo window; the VPN route and DNS flush stay allowed
+[group('macos')]
+sudo-off:
+    @bun ./bin/sudo-window.ts off
+
 # Unload the time zone daemon if it is loaded, waiting until it is gone
 [private]
 _timezone-stop:
