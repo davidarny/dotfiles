@@ -17,7 +17,7 @@ Hosts the Hindsight memory behind the `hindsight` MCP server in `mcp/servers.tom
 |---|---|
 | Compose project `hindsight` | `/opt/hindsight/docker-compose.yml`; the source of truth is [assets/docker-compose.yml](assets/docker-compose.yml) |
 | TLS reverse proxy | `/opt/hindsight/Caddyfile`, from [assets/Caddyfile](assets/Caddyfile) |
-| Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Agents/Hindsight Self-hosted/password`), `ANTHROPIC_API_KEY` (= `op://Personal/Claude/hindsight api key`) and `HINDSIGHT_DB_PASSWORD` (server only) |
+| Secrets | `/opt/hindsight/.env`, mode 600: `HINDSIGHT_API_KEY` (= `op://Agents/Hindsight Self-hosted/password`), `ANTHROPIC_API_KEY` (= `op://Agents/Claude API/API key`) and `HINDSIGHT_DB_PASSWORD` (server only) |
 | Reranker | `/opt/hindsight/reranker.py`, from [assets/reranker.py](assets/reranker.py), service `reranker` |
 | Codex login | `/root/.codex`, mounted into the container and owned by UID 1000 |
 | Data | Docker volumes `hindsight_pg_data` (Postgres 18 + pgvector) and `hindsight_caddy_data` (certificates) |
@@ -87,7 +87,7 @@ The same server hosts Karakeep, the user's bookmark manager (Safari Reading List
 |---|---|
 | Compose project `karakeep` | `/opt/karakeep/docker-compose.yml`, from [assets/karakeep/docker-compose.yml](assets/karakeep/docker-compose.yml): `web`, `chrome` (crawler), `meilisearch` |
 | TLS | the hindsight project's Caddy: site `194.247.187.96:8443` in [assets/Caddyfile](assets/Caddyfile), same IP certificate; `web` joins the external network `hindsight_web` and Caddy proxies to `karakeep-web-1:3000` |
-| Secrets | `/opt/karakeep/.env`, mode 600: `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY` (both in `op://Agents/Karakeep/Server/...`), `OPENAI_API_KEY` (the Claude key, = `op://Personal/Claude/hindsight api key`) |
+| Secrets | `/opt/karakeep/.env`, mode 600: `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY` (both in `op://Agents/Karakeep/Server/...`), `OPENAI_API_KEY` (the Claude key, = `op://Agents/Claude API/API key`) |
 | Login and API key | `op://Agents/Karakeep`; the API key also reaches the `karakeep` CLI (and the `karakeep` skill) as `KARAKEEP_API_KEY` through `just mcp-secrets` |
 | Data | volumes `karakeep_data` (SQLite and assets) and `karakeep_meilisearch` |
 
