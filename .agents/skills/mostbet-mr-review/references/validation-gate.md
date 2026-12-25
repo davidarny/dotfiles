@@ -90,7 +90,7 @@ Identify a correction for the proven cause without broad redesign; it preserves 
 
 ### 8. Freshness
 
-Immediately before publication: refresh the MR head SHA and diff refs; refresh Jira `updated` state, comments, attachments, and MR discussions; re-read the cited source; confirm the line is still changed and anchorable; check that no discussion or push already addressed it. Any head change invalidates line anchors and requires revalidation.
+Immediately before publication: refresh the MR head SHA and diff refs; refresh Jira `updated` state, comments, attachments, and MR discussions; re-read the cited source; confirm the line is still changed and anchorable; check that no discussion or push already addressed it. A defect that another open MR already fixes stays out of the comments; name that MR in the report to the user (user, 2026-12-25). Any head change invalidates line anchors and requires revalidation.
 
 ## Verdict rules
 
