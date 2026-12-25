@@ -9,26 +9,27 @@ if (( $# < 2 )) || [[ $2 == -* ]]; then
   exit 2
 fi
 command -v op >/dev/null 2>&1 || { print -u2 "op-agent: op is not installed"; exit 1; }
-vault=$1
+# Prefixed names: a plain one could overwrite a variable the caller exported for the command.
+_op_agent_vault=$1
 shift
 
 # op prefers a Connect server over the service account.
 unset OP_CONNECT_HOST OP_CONNECT_TOKEN
 # Straight into the variable op reads: a copy under another name could already be exported by the caller.
-OP_SERVICE_ACCOUNT_TOKEN=$(/usr/bin/security find-generic-password -a "$USER" -s "op-service-account:$vault" -w ~/Library/Keychains/login.keychain-db) || {
-  print -u2 "op-agent: no token for the vault $vault → run just op-tokens in the dotfiles"
+OP_SERVICE_ACCOUNT_TOKEN=$(/usr/bin/security find-generic-password -a "$USER" -s "op-service-account:$_op_agent_vault" -w ~/Library/Keychains/login.keychain-db) || {
+  print -u2 "op-agent: cannot read the token for the vault $_op_agent_vault; if it is missing, run just op-tokens in the dotfiles"
   exit 1
 }
 export OP_SERVICE_ACCOUNT_TOKEN
 
 # The command op run starts gets its secrets, not the token that reads the whole vault.
 if [[ $1 == run ]]; then
-  separator=${@[(i)--]}
-  if (( separator >= $# )); then
-    print -u2 "op-agent: put the command after --, as in op-agent $vault run -- <command>"
+  _op_agent_separator=${@[(i)--]}
+  if (( _op_agent_separator >= $# )); then
+    print -u2 "op-agent: put the command after --, as in op-agent $_op_agent_vault run -- <command>"
     exit 2
   fi
-  set -- "${@[1,separator]}" /bin/sh -c 'unset OP_SERVICE_ACCOUNT_TOKEN; exec -- "$@"' op-agent "${@[separator+1,-1]}"
+  set -- "${@[1,_op_agent_separator]}" /bin/sh -c 'unset OP_SERVICE_ACCOUNT_TOKEN; exec -- "$@"' op-agent "${@[_op_agent_separator+1,-1]}"
 fi
 
 exec op "$@"

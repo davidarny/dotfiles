@@ -60,6 +60,7 @@ test("nothing the command of op run inherits holds the token", () => {
   const child = stdout.slice(stdout.indexOf("\nchild ") + 1);
   expect(child).toStartWith("child a -- b\n");
   expect(child).not.toContain("ops_fake");
+  expect(child).toContain("\nvault=x\n");
 });
 
 test("a word that only looks like a command never prints the environment", () => {
