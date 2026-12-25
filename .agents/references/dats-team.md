@@ -16,7 +16,7 @@ When a resource the task needs is closed to the account (a Superset dataset or S
 
 ## 1Password service account
 
-Credentials for this work are in the 1Password vault `Dats.Team`, which `op-agent` reads without a prompt.
+Credentials for this work are in the 1Password vault `Dats.Team`, which `op-agent` reads and writes without a prompt.
 
 ## Jira
 
