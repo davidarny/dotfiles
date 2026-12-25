@@ -40,7 +40,7 @@ Edit files in `~/.dotfiles`. Most files in `$HOME` are symlinks, so edits in eit
 
 `just timezone-on` installs a root daemon that sets the system time zone by public IP every five minutes, which suits a VPN on the router. First turn off the automatic time zone in System Settings, General, Date & Time, or the two will compete. `just timezone-off` removes the daemon and keeps the last zone; turn the automatic time zone back on to go by location again. The log is `/var/log/local.dotfiles.timezone-by-ip.log`.
 
-`just sudo-on` lets every command use sudo without a password for 12 hours, so agents do not stop at Touch ID while you are away; any program running as you gets root in that time. `just sudo-off` closes it early. Both leave two harmless exceptions in place, the VPN route for the Sitespeed hosts and the DNS cache flush; `sudo rm /etc/sudoers.d/zz-dotfiles-agents` removes everything. On a Mac a company manages, check its policy first.
+`just sudo-on` lets every command use sudo without a password for 12 hours, so agents do not stop at Touch ID while you are away. Agents start it themselves, and you confirm it with Touch ID; any program running as you gets root in that time. `just sudo-off` closes it early. Both leave two exceptions in place: adding a route to any IPv4 host through the VPN, which SSH to the Sitespeed hosts needs, and the DNS cache flush; `sudo rm /etc/sudoers.d/zz-dotfiles-agents` removes everything. On a Mac a company manages, check its policy first.
 
 The `brew` and `skills` shell functions update the Brewfile and `.agents/skills.json` after every install or removal.
 

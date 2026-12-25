@@ -40,6 +40,7 @@ test("the permanent route rule covers only host routes through the VPN", () => {
     "-n add -host 10.0.0.1 -ifscope en0 -interface en0",
     "-n delete -host 10.0.0.1 -ifscope utun4 -interface utun4",
     "-n add -host example.com -ifscope utun4 -interface utun4",
+    "-n add -host 10x0x0x1 -ifscope utun4 -interface utun4",
     "-n add -host 10.0.0.1 -ifscope utun4 -interface utun4 -blackhole",
   ]) {
     expect(args).not.toMatch(pattern);

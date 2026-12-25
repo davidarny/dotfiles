@@ -47,7 +47,7 @@ async function main(): Promise<void> {
   const state = Bun.argv[2];
   if (state !== "on" && state !== "off") throw new Error("usage: bun sudo-window.ts on | off");
 
-  // An open window would let any process extend itself; -k and -v ask the user every time.
+  // Without this, a rerun in an open window would extend it without asking.
   if (state === "on") await $`sudo -k && sudo -v`;
   const until = state === "on" ? new Date(Date.now() + WINDOW_MS) : undefined;
 
