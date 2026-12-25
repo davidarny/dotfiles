@@ -26,6 +26,8 @@ macOS (Apple Silicon) dotfiles. The repo root mirrors `$HOME`; `just link` runs 
 
 The repo is private, and secrets still stay out of it because git history outlives any access setting. `.config/mcp/mcp-secrets.env.tpl` holds `op://` references; `just mcp-secrets` resolves them into the untracked `~/.config/mcp/mcp-secrets.env`, which `env.zsh` sources and a LaunchAgent exports to GUI apps. Configs reference variables by name, never values. For an empty variable or a rotated key, edit the template and rerun `just mcp-secrets`.
 
+`.local/bin/op-agent` runs `op` with a service account token from the login keychain; `bin/lib/op-tokens.ts` lists the vaults. It is a separate command on purpose: a shim named `op` would have to guess the caller and the vault, and would read mounted `.env` FIFOs before `op` does.
+
 ## Shell
 
 - `.zshrc` sources `~/.config/zsh/*.zsh` in a fixed order: `cache.zsh` before any module that uses `_eval_cached`, `plugins.zsh` before `completions.zsh`, `tools.zsh` after both.

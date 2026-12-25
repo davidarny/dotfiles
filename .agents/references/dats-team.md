@@ -16,7 +16,7 @@ When a resource the task needs is closed to the account (a Superset dataset or S
 
 ## 1Password service account
 
-For multi-step Dats.Team work that needs `op` reads, the service-account token is `op://Dats.Team/tbe3x4eaohwazuhb57nykoedza/credential`. Acquire it once through [1password-handoff](../skills/1password-handoff/SKILL.md) while the user can authorize the read (a probe on 2026-09-28 confirmed access to the `Dats.Team` vault; prove the task's item access before going unattended). Keep `OP_SERVICE_ACCOUNT_TOKEN` process-scoped to task-owned `op` calls and out of the global MCP secret template.
+`op-agent Dats.Team read "op://Dats.Team/<item>/<field>"` reads the `Dats.Team` vault without a prompt. An API key is its own item, `<service> API`, with the key in `credential`. The 1Password account allows 1000 such requests a day across all agents and one read by name costs three, so a script reads a secret into memory once at its start, never inside a loop.
 
 ## Jira
 

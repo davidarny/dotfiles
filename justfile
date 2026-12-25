@@ -8,7 +8,7 @@ default:
 
 # Set up this machine end to end; safe to rerun and stops where it needs you
 [group('setup')]
-bootstrap: brew-install mise-install link go-env _mcp-secrets-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache macos
+bootstrap: brew-install mise-install link go-env _mcp-secrets-once _op-tokens-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache macos
     @echo "✓ Bootstrap done. tmux installs TPM and its plugins on first start; run just doctor to verify."
 
 # Read-only report of links, secrets, packages, MCP commands, skills, and plugins
@@ -26,6 +26,11 @@ _mcp-secrets-once:
       echo "✗ Sign in to the 1Password app, enable Settings → Developer → Integrate with 1Password CLI, then rerun just bootstrap" >&2
       exit 1
     fi
+
+# Save the service account tokens the login keychain lacks
+[private]
+_op-tokens-once:
+    @bun ./bin/op-tokens.ts save-missing
 
 # Symlink dotfiles to home directory
 [group('stow')]
@@ -246,6 +251,16 @@ mcp-secrets:
     op inject --force --in-file .config/mcp/mcp-secrets.env.tpl --out-file "$HOME/.config/mcp/mcp-secrets.env"
     chmod 600 "$HOME/.config/mcp/mcp-secrets.env"
     .local/bin/mcp-secrets-launchctl
+
+# Save the 1Password service account tokens for op-agent in the login keychain; rerun after a rotation
+[group('mcp')]
+op-tokens:
+    @bun ./bin/op-tokens.ts save
+
+# Delete the 1Password service account tokens from the login keychain
+[group('mcp')]
+op-tokens-delete:
+    @bun ./bin/op-tokens.ts delete
 
 # Load the login agent that publishes MCP secrets to GUI apps (run after just link)
 [group('mcp')]

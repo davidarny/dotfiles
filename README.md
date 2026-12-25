@@ -52,6 +52,8 @@ Run `just check` before committing.
 
 Secrets never enter the repository. `.config/mcp/mcp-secrets.env.tpl` holds `op://` references to 1Password items. `just mcp-secrets` resolves them into `~/.config/mcp/mcp-secrets.env`, which zsh loads at startup. A LaunchAgent exports the same variables to apps started from the Dock. Configs refer to the variables by name. To add or rotate a secret, edit the template and run `just mcp-secrets` again.
 
+Agents read the 1Password vaults `Agents` and `Dats.Team` without a prompt through `op-agent`, which signs in as a service account. `just op-tokens` saves the account tokens to the login keychain, and `just op-tokens-delete` removes them. A service account cannot get another vault later: for a new vault create another account and add it to `bin/lib/op-tokens.ts`.
+
 ## Remove
 
 `just unlink` removes the symlinks. Installed packages and copied agent settings stay in place.

@@ -15,6 +15,7 @@ import { isSymlink } from "./lib/fs";
 import { healthProblems, hindsightApi, listAll, type MentalModel, type Operation } from "./lib/hindsight";
 import { canonicalJson, readJson } from "./lib/json";
 import { fail, ok, runMain, step, summary } from "./lib/log";
+import { hasToken, TOKEN_REFERENCES } from "./lib/op-tokens";
 import { DIRECTORY_LINKS, fromPortable, HOME, REPO, tilde } from "./lib/paths";
 import {
   CANONICAL_SKILLS_DIR,
@@ -389,6 +390,15 @@ async function checkSshAgent(): Promise<CheckResult> {
   return { label, problems: ["the agent does not answer → enable it in 1Password, Settings, Developer"] };
 }
 
+/** The login keychain holds the service account tokens `op-agent` uses. */
+async function checkOpTokens(): Promise<CheckResult> {
+  const problems: string[] = [];
+  for (const vault of Object.keys(TOKEN_REFERENCES)) {
+    if (!(await hasToken(vault))) problems.push(`no token for the vault ${vault} → run just op-tokens`);
+  }
+  return { label: "1Password service account tokens saved", problems };
+}
+
 /** gh is signed in, so it can clone and call the GitHub API. */
 async function checkGhAuth(): Promise<CheckResult> {
   const label = "gh signed in";
@@ -453,6 +463,7 @@ const CHECKS = [
   checkHindsight,
   checkSkills,
   checkSshAgent,
+  checkOpTokens,
   checkGhAuth,
   checkTpm,
   checkYaziPlugins,

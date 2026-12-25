@@ -22,7 +22,7 @@ Lighthouse runs a separate navigation that does not inherit the script's cookies
 
 ## API access
 
-The REST API key lives at `op://Dats.Team/Catchpoint API/credential`; acquire it once through [1password-handoff](../../1password-handoff/SKILL.md) and read it from that snapshot for every call. It authorizes Catchpoint only; a Mostbet `user_token` authorizes the measured page and is a different credential. Never print either value.
+The REST API key lives at `op://Dats.Team/Catchpoint API/credential`; read it once per script with `op-agent` and reuse the value for every call. It authorizes Catchpoint only; a Mostbet `user_token` authorizes the measured page and is a different credential. Never print either value.
 
 Base URL `https://io.catchpoint.com/api/v3.4/webpagetest`, header `Authorization: Bearer <key>`, header `Accept: application/json`.
 

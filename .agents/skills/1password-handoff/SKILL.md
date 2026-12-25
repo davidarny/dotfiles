@@ -1,16 +1,16 @@
 ---
 name: 1password-handoff
-description: Use before multi-step work that needs 1Password secrets or managed env/FIFO files; acquire the task's credentials once into a private temporary snapshot, reuse it unattended, and remove it when finished.
+description: Use before multi-step work that needs managed env/FIFO files or 1Password vaults other than Agents and Dats.Team (op-agent reads those two directly); acquire the task's credentials once into a private temporary snapshot, reuse it unattended, and remove it when finished.
 ---
 
 # 1Password handoff
 
-One acquisition phase before unattended work, then a private, task-owned temporary snapshot. The shared instructions authorize this for secrets the task already needs, not reading unrelated items, sharing secrets with new destinations, or changing 1Password security settings. `$1password` handles CLI access; this skill owns reuse and cleanup, and does not replace an existing task's snapshot or stop its consumers.
+Read the vaults `Agents` and `Dats.Team` with `op-agent`, without a snapshot. For everything else: one acquisition phase before unattended work, then a private, task-owned temporary snapshot. The shared instructions authorize this for secrets the task already needs, not reading unrelated items, sharing secrets with new destinations, or changing 1Password security settings. `$1password` handles CLI access; this skill owns reuse and cleanup, and does not replace an existing task's snapshot or stop its consumers.
 
 ## 1. Plan the acquisition
 
 - Before any authorization prompt, collect the `op://` references, managed env/FIFO paths, and variable names the task needs; reuse a source already authorized for this task. Ask for a missing reference or source path, never for the secret value.
-- Snapshot only those credentials and application variables: no vault export, no inherited-environment dump, no CLI session tokens, account passwords, or recovery keys to keep `op` unlocked. A user-supplied, vault-scoped service-account token is a task credential (section 2).
+- Snapshot only those credentials and application variables: no vault export, no inherited-environment dump, no CLI session tokens, account passwords, or recovery keys to keep `op` unlocked.
 - Prefer one `op run` resolving all sources. 1Password policy may still prompt per item: promise no repeated reads during work, not suppression of every initial prompt.
 - `lstat` each source before reading; preserve existing files, symlinks, FIFOs, permissions, and producer processes.
 
@@ -27,10 +27,6 @@ op run -- python3 "$CAPTURE_SCRIPT"
 ```
 
 The capture program reads only the selected variable names and writes them straight to the private snapshot. Resolve references inside the subprocess, never via `$(op read ...)` in command arguments. For values that cannot be environment variables, hold `op read` output in memory and write it to a private file without printing.
-
-### Service-account token
-
-Resolve a user-supplied service-account token reference through the existing user-authorized `op run` session under a neutral variable name, then capture it into the snapshot. Never assign an `op://` reference to `OP_SERVICE_ACCOUNT_TOKEN`: `op` parses that variable before resolving references. Keep the token out of command arguments, output, and permanent shell or agent configuration.
 
 ### 1Password managed env/FIFO files
 
@@ -61,8 +57,6 @@ Write capture/launch code with the native file editor; the snapshot itself is wr
 ## 4. Work without further prompts
 
 Load the snapshot in the task's launcher, merge only required variables into each child's environment, or read a secret into the driver's memory. Pass file paths, not secret values, on command lines. Builds, tests, servers, API clients, and repeated measurements all use this snapshot instead of another desktop authorization.
-
-For task-owned `op` calls with a captured service-account token, set `OP_SERVICE_ACCOUNT_TOKEN` only in those child processes; before unattended work, make one bounded read-only call proving access to the required vault and item. Other vaults keep using the user's normal account. Successful reads do not authorize writes.
 
 Before each reuse, check ownership, permissions, file type, snapshot expiry, and credential expiry. Refuse expired snapshots; refresh only the required credentials when authorized. A 401/403 justifies neither dumping more secrets nor reauthorizing every run.
 
