@@ -11,7 +11,7 @@ For running, comparing, or diagnosing `mostbet-next` Playwright E2E outside CI, 
 - Next.js and Playwright run on the host with the Node from `.nvmrc`; Docker runs only WireMock through `npm run mock-server:start` / `mock-server:stop`.
 - Build once with `npm run build:mocks`. The build is independent of Playwright, Allure, and `@core/testing` versions, so a baseline checkout with identical app source can reuse a copy of `build/`.
 - Install the browsers of the Playwright version in `node_modules`: `npx playwright install chromium webkit`. The `mobile` project is `iPhone 15` (WebKit).
-- `E2E_AUTH_TOKEN` comes from the main checkout's `.env.local` 1Password FIFO through `1password-handoff`; the task worktree has no `.env.local`.
+- `E2E_AUTH_TOKEN` comes from the main checkout's `.env.local` 1Password FIFO, loaded with the zsh function `dotenv`; the task worktree has no `.env.local`.
 
 ## CI parity
 

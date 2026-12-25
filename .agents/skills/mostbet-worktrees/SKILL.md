@@ -61,7 +61,7 @@ ln -s AGENTS.local.md CLAUDE.local.md
 
 No `node_modules` symlink: in the modern layout tools find the main checkout's dependencies through parent-directory lookup; a sibling worktree uses its own install.
 
-`.env.local` is needed only to run the app; source inspection, lint, type checking, and unit tests work without it. Inspect its file type first; if the main checkout uses a FIFO, neither read nor copy it. `$1password-handoff` creates a separate task-scoped FIFO only when runtime work needs secrets.
+`.env.local` is needed only to run the app; source inspection, lint, type checking, and unit tests work without it. Inspect its file type first; if the main checkout uses a FIFO, never copy it: run the app from the worktree as `(dotenv <main checkout>/.env.local && <command>)`.
 
 When selecting Jest tests manually, put the path before `--testPathIgnorePatterns` and confirm with `--listTests` before a long run.
 
