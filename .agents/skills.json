@@ -18,6 +18,9 @@
     "codebase-design": {
       "source": "mattpocock/skills"
     },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill"
+    },
     "diagnosing-bugs": {
       "source": "mattpocock/skills"
     },
@@ -56,6 +59,9 @@
     },
     "i-have-adhd": {
       "source": "ayghri/i-have-adhd"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable"
     },
     "improve": {
       "source": "shadcn/improve"
