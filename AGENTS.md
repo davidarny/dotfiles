@@ -7,6 +7,7 @@ macOS (Apple Silicon) dotfiles. The repo root mirrors `$HOME`; `just link` runs 
 - `.stow-local-ignore` entries containing `/` are anchored regexes that match repo-root paths only, e.g. `/README\.md$`; entries without `/` match a basename anywhere.
 - `just link` requires a clean tree because `stow --adopt` moves existing home files into the repo. When it stops after adopting, inspect `git diff` and restore the repo version with `git checkout -- <file>` unless the user wants the adopted content.
 - Apps that replace their config file instead of writing through a symlink (Zed) get the whole directory linked. List such a directory in `DIRECTORY_LINKS` (`bin/lib/paths.ts`) and exclude it in `.stow-local-ignore`. These apps keep git-ignored state in the repo tree (Zed's prompt library), so never run `git clean -x` here.
+- Never stow or link files under `~/Library/Preferences`: macOS ignores symlinked preference files.
 - `.agents/AGENTS.md` is the global instruction file for Claude, Codex, OpenCode, and Pi; `.claude/CLAUDE.md` and the other harness files are symlinks to it. Edit `.agents/AGENTS.md` itself. The root `CLAUDE.md` links to this file: Claude Code reads a repository's `AGENTS.md` only where it finds no `CLAUDE.md`, and `.claude/CLAUDE.md` here, the global file, counts as one.
 
 ## Copied, not linked
@@ -15,12 +16,6 @@ macOS (Apple Silicon) dotfiles. The repo root mirrors `$HOME`; `just link` runs 
 - `.claude/settings.json`, `.codex/settings.toml`, and `.pi/agent/settings.json` are snapshots of live agent settings. The live file is the source: change it, then run `just <agent>-dump`. `just <agent>-restore` replaces the live settings with the snapshot, removing live keys the snapshot lacks (it lists them). Dumps replace the home prefix with `${HOME}/`; restore expands it. Keys the user toggles often stay machine-local through `LOCAL_KEYS` in `bin/claude-config.ts` and `bin/pi-config.ts`; machine-local Codex tables are listed in `bin/codex-config.ts`.
 - Locally authored skills live in `.agents/skills/<name>/`; create new ones there. External skills are listed in `.agents/skills.json`, which the `skills` zsh function syncs after every command. `just skills-sync` installs and links both into all four harnesses. The model may start every installed skill on its own: `bin/skills-open.ts` removes the upstream restriction after each install and update, and `just doctor` reports a skill that is closed again.
 - The Brewfile is generated: change it only with `brew install` / `brew uninstall` followed by `just brew-dump`, never by hand. The `brew` zsh function dumps automatically, in agent shells too; review the diff. The Brewfile holds command line tools only; the user installs desktop apps by hand.
-
-## macOS settings
-
-- `macos/defaults.toml` holds System Settings and app preferences as `[user.<domain>]` and `[currentHost.<domain>]` tables; `bin/macos-defaults.ts` writes them with `defaults write`, typed from the TOML value. Since Sonoma macOS ignores symlinked plists, so never stow or link `~/Library/Preferences` files.
-- Add only settings, never state: skip timestamps, analytics, window frames, recents, bookmarks (`data` values), UUIDs, and version or migration flags. Find keys with `just macos-diff`.
-- A domain that needs a process restart to pick up changes goes into `RESTART` in `bin/macos-defaults.ts`.
 
 ## Secrets
 
@@ -62,6 +57,6 @@ The justfile orchestrates; logic lives in TypeScript scripts run by Bun, with no
 - Work directly on `main` in this repository. Create or switch to another branch only when the user explicitly requests it.
 - Configs use the Luna theme.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, ...).
-- Run `just check` before committing; run `just doctor` after changing linking, snapshots, skills, or plugins. `just doctor` also reports live state that drifts on its own (macOS defaults, live MCP registrations, links a concurrent session touched): name the failing subcheck before calling a failure yours.
+- Run `just check` before committing; run `just doctor` after changing linking, snapshots, skills, or plugins. `just doctor` also reports live state that drifts on its own (live MCP registrations, links a concurrent session touched): name the failing subcheck before calling a failure yours.
 - Add documentation files only when the user asks for them.
 - `.gitignore_global` ignores agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, ...) in every repo on purpose: the user keeps AI agent use out of projects where it should not show. Keep these entries.

@@ -74,7 +74,7 @@ export async function runMain(main: EntryPoint): Promise<void> {
 
 /**
  * Formats a count with the matching form of a phrase, e.g. `1 key` or
- * `3 keys`, `1 setting differs` or `2 settings differ`.
+ * `3 keys`, `1 package needs` or `2 packages need`.
  *
  * @param count - How many.
  * @param one - Phrase for exactly one.

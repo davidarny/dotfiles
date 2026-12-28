@@ -8,7 +8,7 @@ import { readText } from "./fs";
 export type TomlLiteral = string | number | boolean | TomlLiteral[] | TomlTable;
 
 /** A TOML table, written inline as `{ key = value }`. */
-export interface TomlTable {
+interface TomlTable {
   [key: string]: TomlLiteral;
 }
 

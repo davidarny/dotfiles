@@ -8,7 +8,7 @@ default:
 
 # Set up this machine end to end; safe to rerun and stops where it needs you
 [group('setup')]
-bootstrap: brew-install mise-install link go-env _mcp-secrets-once _op-tokens-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache macos
+bootstrap: brew-install mise-install link go-env _mcp-secrets-once _op-tokens-once mcp-launchagent skills-sync bun-sync claude-restore codex-restore pi-restore yazi-plugins bat-cache
     @echo "✓ Bootstrap done. tmux installs TPM and its plugins on first start; run just doctor to verify."
 
 # Read-only report of links, secrets, packages, MCP commands, skills, and plugins
@@ -209,21 +209,6 @@ yazi-plugins:
 [group('tools')]
 bat-cache:
     bat cache --build
-
-# Apply the macOS settings in macos/defaults.toml and restart what reads them
-[group('macos')]
-macos:
-    @bun ./bin/macos-defaults.ts apply
-
-# List macOS settings that differ from macos/defaults.toml
-[group('macos')]
-macos-check:
-    @bun ./bin/macos-defaults.ts check
-
-# Find the keys behind a System Settings control: run, change the setting, run again
-[group('macos')]
-macos-diff:
-    @bun ./bin/macos-defaults.ts diff
 
 # Install the root daemon that sets the time zone by public IP; rerun after editing its files
 [group('macos')]
